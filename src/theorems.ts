@@ -3,8 +3,8 @@
 import './licence.js'
 import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  CAPTAIN, LEAN_HOST, ORCID, QPU_USES, STANDING, THEOREM_HOST, UUIDNA_DOI,
-  occupancyQuantumKeysOf, occupancyQuantumVisualOf, type Standing,
+  CAPTAIN, LEAN_HOST, ORCID, THEOREM_HOST, UUIDNA_DOI,
+  occupancyQuantumKeysOf, occupancyQuantumVisualOf, occupancyStandingLeadsOf,
 } from './standing.js'
 export {
   LEAN_THEOREM_FACES as UNREAL_THEOREM_FACES,
@@ -56,25 +56,7 @@ const discoveryLinesOf = (leads: readonly { key: string; file: string; prior: st
 }
 
 /** Unique occupancy constructor keys, hologram-wide. Skips theorems and axioms uses. */
-export const occupancyTheoremLeadsOf = (): readonly Standing[] => {
-  const byKey = new Map(STANDING.map((s) => [s.key, s]))
-  const seen = new Set<string>()
-  const rows: Standing[] = []
-  for (const u of QPU_USES) {
-    if (u.id === 'theorems' || u.id === 'axioms') continue
-    for (const k of u.keys) {
-      if (seen.has(k)) continue
-      seen.add(k)
-      const row = byKey.get(k)
-      if (row) rows.push(row)
-    }
-  }
-  return rows.sort((a, b) => {
-    if (a.file === QUANTUM_FILE && b.file !== QUANTUM_FILE) return -1
-    if (b.file === QUANTUM_FILE && a.file !== QUANTUM_FILE) return 1
-    return a.key < b.key ? -1 : a.key > b.key ? 1 : 0
-  })
-}
+export const occupancyTheoremLeadsOf = occupancyStandingLeadsOf
 
 /** Occupancy of Lean theorems. Leads fuse onto the Lean register. Mint empty. */
 export const qpuUnrealTheoremsOf = () => {

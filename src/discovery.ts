@@ -1,5 +1,28 @@
 // discovery — the well-known document. Shared by the worker and the MCP catalog (one source).
 import { DONATE_URL, QPU_HOST, donateUrl } from './hologram.js'
+import { qpuOccupancySessionOf } from './session.js'
+
+const CORE_READINGS = [
+  'seat', 'width', 'hologram', 'chip', 'merkaba',
+  'metrics', 'speed', 'fractal', 'scale', 'og',
+  'nav', 'sidebar', 'search', 'superpositions', 'gateways', 'bindings', 'environment',
+] as const
+
+const occupancyReadingsOf = (): readonly string[] => {
+  const seen = new Set<string>()
+  const out: string[] = []
+  const push = (name: string) => {
+    if (!name || seen.has(name)) return
+    seen.add(name)
+    out.push(name)
+  }
+  for (const n of CORE_READINGS) push(n)
+  for (const r of qpuOccupancySessionOf()) {
+    push(r.path.replace(/^\//, ''))
+    push(r.alias.replace(/^\//, ''))
+  }
+  return out
+}
 
 export const qpuDiscoveryOf = (origin: string) => ({
   worker: 'uuidna-unreal',
@@ -8,8 +31,7 @@ export const qpuDiscoveryOf = (origin: string) => ({
   donate: donateUrl(origin),
   wallet: DONATE_URL,
   mcp: `${origin}/mcp`,
-  // TODO: readings[] is missing session aliases now listen netboot census locale
-  readings: ['seat', 'width', 'hologram', 'chip', 'merkaba', 'experience', 'involution', 'live', 'metrics', 'speed', 'fractal', 'scale', 'og', 'nav', 'sidebar', 'search', 'superpositions', 'gateways', 'bindings', 'environment', 'standing', 'theorems', 'cited', 'axioms', 'wings', 'events', 'boot', 'translator', 'engine', 'docs', 'scan', 'parser', 'trading', 'leap', 'hardware', 'capacity'] as const,
+  readings: occupancyReadingsOf(),
   endpoints: {
     '/': 'Unreal occupancy of the inner QPU, environment auto-recognized and fused',
     '/seat': 'LANES QPU — empty chip; environment still fused',

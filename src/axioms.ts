@@ -4,7 +4,7 @@
 import './licence.js'
 import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, QPU_USES, STANDING, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, standingByFileOf,
+  LEAN_HOST, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, occupancyStandingFilesOf, standingByFileOf,
 } from './standing.js'
 export {
   LEAN_AXIOM_FACES as UNREAL_AXIOM_FACES,
@@ -80,22 +80,7 @@ const discoveryLinesOf = (leads: readonly {
 }
 
 /** Unique occupancy-cited axiom files. Quantum.lean draws attention first. */
-export const occupancyAxiomLeadsOf = (): readonly string[] => {
-  const byKey = new Map(STANDING.map((s) => [s.key, s.file]))
-  const files = new Set<string>()
-  for (const u of QPU_USES) {
-    if (u.id === 'theorems' || u.id === 'axioms') continue
-    for (const k of u.keys) {
-      const file = byKey.get(k)
-      if (file) files.add(file)
-    }
-  }
-  return [...files].sort((a, b) => {
-    if (a === QUANTUM_FILE) return -1
-    if (b === QUANTUM_FILE) return 1
-    return a < b ? -1 : a > b ? 1 : 0
-  })
-}
+export const occupancyAxiomLeadsOf = occupancyStandingFilesOf
 
 /** Occupancy of Lean axioms. Each wing is explained by its theorems. Axiom empty. */
 export const qpuUnrealAxiomsOf = () => {
