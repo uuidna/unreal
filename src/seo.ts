@@ -291,14 +291,14 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'reading',
       jsonAlternate: true,
       title: 'Unreal QPU standing — Lean keys by file',
-      description: 'uuidna Lean keys this worker cites, split by axiom file. Paper stays at /paper. Hardware QPU lane stays empty.',
+      description: 'Lean census with clear proof and format. Quantum.lean first. Paper stays at /paper. Census empty.',
     },
     {
       path: '/census',
       kind: 'reading',
       jsonAlternate: true,
       title: 'QPU census — same reading as /standing',
-      description: 'Same Unreal standing reading as /standing. Lean keys split by axiom file. Paper stays at /paper. Hardware QPU lane stays empty.',
+      description: 'Same Unreal standing reading as /standing. Clear proof and format. Census empty.',
     },
     {
       path: '/theorems',

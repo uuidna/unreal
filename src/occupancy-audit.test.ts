@@ -71,6 +71,8 @@ test('session occupancy doors, aliases, MCP tools, standing uses, and discovery 
     assert.ok(uses.has(row.use), row.use)
     assert.ok(row.path in disc.endpoints, row.path)
     assert.ok(row.alias in disc.endpoints, row.alias)
+    assert.ok(disc.readings.includes(row.path.slice(1)), row.path)
+    assert.ok(disc.readings.includes(row.alias.slice(1)), row.alias)
   }
   assert.ok(names.includes('qpu_audit'))
 })

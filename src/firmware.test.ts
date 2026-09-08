@@ -64,6 +64,8 @@ test('VitePress theme paints hologram firmware; VP tokens bind QPU planes', () =
   assert.match(loader, /src\/theorems\.ts/)
   assert.match(loader, /qpuUnrealAxiomsOf/)
   assert.match(loader, /src\/axioms\.ts/)
+  assert.match(loader, /qpuUnrealStandingOf/)
+  assert.match(loader, /src\/standing\.ts/)
   assert.match(loader, /QPU_PAYLOAD_API/)
   assert.doesNotMatch(loader, /graphql/i)
   assert.doesNotMatch(loader, /\/api\/graphql/)

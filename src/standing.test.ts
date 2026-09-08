@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { QPU_HOST, VE_FACES } from './hologram.js'
-import { LEAN_HOST, occupancyHardwareFilesOf, occupancyHardwareKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf, qpuStandingHolds, qpuStandingOf, standingByFileOf } from './standing.js'
+import { LEAN_HOST, occupancyHardwareFilesOf, occupancyHardwareKeysOf, occupancyQuantumVisualOf, occupancyStandingFilesOf, occupancyStandingLeadsOf, qpuStandingFilesOf, qpuStandingHolds, qpuStandingOf, qpuUnrealStandingHolds, qpuUnrealStandingOf, standingByFileOf } from './standing.js'
 import { qpuSidebarOf } from './chrome.js'
 import { handleQpuFetch } from './edge.js'
 import { qpuMcpCall } from './mcp-catalog.js'
@@ -38,11 +38,29 @@ test('paper sidebar groups standing by axiom file', () => {
 test('GET /standing and /census and MCP qpu_standing match; /paper stays the overview', async () => {
   const res = await handleQpuFetch(new Request(`https://${QPU_HOST}/standing`))
   assert.equal(res.status, 200)
-  const body = await res.json() as { files: string[]; byFile: { file: string }[]; kind: string; holds: boolean }
+  const body = await res.json() as {
+    files: string[]
+    byFile: { file: string }[]
+    kind: string
+    holds: boolean
+    format: { proof: string; file: string }
+    quantum: { file: string; merge: boolean }
+    leads: { key: string; file: string }[]
+    lines: unknown[]
+  }
   assert.equal(body.kind, 'standing')
   assert.equal(body.holds, true)
   assert.ok(body.files.includes('Qpu.lean'))
   assert.equal(body.byFile.length, body.files.length)
+  assert.equal(body.format.proof, 'https')
+  assert.equal(body.format.file, '.lean')
+  assert.equal(body.quantum.file, 'Quantum.lean')
+  assert.equal(body.quantum.merge, true)
+  assert.equal(body.leads[0]!.file, 'Quantum.lean')
+  assert.ok(body.lines.length >= VE_FACES)
+  assert.equal(qpuUnrealStandingHolds(), true)
+  assert.equal(occupancyStandingLeadsOf()[0]!.file, 'Quantum.lean')
+  assert.equal(occupancyStandingFilesOf()[0], 'Quantum.lean')
   const alias = await handleQpuFetch(new Request(`https://${QPU_HOST}/census`))
   assert.equal(alias.status, 200)
   assert.equal((await alias.json() as { kind: string }).kind, 'standing')
