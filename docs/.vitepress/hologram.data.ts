@@ -20,6 +20,11 @@ import { qpuUnrealHardwareOf } from '../../src/hardware.ts'
 import { qpuUnrealTheoremsOf } from '../../src/theorems.ts'
 import { qpuUnrealAxiomsOf } from '../../src/axioms.ts'
 import { qpuUnrealStandingOf } from '../../src/standing.ts'
+import { qpuUnrealExperienceOf } from '../../src/experience.ts'
+import { qpuUnrealLiveOf } from '../../src/live.ts'
+import { qpuUnrealEventsOf } from '../../src/events.ts'
+import { qpuUnrealBootOf } from '../../src/boot.ts'
+import { qpuUnrealTranslatorOf } from '../../src/translator.ts'
 
 export type HologramData = ReturnType<typeof loadHologramOf>
 
@@ -50,13 +55,23 @@ export function loadHologramOf() {
   const engine = qpuUnrealEngineOf()
   const scan = qpuUnrealScanOf()
   const trading = qpuUnrealTradingOf()
+  const experience = qpuUnrealExperienceOf()
+  const live = qpuUnrealLiveOf(0)
+  const events = qpuUnrealEventsOf()
+  const boot = qpuUnrealBootOf()
+  const translator = qpuUnrealTranslatorOf()
   const readings: Record<string, unknown> = {
     '/seat': seat,
     '/width': width,
     '/hologram': { ...hologram, superpositions, chip },
     '/chip': chip,
     '/merkaba': chip,
-    '/gateways': { neighbours: gateways.length, gateways, holds: qpuGatewaysHolds(gateways) },
+    '/gateways': {
+      ...hardware,
+      neighbours: gateways.length,
+      gateways,
+      holds: qpuGatewaysHolds(gateways),
+    },
     '/hardware': hardware,
     '/capacity': hardware,
     '/theorems': theorems,
@@ -71,6 +86,16 @@ export function loadHologramOf() {
     '/parser': scan,
     '/trading': trading,
     '/leap': trading,
+    '/experience': experience,
+    '/involution': experience,
+    '/live': live,
+    '/now': live,
+    '/events': events,
+    '/listen': events,
+    '/boot': boot,
+    '/netboot': boot,
+    '/translator': translator,
+    '/locale': translator,
   }
   for (const g of gateways) {
     readings[`/face/${g.face}`] = { ...g, superposition: superpositions[g.face], holds: true }
@@ -120,6 +145,11 @@ export const searchOf = (q: string, filter: ChromeSearchFilter = {}): ChromeSear
   qpuSearchOf(q, filter)
 
 export default defineLoader({
-  watch: ['../../src/hologram.ts', '../../src/chrome.ts', '../../src/firmware.ts', '../../src/engine.ts', '../../src/scan.ts', '../../src/trading.ts', '../../src/hardware.ts', '../../src/theorems.ts', '../../src/axioms.ts', '../../src/standing.ts'],
+  watch: [
+    '../../src/hologram.ts', '../../src/chrome.ts', '../../src/firmware.ts',
+    '../../src/engine.ts', '../../src/scan.ts', '../../src/trading.ts', '../../src/hardware.ts',
+    '../../src/theorems.ts', '../../src/axioms.ts', '../../src/standing.ts',
+    '../../src/experience.ts', '../../src/live.ts', '../../src/events.ts', '../../src/boot.ts', '../../src/translator.ts',
+  ],
   load: loadHologramOf,
 })
