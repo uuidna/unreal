@@ -1,8 +1,9 @@
 // standing — occupancy cites uuidna Lean keys published by @uuidna/lean.
 // GET /paper stays the overview. Chrome must not startsWith('/ce'). This reading is /standing (alias /census).
 import './licence.js'
+import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, STANDING, qpuStandingFilesOf, standingByFileOf, type QpuUse,
+  LEAN_HOST, STANDING, THEOREM_HOST, qpuStandingFilesOf, standingByFileOf, type QpuUse, type Standing,
 } from '@uuidna/lean'
 export {
   THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, LEAN_HOST, ORCID, CAPTAIN, t,
@@ -122,6 +123,91 @@ export const QPU_USES: readonly QpuUse[] = [
 
 export const qpuUsesOf = (): readonly QpuUse[] => QPU_USES
 
+const QUANTUM_FILE = 'Quantum.lean'
+const LEAN_PUB = 'lean.uuidna.com'
+const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
+const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
+const leanHrefOf = (path: string): string => {
+  const u = new URL(path, `https://${LEAN_PUB}/`)
+  if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
+  return u.href
+}
+
+const quantumOf = () => ({
+  ...occupancyQuantumVisualOf(),
+  faces: VE_FACES,
+  amplitudes: qpuTwoNOf(VE_FACES),
+  particle: qpuTwoNOf(0),
+  stroke: qpuStarStrokeOf(),
+  merge: true as const,
+  interact: true as const,
+})
+
+const quantumFileFirst = (a: string, b: string): number => {
+  if (a === QUANTUM_FILE && b !== QUANTUM_FILE) return -1
+  if (b === QUANTUM_FILE && a !== QUANTUM_FILE) return 1
+  return a < b ? -1 : a > b ? 1 : 0
+}
+
+/** Unique occupancy constructor keys. Skips theorems and axioms uses. Quantum.lean first. */
+export const occupancyStandingLeadsOf = (): readonly Standing[] => {
+  const byKey = new Map(STANDING.map((s) => [s.key, s]))
+  const seen = new Set<string>()
+  const rows: Standing[] = []
+  for (const u of QPU_USES) {
+    if (u.id === 'theorems' || u.id === 'axioms') continue
+    for (const k of u.keys) {
+      if (seen.has(k)) continue
+      seen.add(k)
+      const row = byKey.get(k)
+      if (row) rows.push(row)
+    }
+  }
+  return rows.sort((a, b) => {
+    const files = quantumFileFirst(a.file, b.file)
+    return files !== 0 ? files : a.key < b.key ? -1 : a.key > b.key ? 1 : 0
+  })
+}
+
+/** Unique occupancy-cited axiom files. Quantum.lean draws attention first. */
+export const occupancyStandingFilesOf = (): readonly string[] =>
+  [...new Set(occupancyStandingLeadsOf().map((row) => row.file))].sort(quantumFileFirst)
+
+const censusLeadsOf = (): readonly Standing[] => {
+  const seen = new Set<string>()
+  const rows: Standing[] = []
+  for (const s of STANDING) {
+    if (seen.has(s.key)) continue
+    seen.add(s.key)
+    rows.push(s)
+  }
+  return rows.sort((a, b) => {
+    const files = quantumFileFirst(a.file, b.file)
+    return files !== 0 ? files : a.key < b.key ? -1 : a.key > b.key ? 1 : 0
+  })
+}
+
+const discoveryLinesOf = (leads: readonly Standing[]) => {
+  const stroke = qpuStarStrokeOf()
+  const tiles = qpuSuperpositionsOf()
+  return leads.map((row, i) => {
+    const face = i % VE_FACES
+    const tile = tiles[face]!
+    return {
+      face,
+      door: tile.door,
+      referer: tile.referer,
+      bend: stroke[i % stroke.length]!,
+      from: axiomHrefOf(row.file),
+      to: theoremHrefOf(row.key),
+      key: row.key,
+      file: row.file,
+      quantum: row.file === QUANTUM_FILE,
+      lean: leanHrefOf('/theorems'),
+    }
+  })
+}
+
 /**
  * Occupancy constructors that never cite standing are missed leads (silence left UNVERIFIED).
  * Stranded uses name a constructor the desk no longer exports.
@@ -167,19 +253,93 @@ export const qpuStandingHolds = (): boolean => {
   return true
 }
 
-/** Occupancy of the cited Lean census. This package does not mint keys. */
-export const qpuUnrealStandingOf = () => ({
-  kind: 'standing' as const,
-  holds: qpuStandingHolds(),
-  files: qpuStandingFilesOf(),
-  byFile: standingByFileOf(),
-  standing: STANDING,
-})
+/** Occupancy of the cited Lean census. Proof and format stay named HTTPS. This package does not mint keys. */
+export const qpuUnrealStandingOf = () => {
+  const quantum = quantumOf()
+  const cited = occupancyStandingLeadsOf()
+  const census = censusLeadsOf()
+  const leads = census.map((row) => ({
+    key: row.key,
+    role: row.role,
+    file: row.file,
+    claim: row.claim,
+    axiom: { file: row.file, href: axiomHrefOf(row.file) },
+    quantum: row.file === QUANTUM_FILE,
+    prior: theoremHrefOf(row.key),
+  }))
+  const lines = discoveryLinesOf(cited)
+  const format = {
+    roles: ['is', 'can', 'may'] as const,
+    proof: 'https' as const,
+    file: '.lean' as const,
+    claim: true as const,
+  }
+  const formatHold =
+    leads.length > 0 &&
+    leads[0]?.file === QUANTUM_FILE &&
+    leads.every((row) =>
+      (format.roles as readonly string[]).includes(row.role) &&
+      row.prior.startsWith('https://uuidna.com/theorem/') &&
+      row.file.endsWith(format.file) &&
+      row.claim.length > 0 &&
+      row.axiom.href === axiomHrefOf(row.file) &&
+      row.quantum === (row.file === QUANTUM_FILE),
+    )
+  const lineHold =
+    lines.length === cited.length &&
+    lines.length >= VE_FACES &&
+    lines.some((l) => l.quantum === true) &&
+    lines.every((l) => {
+      const from = new URL(l.from)
+      const to = new URL(l.to)
+      const lean = new URL(l.lean)
+      return (
+        from.protocol === 'https:' &&
+        to.protocol === 'https:' &&
+        lean.protocol === 'https:' &&
+        from.hostname === 'uuidna.com' &&
+        to.hostname === 'uuidna.com' &&
+        lean.hostname === LEAN_PUB &&
+        to.pathname === `/theorem/${l.key}` &&
+        from.pathname === `/lean/${l.file}` &&
+        lean.pathname === '/theorems'
+      )
+    })
+  return {
+    kind: 'standing' as const,
+    holds: qpuStandingHolds() && formatHold && lineHold && quantum.keys.length === occupancyQuantumKeysOf().length,
+    files: qpuStandingFilesOf(),
+    byFile: standingByFileOf(),
+    standing: STANDING,
+    quantum,
+    format,
+    lines,
+    leads,
+  }
+}
 
 export const qpuUnrealStandingHolds = (s = qpuUnrealStandingOf()): boolean =>
   s.kind === 'standing' &&
   s.holds === true &&
   s.files.length > 0 &&
   s.byFile.length === s.files.length &&
+  s.leads.length > 0 &&
+  s.leads[0]!.file === QUANTUM_FILE &&
+  s.leads[0]!.quantum === true &&
+  s.quantum.file === QUANTUM_FILE &&
+  s.quantum.amplitudes === qpuTwoNOf(VE_FACES) &&
+  s.quantum.merge === true &&
+  s.quantum.interact === true &&
+  s.format.proof === 'https' &&
+  s.format.file === '.lean' &&
+  s.format.roles.length === 3 &&
+  s.lines.length === occupancyStandingLeadsOf().length &&
+  s.lines.some((l) => l.quantum === true && l.file === QUANTUM_FILE) &&
+  s.lines.every((l) => l.lean.startsWith('https://lean.uuidna.com/') && l.to.includes(`/theorem/${l.key}`)) &&
+  s.leads.every((row) =>
+    row.prior === theoremHrefOf(row.key) &&
+    row.axiom.href === axiomHrefOf(row.file) &&
+    (s.format.roles as readonly string[]).includes(row.role),
+  ) &&
   qpuStandingHolds()
 
