@@ -38,7 +38,7 @@ export { QPU_WORKER, QPU_ENTRY, qpuBlueprintOf } from './blueprint.js'
 export {
   THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, LEAN_HOST, ORCID, CAPTAIN, t,
   STANDING, standingOf, qpuStandingFilesOf, standingByFileOf, qpuStandingOf, qpuUsesOf, qpuStandingHolds, QPU_USES,
-  DATE_RELEASED, yearReleasedOf, occupancyQuantumKeysOf, qpuLeadGapsOf, qpuUnrealStandingOf, qpuUnrealStandingHolds,
+  DATE_RELEASED, yearReleasedOf, occupancyQuantumKeysOf, occupancyKeysOf, occupancyHardwareFilesOf, occupancyHardwareKeysOf, occupancyQuantumVisualOf, qpuLeadGapsOf, qpuUnrealStandingOf, qpuUnrealStandingHolds,
   type Standing, type QpuUse,
 } from './standing.js'
 export { QPU_EVENT_KINDS, QPU_EVENT_LISTEN, qpuEventOf, qpuEventsHolds, qpuEventsOf, qpuUnrealEventsOf, qpuUnrealEventsHolds } from './events.js'
@@ -73,7 +73,7 @@ export {
   qpuUnrealScanOf, qpuUnrealScanHolds,
 } from './scan.js'
 export { qpuUnrealTradingOf, qpuUnrealTradingHolds, qpuUnrealTradingHueOf } from './trading.js'
-export { HARDWARE_HOST, qpuUnrealHardwareOf, qpuUnrealHardwareHolds } from './hardware.js'
+export { HARDWARE_HOST, QPU_HARDWARE_RUNS, qpuUnrealHardwareOf, qpuUnrealHardwareHolds } from './hardware.js'
 export {
   qpuOccupancySessionOf, qpuOccupancySessionHolds, qpuDiscoverySessionGapsOf,
   type OccupancySession,

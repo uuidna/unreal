@@ -56,7 +56,7 @@ export const qpuDiscoveryOf = (origin: string) => ({
     '/parser': 'same reading as /scan',
     '/trading': 'occupancy of fused trading books — fourteen VE faces; uuidna sun moon calendar; quotes empty',
     '/leap': 'same reading as /trading',
-    '/hardware': 'occupancy of every named ISA and hardware point — licensed 2^n; HTML at hardware.uuidna.com',
+    '/hardware': 'occupancy of every named ISA and hardware point — qpu os games apps run on all of them; HTML at hardware.uuidna.com',
     '/capacity': 'same reading as /hardware',
     '/sitemap.xml': 'constructor sitemap',
     '/robots.txt': 'Allow / and Sitemap',

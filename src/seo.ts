@@ -305,7 +305,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'reading',
       jsonAlternate: true,
       title: 'Unreal occupies Lean theorems — mint empty',
-      description: 'Occupancy JSON replica of Lean theorems. Fourteen fused inner-QPU keys, eight uuidna.com tiles. HTML publishes at lean.uuidna.com. Mint empty.',
+      description: 'Theorems explained by axioms and visualised in quantum. Complex lines lead to Lean discoveries. HTML publishes at lean.uuidna.com. Mint empty.',
     },
     {
       path: '/cited',
@@ -319,7 +319,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'reading',
       jsonAlternate: true,
       title: 'Unreal occupies Lean axioms — axiom empty',
-      description: 'Occupancy JSON replica of Lean axioms. Fourteen standing .lean wings, eight uuidna.com/lean tiles. HTML publishes at lean.uuidna.com. Axiom empty.',
+      description: 'Axioms explained by theorems and visualised in quantum. Complex lines lead to Lean discoveries. HTML publishes at lean.uuidna.com. Axiom empty.',
     },
     {
       path: '/wings',
@@ -389,7 +389,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'reading',
       jsonAlternate: true,
       title: 'QPU hardware — every named ISA and hardware point',
-      description: 'Dedicated occupancy record of every known ISA and hardware point. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com. Kind qpu never binds. When never.',
+      description: 'Dedicated occupancy record of every known ISA and hardware point. qpu, os, games, and apps run on all of them. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com. Kind qpu never binds. When never.',
     },
     {
       path: '/capacity',

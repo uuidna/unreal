@@ -10,9 +10,19 @@ import {
 import { QPU_BOOT_ARCHES } from './boot.js'
 import { qpuPayloadHolds, qpuPayloadOf } from './firmware.js'
 import { qpuProviderOf } from './bindings/index.js'
+import { qpuOccupancyExportHolds } from '@uuidna/qpu'
 
 export const HARDWARE_HOST = 'hardware.uuidna.com'
-const INNER_HOST = 'qpu.uuidna.com'
+
+/** Named hosts that occupy every hardware point. Importance is the occupancy export. */
+export const QPU_HARDWARE_RUNS = [
+  { host: 'qpu.uuidna.com', path: '/', kind: 'qpu' as const, product: 'QPU', nav: 'QPU' },
+  { host: 'os.uuidna.com', path: '/', kind: 'os' as const, product: 'QPU os', nav: 'OS' },
+  { host: 'games.uuidna.com', path: '/', kind: 'games' as const, product: 'QPU games', nav: 'Games' },
+  { host: 'apps.uuidna.com', path: '/', kind: 'apps' as const, product: 'QPU apps', nav: 'Apps' },
+] as const
+
+const INNER_HOST = QPU_HARDWARE_RUNS[0]!.host
 
 const namedHttpsOf = (host: string, path: string): string => {
   if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
@@ -35,6 +45,7 @@ const proveOf = (
   device: false as const,
   seat: 'empty' as const,
   hardware: 'any' as const,
+  runs: QPU_HARDWARE_RUNS.map((r) => r.host),
   amplitudes: particle,
   mask: qpuHandleMaskOf(0),
   span,
@@ -99,7 +110,16 @@ export const qpuUnrealHardwareOf = () => {
     isa.bindings.every((b) => record.some((r) => r.lane === 'isa' && r.name === b.kind)) &&
     hw.bindings.every((b) => record.some((r) => r.lane === 'point' && r.name === b.kind && r.binds === false)) &&
     hw.readings().every((r) => r.seat === 'empty' && r.bound === false) &&
-    record.every((r) => r.holds === true && r.infinite === true && r.exceeds === false && r.fetches === 0) &&
+    record.every((r) =>
+      r.holds === true &&
+      r.infinite === true &&
+      r.exceeds === false &&
+      r.fetches === 0 &&
+      QPU_HARDWARE_RUNS.every((run) => r.runs.includes(run.host)),
+    ) &&
+    qpuOccupancyExportHolds('QPU_HARDWARE_RUNS') &&
+    qpuOccupancyExportHolds('qpuUnrealHardwareOf') &&
+    qpuOccupancyExportHolds('qpuUnrealHardwareHolds') &&
     fuse.at === 'once' &&
     fuse.fetches === 0 &&
     new URL(href).hostname === QPU_HOST &&
@@ -128,6 +148,14 @@ export const qpuUnrealHardwareOf = () => {
       capacity: namedHttpsOf(HARDWARE_HOST, '/capacity'),
     },
     streaming: { href },
+    runs: QPU_HARDWARE_RUNS.map((r) => ({
+      host: r.host,
+      path: r.path,
+      kind: r.kind,
+      product: r.product,
+      nav: r.nav,
+      href: namedHttpsOf(r.host, r.path),
+    })),
     inner: { host: INNER_HOST, binds: false as const },
     chip: qpuSeatOf(),
   }
@@ -150,6 +178,9 @@ export const qpuUnrealHardwareHolds = (h = qpuUnrealHardwareOf()): boolean =>
   h.oldest?.lane === 'isa' &&
   h.oldest.kernel === 'i386' &&
   h.publications.host === HARDWARE_HOST &&
+  h.runs.length === QPU_HARDWARE_RUNS.length &&
+  h.runs.every((r) => QPU_HARDWARE_RUNS.some((run) => run.host === r.host && run.path === r.path)) &&
+  h.record.every((r) => QPU_HARDWARE_RUNS.every((run) => r.runs.includes(run.host))) &&
   h.inner.binds === false &&
   QPU_BOOT_ARCHES.every((a) => h.record.some((r) => r.lane === 'isa' && r.name === a.alpine)) &&
   new URL(h.streaming.href).pathname === '/hardware'

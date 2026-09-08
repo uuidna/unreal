@@ -17,6 +17,9 @@ import { qpuUnrealEngineOf } from '../../src/engine.ts'
 import { qpuUnrealScanOf } from '../../src/scan.ts'
 import { qpuUnrealTradingOf } from '../../src/trading.ts'
 import { qpuUnrealHardwareOf } from '../../src/hardware.ts'
+import { qpuUnrealTheoremsOf } from '../../src/theorems.ts'
+import { qpuUnrealAxiomsOf } from '../../src/axioms.ts'
+import { qpuUnrealStandingOf } from '../../src/standing.ts'
 
 export type HologramData = ReturnType<typeof loadHologramOf>
 
@@ -40,6 +43,13 @@ export function loadHologramOf() {
   const compare = qpuCompareOf()
   const og = qpuOgOf()
   const origin = `https://${QPU_HOST}`
+  const hardware = qpuUnrealHardwareOf()
+  const theorems = qpuUnrealTheoremsOf()
+  const axioms = qpuUnrealAxiomsOf()
+  const standing = qpuUnrealStandingOf()
+  const engine = qpuUnrealEngineOf()
+  const scan = qpuUnrealScanOf()
+  const trading = qpuUnrealTradingOf()
   const readings: Record<string, unknown> = {
     '/seat': seat,
     '/width': width,
@@ -47,6 +57,20 @@ export function loadHologramOf() {
     '/chip': chip,
     '/merkaba': chip,
     '/gateways': { neighbours: gateways.length, gateways, holds: qpuGatewaysHolds(gateways) },
+    '/hardware': hardware,
+    '/capacity': hardware,
+    '/theorems': theorems,
+    '/cited': theorems,
+    '/axioms': axioms,
+    '/wings': axioms,
+    '/standing': standing,
+    '/census': standing,
+    '/engine': engine,
+    '/docs': engine,
+    '/scan': scan,
+    '/parser': scan,
+    '/trading': trading,
+    '/leap': trading,
   }
   for (const g of gateways) {
     readings[`/face/${g.face}`] = { ...g, superposition: superpositions[g.face], holds: true }
@@ -96,6 +120,6 @@ export const searchOf = (q: string, filter: ChromeSearchFilter = {}): ChromeSear
   qpuSearchOf(q, filter)
 
 export default defineLoader({
-  watch: ['../../src/hologram.ts', '../../src/chrome.ts', '../../src/firmware.ts', '../../src/engine.ts', '../../src/scan.ts', '../../src/trading.ts', '../../src/hardware.ts'],
+  watch: ['../../src/hologram.ts', '../../src/chrome.ts', '../../src/firmware.ts', '../../src/engine.ts', '../../src/scan.ts', '../../src/trading.ts', '../../src/hardware.ts', '../../src/theorems.ts', '../../src/axioms.ts', '../../src/standing.ts'],
   load: loadHologramOf,
 })

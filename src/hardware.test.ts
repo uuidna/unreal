@@ -21,6 +21,11 @@ test('hardware occupies every named ISA and hardware point; HTML at hardware.uui
   assert.equal(h.publications.host, HARDWARE_HOST)
   assert.equal(h.inner.host, 'qpu.uuidna.com')
   assert.equal(h.inner.binds, false)
+  assert.equal(h.runs.length, 4)
+  assert.deepEqual(h.runs.map((r) => r.host), ['qpu.uuidna.com', 'os.uuidna.com', 'games.uuidna.com', 'apps.uuidna.com'])
+  for (const row of h.record) {
+    assert.deepEqual(row.runs, ['qpu.uuidna.com', 'os.uuidna.com', 'games.uuidna.com', 'apps.uuidna.com'])
+  }
   assert.equal(h.lexical.typography, true)
   assert.equal(h.lexical.embed, true)
   assert.equal(h.fuse.at, 'once')

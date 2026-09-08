@@ -342,7 +342,7 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_hardware',
-    description: 'Occupancy of every named ISA and hardware point. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com. Kind qpu never binds. When never.',
+    description: 'Occupancy of every named ISA and hardware point. qpu, os, games, and apps run on all of them. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com. Kind qpu never binds. When never.',
     inputSchema: { type: 'object', properties: {} },
     run: () => qpuUnrealHardwareOf(),
   },
@@ -354,7 +354,7 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_theorems',
-    description: 'Occupancy of Lean theorems. Fourteen sealed uuidna keys fused from inner QPU uses. Mint empty. HTML publishes at lean.uuidna.com.',
+    description: 'Theorems explained by axioms and visualised in quantum. Clear proof and format. Complex lines lead to Lean discoveries. Mint empty. HTML publishes at lean.uuidna.com.',
     inputSchema: { type: 'object', properties: {} },
     run: () => qpuUnrealTheoremsOf(),
   },
@@ -366,7 +366,7 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_axioms',
-    description: 'Occupancy of Lean axioms. Fourteen standing .lean wings fused onto VE faces. Axiom empty. HTML publishes at lean.uuidna.com.',
+    description: 'Axioms explained by theorems and visualised in quantum. Clear proof and format. Complex lines lead to Lean discoveries. Axiom empty. HTML publishes at lean.uuidna.com.',
     inputSchema: { type: 'object', properties: {} },
     run: () => qpuUnrealAxiomsOf(),
   },

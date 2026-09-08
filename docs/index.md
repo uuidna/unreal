@@ -43,7 +43,7 @@ features:
     linkText: lean.uuidna.com
   - icon: ▤
     title: Hardware
-    details: Dedicated record of every named ISA and hardware point. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com.
+    details: qpu, os, games, and apps run on every named ISA and hardware point. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com.
     link: https://hardware.uuidna.com/hardware
     linkText: hardware.uuidna.com
 ---

@@ -3,6 +3,7 @@
 import { QPU_HOST, QPU_POINTS, VE_FACES, qpuFacesOf, qpuHologramOf, qpuSeatOf, qpuSuperpositionsOf } from './hologram.js'
 import { STANDING, standingByFileOf } from './standing.js'
 import { qpuRoutesOf, type SeoRoute } from './seo.js'
+import { QPU_HARDWARE_RUNS } from './hardware.js'
 export interface ChromeLink {
   text: string
   link: string
@@ -31,6 +32,7 @@ const SATELLITES: readonly { host: string; path: string; alias?: string; kind: s
   { host: 'qpu.uuidna.com', path: '/config', kind: 'config', product: 'QPU config', nav: 'Config' },
   { host: 'trading.uuidna.com', path: '/trading', kind: 'trading', product: 'QPU trading', nav: 'Trading' },
   { host: 'hardware.uuidna.com', path: '/hardware', alias: '/capacity', kind: 'hardware', product: 'QPU hardware', nav: 'Hardware' },
+  ...QPU_HARDWARE_RUNS,
 ]
 
 const satelliteHrefOf = (host: string, path: string): string => {

@@ -8,7 +8,7 @@ outline: deep
 
 Product `{{ reading.product }}`. Holds `{{ reading.holds }}`. Infinite `{{ reading.infinite }}`. Exceeds `{{ reading.exceeds }}`. Oldest `{{ reading.oldest.name }}` `{{ reading.oldest.kernel }}` `{{ reading.oldest.bits }}-bit`. Particle `2^0` = `{{ reading.bound.particle }}`.
 
-Dedicated record of every known ISA and hardware point. Licensed `2^n` on empty chip. Recursion fuse occupies every hologram dimension at once (`payload.find`, fetches 0). HTML publishes at [https://hardware.uuidna.com/hardware](https://hardware.uuidna.com/hardware). Inner constructors stay at [https://qpu.uuidna.com](https://qpu.uuidna.com). Kind qpu never binds. Lexical typography `{{ reading.lexical.typography }}`. Embed `{{ reading.lexical.embed }}`. Fuse rungs `{{ reading.fuse.rungs.length }}`. Gateways stay at [Gateways](/gateways). Boot matrix stays at [Boot](/boot).
+Dedicated record of every known ISA and hardware point. Licensed `2^n` on empty chip. Recursion fuse occupies every hologram dimension at once (`payload.find`, fetches 0). HTML publishes at [https://hardware.uuidna.com/hardware](https://hardware.uuidna.com/hardware). `qpu.uuidna.com`, `os.uuidna.com`, `games.uuidna.com`, and `apps.uuidna.com` run on every point. Kind qpu never binds. Lexical typography `{{ reading.lexical.typography }}`. Embed `{{ reading.lexical.embed }}`. Fuse rungs `{{ reading.fuse.rungs.length }}`. Gateways stay at [Gateways](/gateways). Boot matrix stays at [Boot](/boot). Theorems stay at [Theorems](/theorems). Axioms stay at [Axioms](/axioms).
 
 ## Record · every known hardware
 

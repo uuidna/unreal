@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { QPU_HOST, VE_FACES } from './hologram.js'
-import { LEAN_HOST, qpuStandingFilesOf, qpuStandingHolds, qpuStandingOf, standingByFileOf } from './standing.js'
+import { LEAN_HOST, occupancyHardwareFilesOf, occupancyHardwareKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf, qpuStandingHolds, qpuStandingOf, standingByFileOf } from './standing.js'
 import { qpuSidebarOf } from './chrome.js'
 import { handleQpuFetch } from './edge.js'
 import { qpuMcpCall } from './mcp-catalog.js'
@@ -13,6 +13,10 @@ test('standing splits by axiom file; every file is .lean; holds', () => {
   assert.ok(files.every((f) => f.endsWith('.lean')))
   assert.ok(files.includes('Qpu.lean'))
   assert.ok(files.includes('Clay.lean'))
+  assert.ok(files.includes('Quantum.lean'))
+  assert.ok(occupancyHardwareFilesOf().includes('Quantum.lean'))
+  assert.ok(occupancyHardwareKeysOf().includes('n_qubit_dimension'))
+  assert.equal(occupancyQuantumVisualOf().file, 'Quantum.lean')
   const qpu = standingByFileOf('Qpu.lean')
   assert.equal(qpu.length, 1)
   assert.ok(qpu[0]!.theorems.length >= 1)

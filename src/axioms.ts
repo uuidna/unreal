@@ -1,8 +1,11 @@
 // axioms — occupancy of Lean axioms. JSON replica; HTML points at lean.uuidna.com.
 // Occupancy leads fuse cited axiom files onto named uuidna.com/lean doors. Axiom empty.
+// Axioms draw attention when explained with theorems and visualised in quantum, and vice versa.
 import './licence.js'
-import { VE_FACES } from './hologram.js'
-import { LEAN_HOST, QPU_USES, STANDING, standingByFileOf } from './standing.js'
+import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
+import {
+  LEAN_HOST, QPU_USES, STANDING, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, standingByFileOf,
+} from './standing.js'
 export {
   LEAN_AXIOM_FACES as UNREAL_AXIOM_FACES,
   LEAN_AXIOM_CENSUS as UNREAL_AXIOM_CENSUS,
@@ -11,7 +14,72 @@ export {
 } from '@uuidna/lean'
 import { qpuLeanAxiomsHolds, qpuLeanAxiomsOf } from '@uuidna/lean'
 
-/** Unique occupancy-cited axiom files. Occupancy of the wing, not a new axiom. */
+const QUANTUM_FILE = 'Quantum.lean'
+const LEAN_PUB = 'lean.uuidna.com'
+
+const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
+const theoremHrefOf = (key: string): string => new URL(key, `${THEOREM_HOST}/`).href
+const leanHrefOf = (path: string): string => {
+  const u = new URL(path, `https://${LEAN_PUB}/`)
+  if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
+  return u.href
+}
+
+const quantumOf = () => ({
+  ...occupancyQuantumVisualOf(),
+  faces: VE_FACES,
+  amplitudes: qpuTwoNOf(VE_FACES),
+  particle: qpuTwoNOf(0),
+  stroke: qpuStarStrokeOf(),
+  merge: true as const,
+  interact: true as const,
+})
+
+/** Complex occupancy lines. Each axiom fans onto theorem discoveries. */
+const discoveryLinesOf = (leads: readonly {
+  file: string
+  href: string
+  quantum: boolean
+  theorems: readonly { key: string; prior: string }[]
+}[]) => {
+  const stroke = qpuStarStrokeOf()
+  const tiles = qpuSuperpositionsOf()
+  const lines: {
+    face: number
+    door: number
+    referer: number
+    bend: number
+    from: string
+    to: string
+    key: string
+    file: string
+    quantum: boolean
+    lean: string
+  }[] = []
+  let n = 0
+  for (const row of leads) {
+    for (const t of row.theorems) {
+      const face = n % VE_FACES
+      const tile = tiles[face]!
+      lines.push({
+        face,
+        door: tile.door,
+        referer: tile.referer,
+        bend: stroke[n % stroke.length]!,
+        from: row.href,
+        to: t.prior,
+        key: t.key,
+        file: row.file,
+        quantum: row.quantum,
+        lean: leanHrefOf('/axioms'),
+      })
+      n += 1
+    }
+  }
+  return lines
+}
+
+/** Unique occupancy-cited axiom files. Quantum.lean draws attention first. */
 export const occupancyAxiomLeadsOf = (): readonly string[] => {
   const byKey = new Map(STANDING.map((s) => [s.key, s.file]))
   const files = new Set<string>()
@@ -22,24 +90,37 @@ export const occupancyAxiomLeadsOf = (): readonly string[] => {
       if (file) files.add(file)
     }
   }
-  return [...files].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+  return [...files].sort((a, b) => {
+    if (a === QUANTUM_FILE) return -1
+    if (b === QUANTUM_FILE) return 1
+    return a < b ? -1 : a > b ? 1 : 0
+  })
 }
 
-/** Occupancy of Lean axioms. Leads fuse onto Lean standing files. Axiom empty. */
+/** Occupancy of Lean axioms. Each wing is explained by its theorems. Axiom empty. */
 export const qpuUnrealAxiomsOf = () => {
   const inner = qpuLeanAxiomsOf()
+  const quantum = quantumOf()
   const leads = occupancyAxiomLeadsOf().map((file) => {
     const row = standingByFileOf(file)[0]!
     return {
       file: row.file,
       href: row.href,
-      theorems: row.theorems.length,
+      quantum: row.file === QUANTUM_FILE,
+      theorems: row.theorems.map((s) => ({
+        key: s.key,
+        role: s.role,
+        claim: s.claim,
+        prior: theoremHrefOf(s.key),
+      })),
     }
   })
   const holds =
     inner.holds === true &&
     qpuLeanAxiomsHolds(inner) &&
     leads.length > 0 &&
+    leads[0]?.file === QUANTUM_FILE &&
+    quantum.keys.length === occupancyQuantumKeysOf().length &&
     leads.every((row) => {
       const u = new URL(row.href)
       return (
@@ -47,13 +128,55 @@ export const qpuUnrealAxiomsOf = () => {
         u.hostname === 'uuidna.com' &&
         u.pathname === `/lean/${row.file}` &&
         row.file.endsWith('.lean') &&
-        row.theorems > 0
+        row.href === axiomHrefOf(row.file) &&
+        row.theorems.length > 0 &&
+        row.theorems.every((t) => new URL(t.prior).pathname === `/theorem/${t.key}`) &&
+        (row.file === QUANTUM_FILE) === row.quantum
       )
     })
+  const lines = discoveryLinesOf(leads)
+  const lineHold =
+    lines.length > leads.length &&
+    lines.length >= VE_FACES &&
+    lines.some((l) => l.quantum === true) &&
+    lines.every((l) => {
+      const from = new URL(l.from)
+      const to = new URL(l.to)
+      const lean = new URL(l.lean)
+      return (
+        from.protocol === 'https:' &&
+        to.protocol === 'https:' &&
+        lean.protocol === 'https:' &&
+        from.hostname === 'uuidna.com' &&
+        to.hostname === 'uuidna.com' &&
+        lean.hostname === LEAN_PUB &&
+        to.pathname === `/theorem/${l.key}` &&
+        from.pathname === `/lean/${l.file}` &&
+        lean.pathname === '/axioms'
+      )
+    })
+  const format = {
+    roles: ['is', 'can', 'may'] as const,
+    proof: 'https' as const,
+    file: '.lean' as const,
+    claim: true as const,
+  }
+  const formatHold =
+    leads.every((row) =>
+      row.file.endsWith(format.file) &&
+      row.theorems.every((t) =>
+        (format.roles as readonly string[]).includes(t.role) &&
+        t.prior.startsWith('https://uuidna.com/theorem/') &&
+        t.claim.length > 0,
+      ),
+    )
   return {
     ...inner,
     kind: 'axioms' as const,
-    holds,
+    holds: holds && lineHold && formatHold,
+    quantum,
+    format,
+    lines,
     leads,
   }
 }
@@ -64,5 +187,17 @@ export const qpuUnrealAxiomsHolds = (a = qpuUnrealAxiomsOf()): boolean =>
   a.axiom.seat === 'empty' &&
   a.faces.length === VE_FACES &&
   a.leads.length > 0 &&
+  a.leads[0]!.file === QUANTUM_FILE &&
+  a.leads[0]!.quantum === true &&
+  a.quantum.file === QUANTUM_FILE &&
+  a.quantum.amplitudes === qpuTwoNOf(VE_FACES) &&
+  a.quantum.merge === true &&
+  a.quantum.interact === true &&
+  a.format.proof === 'https' &&
+  a.format.file === '.lean' &&
+  a.format.roles.length === 3 &&
+  a.lines.length > a.leads.length &&
+  a.lines.some((l) => l.quantum === true && l.file === QUANTUM_FILE) &&
+  a.lines.every((l) => l.lean.startsWith('https://lean.uuidna.com/') && l.to.includes(`/theorem/${l.key}`)) &&
   a.leads[0]!.href.startsWith(`${LEAN_HOST}/`) &&
   qpuLeanAxiomsHolds(a)
