@@ -1,11 +1,13 @@
 ---
 title: QPU locale
-description: Same Unreal translator reading as /translator. Eight Epic localization dashboard tiles on the handle. Culture empty. Hardware QPU lane stays empty.
+description: Same Unreal translator reading as /translator. Fourteen cultures and fourteen programming languages. String empty. Hardware QPU lane stays empty.
 outline: deep
 ---
 
 # QPU locale
 
-The locale reading is **[Unreal translator](/translator)**: fourteen localization cultures, eight Epic documentation tiles, five gather methods, four key tracks. Culture empty. Literature stays at `/literature`.
+The locale reading is **[Unreal translator](/translator)**: fourteen localization cultures and fourteen programming languages occupy VE faces. String empty. Hardware QPU lane stays empty.
+<!-- TODO: chrome notes stay in src/; drop startsWith from the plane -->
+ Chrome must not `startsWith('/lo')`.
 
 `curl -sS https://unreal.uuidna.com/locale`

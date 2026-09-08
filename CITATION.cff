@@ -1,73 +1,38 @@
 cff-version: 1.2.0
-title: "The QPU worker: three readings of one machine"
-message: "If you use this software, please cite it as below."
+title: "Unreal QPU Engine"
+message: "If you use this software, please cite it using the metadata from this file."
 type: software
 authors:
   - family-names: Rouschev
     given-names: Tsvetan
     orcid: "https://orcid.org/0009-0000-7312-9778"
     email: ceccec@psg.bg
-    website: "https://revolut.me/ceccec"
-    affiliation: "uuidna"
-abstract: >-
-  QPU (quantum processing unit) worker at https://qpu.uuidna.com.
-  Three constructor readings of one machine: empty QPU seat, BindingPoint
-  pentagram (CPU, GPU, RAM, CACHE, STORAGE), and hologram planes.
-  Captain coins (Revolut): https://revolut.me/ceccec
-  Parent software uuidna first/standing archive DOI 10.5281/zenodo.22256708.
+    affiliation: uuidna
 license: CC-BY-NC-ND-4.0
 version: "0.3.1"
 date-released: "2026-09-07"
-url: "https://qpu.uuidna.com"
-repository-code: "https://github.com/uuidna/qpu"
-repository-artifact: "https://www.npmjs.com/package/@uuidna/qpu"
-contact:
-  - family-names: Rouschev
-    given-names: Tsvetan
-    orcid: "https://orcid.org/0009-0000-7312-9778"
-    email: ceccec@psg.bg
-    website: "https://revolut.me/ceccec"
-identifiers:
-  - type: url
-    value: "https://qpu.uuidna.com"
-    description: Live worker
-  - type: url
-    value: "https://revolut.me/ceccec"
-    description: Captain coins (Revolut)
-  - type: doi
-    value: "10.5281/zenodo.22256708"
-    description: uuidna first standing archive DOI — proofs this worker cites
+url: "https://unreal.uuidna.com"
+repository-code: "https://github.com/uuidna/unreal"
+repository-artifact: "https://www.npmjs.com/package/@uuidna/unreal"
+abstract: >-
+  Cloudflare Worker occupying Unreal Engine faces on inner QPU constructors:
+  empty seat, BindingPoint width (CPU, GPU, RAM, CACHE, STORAGE), and hologram
+  planes. Runtime @uuidna/qpu. Not a hardware quantum processing unit. Proofs
+  live on uuidna (DOI 10.5281/zenodo.22256708).
 keywords:
-  - QPU
-  - quantum processing unit
-  - quantum computing
-  - quantum computer
-  - quantum supremacy
-  - Qiskit
-  - Cirq
-  - qubit
-  - quantum software
-  - BindingPoint
+  - qpu
+  - unreal
+  - unreal-engine
+  - unreal-academy
+  - unreal-apps
+  - unreal-bindings
+  - quantum-processing-unit
+  - quantum-computing
   - uuidna
-  - Revolut
-preferred-citation:
-  type: software
-  authors:
-    - family-names: Rouschev
-      given-names: Tsvetan
-      orcid: "https://orcid.org/0009-0000-7312-9778"
-      website: "https://revolut.me/ceccec"
-  title: "The QPU worker: three readings of one machine"
-  version: "0.3.1"
-  year: 2026
-  month: 9
-  date-released: "2026-09-07"
-  url: "https://qpu.uuidna.com"
-  repository-code: "https://github.com/uuidna/qpu"
-  license: CC-BY-NC-ND-4.0
-  abstract: >-
-    Constructor readings at https://qpu.uuidna.com. Captain coins
-    https://revolut.me/ceccec. Stands on uuidna DOI 10.5281/zenodo.22256708.
+  - cloudflare-workers
+  - hologram
+  - binding-point
+  - pentagram
 references:
   - type: software
     title: "uuidna — content-addressed identity, honest by construction"
@@ -75,8 +40,6 @@ references:
       - family-names: Rouschev
         given-names: Tsvetan
         orcid: "https://orcid.org/0009-0000-7312-9778"
-        website: "https://revolut.me/ceccec"
     doi: "10.5281/zenodo.22256708"
     url: "https://doi.org/10.5281/zenodo.22256708"
     year: 2026
-    notes: "First standing uuidna software-archive DOI this QPU cites."

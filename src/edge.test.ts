@@ -29,7 +29,6 @@ test('GET /seat /width /hologram and well-known', async () => {
   assert.ok(disc.readings.includes('superpositions'))
   assert.ok(disc.readings.includes('nav'))
   assert.ok(disc.readings.includes('chip'))
-  assert.ok(disc.readings.includes('unreal'))
   const chip = await (await get('/chip')).json() as { claimed: boolean; holds: boolean; hardware: { seat: string }; merkaba: { fuse: number; rays: number; rotors: number } }
   assert.equal(chip.claimed, true)
   assert.equal(chip.holds, true)
@@ -56,12 +55,23 @@ test('nav sidebar search superpositions are computed upon request', async () => 
   const nav = await (await get('/nav')).json() as { nav: { items: unknown[] }[] }
   assert.ok(nav.nav.length >= 3)
   const side = await (await get('/sidebar?path=/face/3')).json() as { sidebar: { items: unknown[] }[] }
-  assert.equal(side.sidebar[0]!.items.length, VE_FACES)
+  assert.ok(side.sidebar.some((g) => g.items.length === VE_FACES))
   const search = await (await get('/search?q=pentagram')).json() as { hits: unknown[] }
   assert.ok(search.hits.length > 0)
-  const sup = await (await get('/superpositions')).json() as { superpositions: { reflections: unknown[] }[] }
+  const sup = await (await get('/superpositions')).json() as { superpositions: { face: number; door: number; referer: number; angles: { hue: number } }[] }
   assert.equal(sup.superpositions.length, VE_FACES)
-  assert.equal(sup.superpositions[0]!.reflections.length, VE_FACES)
+  assert.equal(sup.superpositions[0]!.door, sup.superpositions[0]!.referer % 6)
+  assert.equal(sup.superpositions[0]!.angles.hue, 40)
+  const gateways = await (await get('/gateways')).json() as { neighbours: number; holds: boolean; gateways: { capacity: number }[] }
+  assert.equal(gateways.neighbours, VE_FACES)
+  assert.equal(gateways.holds, true)
+  assert.equal(gateways.gateways.length, VE_FACES)
+  const face = await (await get('/face/0')).json() as { kind: string; face: number; neighbour: number; holds: boolean }
+  assert.equal(face.kind, 'gateway')
+  assert.equal(face.face, 0)
+  assert.equal(face.holds, true)
+  const gone = await get('/face/14')
+  assert.equal(gone.status, 404)
 })
 
 test('Accept text/html uses ASSETS when bound', async () => {

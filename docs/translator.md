@@ -1,69 +1,55 @@
 ---
 title: Unreal translator
-description: Fourteen localization cultures, eight Epic dashboard and PO tiles, five gather methods on the BindingPoint. Culture empty. Hardware QPU lane stays empty.
+description: Fourteen localization cultures and fourteen programming languages occupy VE faces. String empty. Hardware QPU lane stays empty.
 outline: deep
 ---
 
-# Unreal translator <Badge type="warning" text="culture empty" />
+# Unreal translator <Badge type="warning" text="string empty" />
 
-<script setup>
-import { qpuUnrealTranslatorOf } from '../src/translator.ts'
-const translator = qpuUnrealTranslatorOf()
-</script>
+Product `{{ reading.product }}`. Holds `{{ reading.holds }}`. Seat `{{ reading.seat }}`. Culture `{{ reading.culture.seat }}`. Language `{{ reading.language.seat }}`. String `{{ reading.string.seat }}`.
 
-Product `{{ translator.product }}`. Holds `{{ translator.holds }}`. Seat `{{ translator.seat }}`. Culture `{{ translator.culture.seat }}`. Engine `{{ translator.engine }}`.
+Occupancy of locales and every programming language. Not a live compile and not a translated string.
+<!-- TODO: chrome notes stay in src/; drop startsWith from the plane -->
+ Chrome must not `startsWith('/lo')`.
 
-Occupancy of the localization dashboard and cultures. Not a translated string. Narrative stays at [Literature](/literature).
-
-## Cultures · {{ translator.faces }} plugin faces
+## Cultures · {{ reading.faces }} faces
 
 <table>
   <thead>
-    <tr><th>Face</th><th>Plugin</th><th>Culture</th></tr>
+    <tr><th>Face</th><th>Culture</th></tr>
   </thead>
   <tbody>
-    <tr v-for="c in translator.cultures" :key="c.face">
+    <tr v-for="c in reading.cultures" :key="'c-' + c.face">
       <td>{{ c.face }}↔{{ c.opposite }}</td>
-      <td>{{ c.plugin }}</td>
       <td>{{ c.name }}</td>
     </tr>
   </tbody>
 </table>
 
-## Census · {{ translator.handle }} Epic docs
+## Languages · {{ reading.faces }} programming languages
 
 <table>
   <thead>
-    <tr><th>Tile</th><th>Filter</th><th>Docs</th></tr>
+    <tr><th>Face</th><th>Language</th></tr>
   </thead>
   <tbody>
-    <tr v-for="c in translator.census" :key="c.slug">
+    <tr v-for="l in reading.languages" :key="'l-' + l.face">
+      <td>{{ l.face }}↔{{ l.opposite }}</td>
+      <td>{{ l.name }}</td>
+    </tr>
+  </tbody>
+</table>
+
+## Census · {{ reading.handle }} uuidna.com theorems
+
+<table>
+  <thead>
+    <tr><th>Tile</th><th>Theorem</th></tr>
+  </thead>
+  <tbody>
+    <tr v-for="c in reading.census" :key="c.slug">
       <td>{{ c.name }}</td>
-      <td>{{ c.filter }}</td>
       <td><a :href="c.href">{{ c.slug }}</a></td>
     </tr>
   </tbody>
 </table>
-
-## Methods · BindingPoint
-
-<table>
-  <thead>
-    <tr><th>Method</th><th>Point</th><th>Play</th></tr>
-  </thead>
-  <tbody>
-    <tr v-for="m in translator.methods" :key="m.name">
-      <td>{{ m.name }}</td>
-      <td><code>{{ m.point }}</code></td>
-      <td>{{ m.play }}</td>
-    </tr>
-  </tbody>
-</table>
-
-## Tracks · tetra
-
-{{ translator.tracks.map(t => t.name + ' · ' + t.stream).join(' · ') }}
-
-::: info JSON
-`curl -sS https://unreal.uuidna.com/translator` · `curl -sS https://unreal.uuidna.com/locale`
-:::

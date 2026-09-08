@@ -6,9 +6,7 @@ outline: deep
 
 # Merkaba
 
-The merkaba reading is the novelty chip: two tetrahedra (4+4 vertices) and two counter-rotating 7-ray rosettes fused at void 0.
-
-See **[Novelty chip](/chip)** for the constructors, Lean keys, and CPU/GPU balance.
+The merkaba reading is the inner QPU novelty chip: [https://qpu.uuidna.com/merkaba](https://qpu.uuidna.com/merkaba). Occupancy JSON on this host is the same as [Novelty chip](/chip). Hardware QPU lane stays empty.
 
 ::: info JSON
 `curl -sS https://unreal.uuidna.com/merkaba`

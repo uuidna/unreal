@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { QPU_HOST, VE_FACES } from './hologram.js'
 import { LEAN_HOST, qpuStandingFilesOf, qpuStandingHolds, qpuStandingOf, standingByFileOf } from './standing.js'
 import { qpuSidebarOf } from './chrome.js'
 import { handleQpuFetch } from './edge.js'
@@ -30,12 +31,31 @@ test('paper sidebar groups standing by axiom file', () => {
   assert.ok(groups[0]!.items[0]!.link.startsWith('https://uuidna.com/theorem/'))
 })
 
-test('GET /standing and MCP qpu_standing by file', async () => {
-  const res = await handleQpuFetch(new Request('https://qpu.uuidna.com/standing'))
+test('GET /standing and /census and MCP qpu_standing match; /paper stays the overview', async () => {
+  const res = await handleQpuFetch(new Request(`https://${QPU_HOST}/standing`))
   assert.equal(res.status, 200)
-  const body = await res.json() as { files: string[]; byFile: { file: string }[] }
+  const body = await res.json() as { files: string[]; byFile: { file: string }[]; kind: string; holds: boolean }
+  assert.equal(body.kind, 'standing')
+  assert.equal(body.holds, true)
   assert.ok(body.files.includes('Qpu.lean'))
   assert.equal(body.byFile.length, body.files.length)
+  const alias = await handleQpuFetch(new Request(`https://${QPU_HOST}/census`))
+  assert.equal(alias.status, 200)
+  assert.equal((await alias.json() as { kind: string }).kind, 'standing')
+  const paper = await handleQpuFetch(new Request(`https://${QPU_HOST}/paper`))
+  assert.equal(paper.status, 200)
+  assert.notEqual((await paper.json() as { kind?: string }).kind, 'standing')
   const mcp = await qpuMcpCall('qpu_standing', { file: 'Qpu.lean' }) as { files: string[] }
   assert.deepEqual(mcp.files, ['Qpu.lean'])
+  const named = await qpuMcpCall('qpu_census', {}) as { kind: string }
+  assert.equal(named.kind, 'standing')
+})
+
+test('chrome does not let /census steal /cdn; startsWith /ce is refused', () => {
+  assert.equal('/cdn'.startsWith('/census'), false)
+  assert.equal('/census'.startsWith('/cdn'), false)
+  assert.equal('/cited'.startsWith('/census'), false)
+  assert.equal('/census'.startsWith('/ce'), true)
+  assert.equal(qpuSidebarOf('/standing')[0]!.items.length, VE_FACES)
+  assert.equal(qpuSidebarOf('/census')[0]!.items.length, VE_FACES)
 })

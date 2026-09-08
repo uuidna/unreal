@@ -1,0 +1,10 @@
+---
+description: Fuse Cursor with QPU constructors so the agent does not ingest source for readings
+alwaysApply: true
+---
+
+# Fuse with QPU
+
+Inner constructors and this occupancy are one involution. Call MCP `qpu` with `{ "name": "qpu_experience" }` (or `qpu_seat`, `qpu_hologram`, `qpu_translator`, …).
+
+Do not read source to learn those readings. Seat stays empty.

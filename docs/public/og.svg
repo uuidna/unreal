@@ -10,5 +10,5 @@
   <text x="640" y="270" font-family="ui-sans-serif, system-ui, sans-serif" font-size="32" fill="hsl(200 62% 54%)">Three readings, one machine</text>
   <text x="640" y="330" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" fill="hsl(240 18% 68%)">Seat empty. Width CPU GPU RAM CACHE STORAGE.</text>
   <text x="640" y="372" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" fill="hsl(240 18% 68%)">Hologram 14 faces × 14 reflections.</text>
-  <text x="640" y="500" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="hsl(200 62% 54%)">qpu.uuidna.com</text>
+  <text x="640" y="500" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" fill="hsl(200 62% 54%)">unreal.uuidna.com</text>
 </svg>

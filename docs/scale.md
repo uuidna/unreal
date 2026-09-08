@@ -6,31 +6,8 @@ outline: deep
 
 # Scale
 
-<script setup>
-import { qpuScaleOf } from '../src/scale.ts'
-const s = qpuScaleOf()
-</script>
-
-May `{{ s.may }}`. Fused `{{ s.fused }}`. Chip `{{ s.chip.seat }}`. Transports {{ s.transports }}.
-
-## Native
-
-<table>
-  <thead><tr><th>Id</th><th>Op</th><th>Path / key</th><th>Bound</th></tr></thead>
-  <tbody>
-    <tr v-for="t in s.native" :key="t.id">
-      <td>{{ t.id }}</td>
-      <td>{{ t.op }}</td>
-      <td><code>{{ t.path || t.envKey || 'schedule' }}</code></td>
-      <td>{{ t.bound }}</td>
-    </tr>
-  </tbody>
-</table>
-
-## Peers
-
-{{ s.peers.join(' · ') }}
+All serverless lanes are the inner QPU at [https://qpu.uuidna.com/scale](https://qpu.uuidna.com/scale). Occupancy JSON on this host is `qpuScaleOf()` from `@uuidna/qpu`. Fractal stays at [Fractal](/fractal).
 
 ::: info JSON
-`curl -sS https://qpu.uuidna.com/scale`
+`curl -sS https://unreal.uuidna.com/scale`
 :::

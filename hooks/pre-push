@@ -6,7 +6,7 @@ if [ ! -f package.json ]; then
   echo "pre-push: HARD — package.json missing. Push BLOCKED."
   exit 1
 fi
-echo "pre-push: HARD — npm run ci (audit · tests · derived paper · docs · wrangler dry-run)"
+echo "pre-push: HARD — npm run ci (tests · docs:build)"
 npm run ci
 status=$?
 if [ $status -ne 0 ]; then

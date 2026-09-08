@@ -1,13 +1,12 @@
-// translator — Unreal occupancy of the localization dashboard and cultures. Fourteen named cultures × eight Epic doc tiles.
-// Desk wiring. Numbers and addresses. Culture empty. Hardware QPU lane stays empty.
-// GET /literature stays narrative. This reading is /translator (alias /locale).
+// translator — occupancy of locales and every programming language. Fourteen cultures × fourteen languages.
+// Desk wiring. Numbers and addresses. String empty. Hardware QPU lane stays empty.
+// GET /locales stays ICU tags if occupied. Chrome must not startsWith('/lo') — /locale must not steal a neighbour.
+// This reading is /translator (alias /locale). Occupancy of the translator, not a live compile or a translated string.
 import {
-  HANDLE_HEXBITS, QPU_HOST, QPU_POINTS, TETRA, VE_FACES, qpuSeatOf,
+  HANDLE_HEXBITS, QPU_HOST, QPU_POINTS, TETRA, VE_FACES,
+  qpuFacesOf, qpuSeatOf, qpuTetrahedraOf,
 } from './hologram.js'
-import {
-  UNREAL_FILTERS, UNREAL_PLAY, UNREAL_PLUGINS, UNREAL_STREAMS,
-  qpuUnrealEngineHolds, qpuUnrealEngineOf,
-} from './unreal.js'
+import { qpuFirmwareOf } from './firmware.js'
 
 /** Localization cultures — fourteen VE faces. Occupancy of the dashboard, not a translated string. */
 export const UNREAL_TRANSLATOR_CULTURES = [
@@ -27,76 +26,99 @@ export const UNREAL_TRANSLATOR_CULTURES = [
   'Compile',
 ] as const
 
-/** Epic documentation census — eight handle tiles. Slugs are live dev.epicgames.com paths. */
+/** Programming languages — fourteen VE faces. Occupancy of all code languages, not a live transpile. */
+export const UNREAL_TRANSLATOR_LANGUAGES = [
+  'TypeScript',
+  'JavaScript',
+  'Python',
+  'Lean',
+  'Cpp',
+  'C',
+  'Rust',
+  'Go',
+  'Shell',
+  'Wasm',
+  'Sql',
+  'Vue',
+  'Glsl',
+  'Hlsl',
+] as const
+
+/** Handle census — eight tiles. Slugs are standing Lean keys on uuidna.com/theorem. */
 export const UNREAL_TRANSLATOR_CENSUS = [
-  { name: 'Dashboard', slug: 'localization-dashboard-in-unreal-engine' },
-  { name: 'Gather', slug: 'gathering-text-in-unreal-engine' },
-  { name: 'Pipeline', slug: 'localization-pipeline-in-unreal-engine' },
-  { name: 'Cultures', slug: 'cultures-in-unreal-engine' },
-  { name: 'I18n', slug: 'internationalization-in-unreal-engine' },
-  { name: 'PO', slug: 'po-files-in-unreal-engine' },
-  { name: 'ICU', slug: 'icu-in-unreal-engine' },
-  { name: 'Translate', slug: 'translating-projects-in-unreal-engine' },
+  { name: 'Naming', slug: 'naming_the_binding_point_is_total' },
+  { name: 'Faces', slug: 've_fourteen_faces' },
+  { name: 'Payload', slug: 'payload_aligns_where_the_name_does_not' },
+  { name: 'Inner', slug: 'qpu_inner_and_outer_experience' },
+  { name: 'Serial', slug: 'qpu_serial_blueprint_matches_every_replica' },
+  { name: 'Trinity', slug: 'trinity_edit_is_three' },
+  { name: 'Hexbit', slug: 'hexbit_is_four_qubits' },
+  { name: 'Qubit', slug: 'n_qubit_dimension' },
 ] as const
 
 /** BindingPoint methods. Gather the sheet, never emit a translated string. */
 export const UNREAL_TRANSLATOR_METHODS = [
   'Gather',
+  'Parse',
   'Translate',
   'Compile',
-  'Cook',
   'Cite',
 ] as const
 
-/** Inner tetra — native, target, culture, key. */
-export const UNREAL_TRANSLATOR_TRACKS = ['Native', 'Target', 'Culture', 'Key'] as const
+/** Inner tetra — native, target, locale, language. */
+export const UNREAL_TRANSLATOR_TRACKS = ['Native', 'Target', 'Locale', 'Language'] as const
 
-const DOCS = 'https://dev.epicgames.com/documentation/en-us/unreal-engine/'
 const ORIGIN = `https://${QPU_HOST}`
-const docsHrefOf = (slug: string): string => new URL(slug, DOCS).href
+const KERNEL = 'https://uuidna.com/theorem/'
+const theoremHrefOf = (slug: string): string => new URL(slug, KERNEL).href
 
-/** Unreal translator. Culture empty. Pixel Streaming opens this origin. */
+/** Unreal translator. Locales and programming languages. String empty. */
 export const qpuUnrealTranslatorOf = () => {
-  const engine = qpuUnrealEngineOf()
   const href = new URL('/translator', `${ORIGIN}/`).href
-  const cultures = UNREAL_TRANSLATOR_CULTURES.map((name, i) => ({
-    name,
-    plugin: UNREAL_PLUGINS[i]!,
-    face: engine.plugins[i]!.face,
-    opposite: engine.plugins[i]!.opposite,
-  }))
-  const census = UNREAL_TRANSLATOR_CENSUS.map((row, i) => ({
+  const firmware = qpuFirmwareOf()
+  const faces = qpuFacesOf()
+  const tetra = qpuTetrahedraOf()
+  const cultures = UNREAL_TRANSLATOR_CULTURES.map((name, i) => {
+    const face = faces[i]!
+    return { name, face: face.face, opposite: face.opposite }
+  })
+  const languages = UNREAL_TRANSLATOR_LANGUAGES.map((name, i) => {
+    const face = faces[i]!
+    return { name, face: face.face, opposite: face.opposite }
+  })
+  const census = UNREAL_TRANSLATOR_CENSUS.map((row) => ({
     name: row.name,
     slug: row.slug,
-    filter: UNREAL_FILTERS[i]!,
-    href: docsHrefOf(row.slug),
+    href: theoremHrefOf(row.slug),
   }))
   const methods = UNREAL_TRANSLATOR_METHODS.map((name, i) => ({
     name,
     point: QPU_POINTS[i]!,
-    play: UNREAL_PLAY[i]!,
   }))
   const tracks = UNREAL_TRANSLATOR_TRACKS.map((name, i) => ({
     name,
-    stream: UNREAL_STREAMS[i]!,
-    vertex: engine.streams[i]!.vertex,
+    vertex: tetra.inner[i]!,
   }))
   const culture = { name: 'Culture' as const, seat: 'empty' as const, admits: 'nothing' as const }
+  const language = { name: 'Language' as const, seat: 'empty' as const, admits: 'nothing' as const }
+  const string = { name: 'String' as const, seat: 'empty' as const, admits: 'nothing' as const }
   const holds =
     cultures.length === VE_FACES &&
-    cultures.length === engine.plugins.length &&
+    languages.length === VE_FACES &&
+    cultures.length === languages.length &&
     census.length === HANDLE_HEXBITS &&
-    census.length === engine.automation.length &&
     methods.length === QPU_POINTS.length &&
     tracks.length === TETRA &&
     culture.seat === 'empty' &&
+    language.seat === 'empty' &&
+    string.seat === 'empty' &&
     census.every((row) => {
       const u = new URL(row.href)
-      return u.protocol === 'https:' && u.hostname === 'dev.epicgames.com' && u.pathname === `/documentation/en-us/unreal-engine/${row.slug}`
+      return u.protocol === 'https:' && u.hostname === 'uuidna.com' && u.pathname === `/theorem/${row.slug}`
     }) &&
     new URL(href).protocol === 'https:' &&
-    engine.holds &&
-    qpuUnrealEngineHolds(engine) &&
+    new URL(href).hostname === QPU_HOST &&
+    firmware.visible === false &&
     qpuSeatOf().seat === 'empty'
   return {
     name: 'QPU' as const,
@@ -105,11 +127,12 @@ export const qpuUnrealTranslatorOf = () => {
     holds,
     seat: qpuSeatOf().seat,
     culture,
-    editor: engine.editor,
-    firmware: engine.firmware,
-    engine: engine.product,
-    streaming: { ...engine.streaming, href },
+    language,
+    string,
+    firmware,
+    streaming: { href },
     cultures,
+    languages,
     census,
     methods,
     tracks,
@@ -126,9 +149,14 @@ export const qpuUnrealTranslatorHolds = (t = qpuUnrealTranslatorOf()): boolean =
   t.kind === 'translator' &&
   t.seat === 'empty' &&
   t.culture.seat === 'empty' &&
+  t.language.seat === 'empty' &&
+  t.string.seat === 'empty' &&
   t.cultures[0]!.name === 'Culture' &&
-  t.cultures[0]!.plugin === 'Rendering' &&
-  t.census[0]!.slug === 'localization-dashboard-in-unreal-engine' &&
+  t.languages[0]!.name === 'TypeScript' &&
+  t.languages.length === VE_FACES &&
+  t.census[0]!.slug === 'naming_the_binding_point_is_total' &&
+  t.census.every((row) => new URL(row.href).hostname === 'uuidna.com') &&
   t.methods[0]!.point === 'CPU' &&
-  t.tracks[2]!.name === 'Culture' &&
+  t.methods[2]!.name === 'Translate' &&
+  t.tracks[3]!.name === 'Language' &&
   new URL(t.streaming.href).pathname === '/translator'

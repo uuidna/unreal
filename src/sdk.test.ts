@@ -5,63 +5,43 @@ import * as lib from './index.js'
 /** Public Holds on the @uuidna/unreal package door. Called with no args — each constructor supplies its default. */
 const HOLDS = [
   'qpuChipHolds',
+  'qpuFastenHolds',
   'qpuExperienceHolds',
+  'qpuVersionMaskHolds',
+  'qpuCaptainOrdersHolds',
   'qpuOgHolds',
   'qpuFractalHolds',
   'qpuCompareHolds',
   'qpuPackagesHolds',
-  'qpuUnrealEngineHolds',
   'qpuLiveHolds',
-  'qpuUnrealAcademyHolds',
-  'qpuUnrealMillenniumHolds',
-  'qpuUnrealPoemsHolds',
-  'qpuUnrealAppsHolds',
-  'qpuUnrealBindingsHolds',
-  'qpuUnrealReleasesHolds',
+  'qpuUnrealLiveHolds',
+  'qpuUnrealExperienceHolds',
+  'qpuEventsHolds',
+  'qpuSearchHolds',
+  'qpuStandingHolds',
+  'qpuFirmwareHolds',
+  'qpuConfigHolds',
+  'qpuPayloadHolds',
+  'qpuUnrealTranslatorHolds',
+  'qpuUnrealEngineHolds',
+  'qpuUnrealWorldsHolds',
+  'qpuUnrealBinariesHolds',
+  'qpuUnrealEngineLoadHolds',
+  'qpuUnrealScanHolds',
+  'qpuUnrealTradingHolds',
+  'qpuUnrealHardwareHolds',
+  'qpuUnrealEventsHolds',
+  'qpuUnrealBootHolds',
+  'qpuUnrealStandingHolds',
   'qpuUnrealTheoremsHolds',
   'qpuUnrealAxiomsHolds',
-  'qpuUnrealWorldsHolds',
-  'qpuUnrealMusicHolds',
-  'qpuUnrealArtHolds',
-  'qpuUnrealLiteratureHolds',
-  'qpuUnrealMathHolds',
-  'qpuUnrealSpeechHolds',
-  'qpuUnrealTranslatorHolds',
-  'qpuUnrealHumanHolds',
-  'qpuUnrealDesignHolds',
-  'qpuUnrealQualityHolds',
-  'qpuUnrealBattleHolds',
-  'qpuUnrealStrategiesHolds',
-  'qpuUnrealDocsHolds',
-  'qpuUnrealAuditHolds',
-  'qpuUnrealMessageHolds',
-  'qpuUnrealGraphHolds',
-  'qpuUnrealCardHolds',
-  'qpuUnrealAnimationHolds',
-  'qpuUnrealLocalesHolds',
-  'qpuUnrealLibraryHolds',
-  'qpuUnrealCollectionsHolds',
-  'qpuUnrealRolesHolds',
-  'qpuUnrealIconsHolds',
-  'qpuUnrealSymbolsHolds',
-  'qpuUnrealGamesHolds',
-  'qpuUnrealHeartHolds',
-  'qpuUnrealFontsHolds',
-  'qpuUnrealSquadHolds',
-  'qpuUnrealCdnHolds',
-  'qpuUnrealAuthHolds',
-  'qpuUnrealChatHolds',
-  'qpuUnrealMailHolds',
-  'qpuUnrealImagineHolds',
-  'qpuUnrealSpeedHolds',
-  'qpuUnrealLedgerHolds',
-  'qpuUnrealKernelHolds',
-  'qpuUnrealNextHolds',
-  'qpuUnrealRadioHolds',
-  'qpuUnrealCalcHolds',
-  'qpuUnrealInvolutionHolds',
-  'qpuUnrealIHolds',
-  'qpuUnrealOsHolds',
+  'qpuOccupancySessionHolds',
+  'qpuCombinationsHolds',
+  'qpuMorphHolds',
+  'qpuFuseHolds',
+  'qpuSolidsHolds',
+  'qpuHandleMaskHolds',
+  'qpuGatewaysHolds',
 ] as const
 
 test('Unreal package names the worker, empty seat, and VitePress firmware', () => {
@@ -70,12 +50,21 @@ test('Unreal package names the worker, empty seat, and VitePress firmware', () =
   assert.equal(lib.qpuSeatOf().seat, 'empty')
   assert.equal(lib.qpuFirmwareOf().name, 'vitepress')
   assert.equal(lib.qpuFirmwareOf().visible, false)
-  assert.equal(lib.qpuUnrealEngineOf().product, 'Unreal QPU Engine')
+  assert.equal(lib.HEXBIT_BITS, 4)
   const pkg = lib.qpuPackagesOf()
-  assert.equal(pkg.runtime, 0)
+  assert.equal(pkg.runtime, 2)
+  assert.deepEqual(new Set(pkg.runtimeNames), new Set(['@uuidna/qpu', '@uuidna/lean']))
   assert.equal(pkg.holds, true)
   const proofs = lib.qpuProofsOf()
   assert.equal(proofs.concept.seat, 'empty')
+  assert.equal(proofs.concept.pqc, true)
+  assert.equal(proofs.concept.quantum, true)
+  assert.equal(proofs.concept.pure, true)
+  assert.equal(proofs.concept.agnostic, true)
+  assert.equal(proofs.concept.live, true)
+  assert.equal(proofs.concept.working, true)
+  assert.equal(proofs.concept.possibilities, lib.qpuTwoNOf(lib.VE_FACES))
+  assert.equal(proofs.concept.when, 'never')
   assert.equal(proofs.complete, true)
 })
 
@@ -93,12 +82,6 @@ test('package handleQpuFetch serves JSON readings a consumer would import', asyn
   const seat = await lib.handleQpuFetch(new Request(`https://${lib.QPU_HOST}/seat`))
   assert.equal(seat.status, 200)
   assert.equal((await seat.json() as { seat: string }).seat, 'empty')
-  const engine = await lib.handleQpuFetch(new Request(`https://${lib.QPU_HOST}/unreal`))
-  assert.equal(engine.status, 200)
-  const body = await engine.json() as { holds: boolean; firmware: { name: string; visible: boolean } }
-  assert.equal(body.holds, true)
-  assert.equal(body.firmware.name, 'vitepress')
-  assert.equal(body.firmware.visible, false)
   const disc = lib.qpuDiscoveryOf(`https://${lib.QPU_HOST}`)
   assert.equal(disc.host, lib.QPU_HOST)
   assert.ok(disc.mcp.endsWith('/mcp'))

@@ -1,11 +1,13 @@
 ---
-title: QPU cited
-description: Same Unreal theorems reading as /theorems. Eight live uuidna.com theorem tiles on the handle. Mint empty. Hardware QPU lane stays empty.
+title: Unreal occupies cited theorems
+description: Same Unreal occupancy of Lean theorems as /theorems. Mint empty. HTML publishes at lean.uuidna.com.
 outline: deep
 ---
 
-# QPU cited
+# Unreal occupies cited theorems
 
-The cited reading is **[Unreal theorems](/theorems)**: fourteen sealed keys, eight live theorem tiles, five cite methods, four axiom-wing tracks. Mint empty. The file census stays at [`/standing`](/standing).
+Same reading as [Theorems](/theorems). HTML publishes at [https://lean.uuidna.com/cited](https://lean.uuidna.com/cited).
 
+::: info JSON
 `curl -sS https://unreal.uuidna.com/cited`
+:::

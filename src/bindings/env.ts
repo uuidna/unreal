@@ -1,1 +1,1 @@
-export type { QpuEnv } from './types.js'
+export type { QpuEnv } from '@uuidna/qpu'

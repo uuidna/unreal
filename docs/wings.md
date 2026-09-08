@@ -1,11 +1,13 @@
 ---
-title: QPU wings
-description: Same Unreal axioms reading as /axioms. Eight live uuidna.com/lean tiles on the handle. Axiom empty. Hardware QPU lane stays empty.
+title: Unreal occupies axiom wings
+description: Same Unreal occupancy of Lean axioms as /axioms. Axiom empty. HTML publishes at lean.uuidna.com.
 outline: deep
 ---
 
-# QPU wings
+# Unreal occupies axiom wings
 
-The wings reading is **[Unreal axioms](/axioms)**: fourteen Lean files, eight live `/lean` tiles, five audit methods, four kernel tracks. Axiom empty. The file census stays at [`/standing`](/standing).
+Same reading as [Axioms](/axioms). HTML publishes at [https://lean.uuidna.com/wings](https://lean.uuidna.com/wings).
 
+::: info JSON
 `curl -sS https://unreal.uuidna.com/wings`
+:::

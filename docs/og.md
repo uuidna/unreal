@@ -6,24 +6,7 @@ outline: deep
 
 # Hero · Open Graph
 
-<script setup>
-import { qpuOgOf } from '../src/og.ts'
-const og = qpuOgOf()
-const { svg: _svg, ...card } = og
-</script>
-
-The homepage hero **is** this card. Crawlers fetch `GET /og.svg`. Constructors return the same numbers.
-
-<img :src="card.path" :alt="card.alt" :width="card.width" :height="card.height" />
-
-| Field | Occupancy |
-| --- | --- |
-| Width | {{ card.width }} |
-| Height | {{ card.height }} |
-| Type | `{{ card.type }}` |
-| Seat | `{{ card.seat }}` |
-| Faces | {{ card.faces }} × {{ card.faces }} |
-| Href | [`{{ card.href }}`]({{ card.href }}) |
+The Open Graph hero is the inner QPU card at [https://qpu.uuidna.com/og](https://qpu.uuidna.com/og). Occupancy JSON and `GET /og.svg` on this host are `qpuOgOf()` from `@uuidna/qpu` after the licensed host rebinds to `unreal.uuidna.com`.
 
 ::: info JSON
 `curl -sS https://unreal.uuidna.com/og` · `curl -sS https://unreal.uuidna.com/og.svg`

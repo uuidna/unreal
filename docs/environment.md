@@ -4,6 +4,8 @@ title: Environment
 
 # Environment
 
-QPU auto-recognizes Worker bindings, `process.env`, host ISA, CPU cores, and WebGPU, then fuses them into one reading.
+Sandboxed fused environment is the inner QPU at [https://qpu.uuidna.com/environment](https://qpu.uuidna.com/environment). Occupancy JSON on this host is `qpuRecognizeOf()` from `@uuidna/qpu`. Fuse is HTTP GET of named domains only. Experiments unlimited. When never. The chip named QPU stays empty.
 
-The chip named QPU stays empty. `/environment` is always fused.
+::: info JSON
+`curl -sS https://unreal.uuidna.com/environment`
+:::

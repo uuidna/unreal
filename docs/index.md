@@ -1,43 +1,19 @@
 ---
 layout: home
 hero:
-  name: QPU
-  text: Three readings, one machine
-  tagline: Empty seat. BindingPoint width. Fourteen faces, fourteen reflections each.
+  name: Unreal
+  text: Occupancy of the inner QPU
+  tagline: Empty seat. BindingPoint width. Fourteen faces, fourteen reflections each. Inner machine at qpu.uuidna.com.
   actions:
     - theme: brand
       text: Hologram
       link: /hologram
     - theme: alt
-      text: Engine
-      link: /unreal
+      text: Chip
+      link: /chip
     - theme: alt
-      text: Academy
-      link: /academy
-    - theme: alt
-      text: Millennium
-      link: /millennium
-    - theme: alt
-      text: Apps
-      link: /apps
-    - theme: alt
-      text: Bindings
-      link: /mapping
-    - theme: alt
-      text: Releases
-      link: /releases
-    - theme: alt
-      text: Worlds
-      link: /worlds
-    - theme: alt
-      text: Music
-      link: /music
-    - theme: alt
-      text: Art
-      link: /art
-    - theme: alt
-      text: Human
-      link: /human
+      text: Translator
+      link: /translator
     - theme: alt
       text: Paper
       link: /paper
@@ -51,15 +27,25 @@ features:
     link: /seat
     linkText: GET /seat
   - icon: ★
-    title: Width
-    details: CPU GPU RAM CACHE STORAGE — a fan-out as wide as the smallest point.
-    link: /width
-    linkText: GET /width
+    title: Translator
+    details: Fourteen cultures and fourteen programming languages. String empty.
+    link: /translator
+    linkText: GET /translator
   - icon: ◆
     title: Hologram
-    details: 14 superpositions × 14 reflections. VitePress is invisible firmware of the Unreal QPU Engine.
+    details: 14 superpositions × 14 reflections. VitePress is invisible firmware of the QPU.
     link: /hologram
     linkText: GET /hologram
+  - icon: ▣
+    title: Lean
+    details: Theorems and axioms occupy the inner QPU. HTML publishes at lean.uuidna.com.
+    link: https://lean.uuidna.com/theorems
+    linkText: lean.uuidna.com
+  - icon: ▤
+    title: Hardware
+    details: Dedicated record of every named ISA and hardware point. Licensed 2^n even on i386. HTML publishes at hardware.uuidna.com.
+    link: https://hardware.uuidna.com/hardware
+    linkText: hardware.uuidna.com
 ---
 
 <script setup>
@@ -67,7 +53,7 @@ import { data } from './.vitepress/hologram.data.ts'
 </script>
 
 ::: tip Unreal QPU Engine
-VitePress is invisible firmware (`data-firmware=vitepress`). The viewport is the occupancy movie. Pixel Streaming / WebBrowserWidget open this host. UnrealEditor seat empty. {{ data.cells }} lattice cells. Seat `{{ data.seat.seat }}`.
+VitePress is invisible firmware (`data-firmware=vitepress`). The viewport is the occupancy movie. {{ data.cells }} lattice cells. Seat `{{ data.seat.seat }}`.
 :::
 
 Same host, two readings. A browser (`Accept: text/html`) gets this site. A machine gets JSON.

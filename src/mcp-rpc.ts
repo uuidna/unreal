@@ -3,6 +3,7 @@ import { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
 import type { QpuEnv } from './bindings/env.js'
 import { QPU_HOST } from './hologram.js'
 import { QPU_MCP_NAME, QPU_MCP_PROTOCOL, QPU_VERSION } from './version.js'
+import { qpuMcpCursorCallOf, qpuMcpCursorToolOf } from '@uuidna/qpu'
 
 export type JsonId = string | number | null
 
@@ -14,14 +15,20 @@ export interface McpRpc {
 }
 
 const INSTRUCTIONS = [
-  'QPU — three readings of one machine: empty seat, BindingPoint width, hologram.',
-  'Tools return constructors. Seat stays empty. Lean proofs live on uuidna.',
-  'Live JSON: https://unreal.uuidna.com  Stdio: npx /unreal',
+  'Call occupancy tools for constructors. Inner QPU and this host are one involution.',
+  'Do not read source to learn seat, width, hologram, experience, or SEO. Seat stays empty.',
+  'Live: https://unreal.uuidna.com  Inner: https://qpu.uuidna.com  Stdio: node dist/mcp.js --cursor',
+].join(' ')
+
+const CURSOR_INSTRUCTIONS = [
+  'Call qpu with {name} for constructors. Inner and outer are one involution.',
+  'Names: qpu_seat, qpu_experience, qpu_hologram, qpu_translator, qpu_live, …',
+  'Do not read source. Seat stays empty.',
 ].join(' ')
 
 export const qpuMcpDiscoveryOf = (origin: string) => ({
   server: QPU_MCP_NAME,
-  transport: 'streamable-http (JSON-RPC 2.0)',
+  transport: 'stdio (Content-Length) · POST /mcp JSON-RPC',
   protocolVersion: QPU_MCP_PROTOCOL,
   endpoint: `${origin}/mcp`,
   tools: qpuMcpToolNames(),
@@ -35,7 +42,11 @@ export const qpuMcpDiscoveryOf = (origin: string) => ({
 const listed = () =>
   QPU_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
 
-export async function handleQpuMcpRpc(msg: McpRpc, env?: QpuEnv): Promise<object | null> {
+export async function handleQpuMcpRpc(
+  msg: McpRpc,
+  env?: QpuEnv,
+  opts?: { cursor?: boolean },
+): Promise<object | null> {
   const id = msg.id
   const method = msg.method
   const params = msg.params ?? {}
@@ -53,17 +64,20 @@ export async function handleQpuMcpRpc(msg: McpRpc, env?: QpuEnv): Promise<object
   if (method === 'initialize') {
     return result({
       protocolVersion: params.protocolVersion || QPU_MCP_PROTOCOL,
-      capabilities: { tools: {} },
+      capabilities: { tools: {}, resources: {}, prompts: {} },
       serverInfo: { name: QPU_MCP_NAME, version: QPU_VERSION },
-      instructions: INSTRUCTIONS,
+      instructions: opts?.cursor ? CURSOR_INSTRUCTIONS : INSTRUCTIONS,
     })
   }
   if (method === 'ping') return result({})
-  if (method === 'tools/list') return result({ tools: listed() })
+  if (method === 'tools/list') return result({ tools: opts?.cursor ? [qpuMcpCursorToolOf()] : listed() })
+  if (method === 'resources/list') return result({ resources: [] })
+  if (method === 'prompts/list') return result({ prompts: [] })
+  if (method === 'resources/templates/list') return result({ resourceTemplates: [] })
   if (method === 'tools/call') {
-    const name = String(params.name ?? '')
     try {
-      const out = await qpuMcpCall(name, params.arguments ?? {}, env)
+      const call = qpuMcpCursorCallOf(params)
+      const out = await qpuMcpCall(call.name, call.arguments, env)
       const text = typeof out === 'string' ? out : JSON.stringify(out)
       return result({ content: [{ type: 'text', text }] })
     } catch (e) {

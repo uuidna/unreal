@@ -1,4 +1,4 @@
-// The QPU worker. JSON at https://unreal.uuidna.com. Imports compiled dist — Workers-safe, no Node builtins.
+// Unreal occupancy worker. JSON at https://unreal.uuidna.com. Inner QPU is @uuidna/qpu. Workers-safe, no Node builtins.
 import { handleQpuFetch } from './dist/edge.js'
 import { handleQpuEmail, handleQpuQueue, handleQpuScheduled } from './dist/scale.js'
 

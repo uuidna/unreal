@@ -1,8 +1,8 @@
-import { qpuFacesOf } from '../../src/hologram.ts'
+import { loadHologramOf } from '../.vitepress/hologram.data.ts'
 
 export default {
   paths() {
-    return qpuFacesOf().map((f) => ({
+    return loadHologramOf().faces.map((f) => ({
       params: { n: String(f.face), opposite: String(f.opposite) },
     }))
   },

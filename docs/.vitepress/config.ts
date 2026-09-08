@@ -1,180 +1,36 @@
-// docs/.vitepress/config.ts — nav and sidebar computed from the hologram constructors.
+// docs/.vitepress/config.ts — nav, sidebar, and readings from VitePress defineLoader (Payload CRUD).
+import '../../src/licence.ts'
 import { defineConfig } from 'vitepress'
-import { DONATE_URL, QPU_HOST, donateUrl, qpuFacesOf, qpuHologramOf, qpuSeatOf } from '../../src/hologram.ts'
-import { qpuNavOf, qpuSidebarOf } from '../../src/chrome.ts'
-import { qpuSeoOf } from '../../src/seo.ts'
-import { qpuOgDocOf } from '../../src/og.ts'
+import { loadHologramOf } from './hologram.data.ts'
 
-const ORIGIN = `https://${QPU_HOST}`
-const h = qpuHologramOf()
-const seat = qpuSeatOf()
+const pack = loadHologramOf()
+const ORIGIN = pack.origin
+const h = pack.hologram
+const seat = pack.seat
 
-const nav = qpuNavOf().map((g) => ({
+const nav = pack.nav.map((g) => ({
   text: g.text,
   items: g.items.map((it) => ({ text: it.text, link: it.link })),
 }))
 
-const sidebar: Record<string, ReturnType<typeof qpuSidebarOf>> = {
-  '/': qpuSidebarOf('/'),
-  '/seat': qpuSidebarOf('/seat'),
-  '/width': qpuSidebarOf('/width'),
-  '/hologram': qpuSidebarOf('/hologram'),
-  '/chip': qpuSidebarOf('/chip'),
-  '/merkaba': qpuSidebarOf('/merkaba'),
-  '/metrics': qpuSidebarOf('/metrics'),
-  '/fractal': qpuSidebarOf('/fractal'),
-  '/scale': qpuSidebarOf('/scale'),
-  '/og': qpuSidebarOf('/og'),
-  '/unreal': qpuSidebarOf('/unreal'),
-  '/engine': qpuSidebarOf('/engine'),
-  '/experience': qpuSidebarOf('/experience'),
-  '/involution': qpuSidebarOf('/involution'),
-  '/science': qpuSidebarOf('/science'),
-  '/domains': qpuSidebarOf('/domains'),
-  '/academy': qpuSidebarOf('/academy'),
-  '/school': qpuSidebarOf('/school'),
-  '/millennium': qpuSidebarOf('/millennium'),
-  '/clay': qpuSidebarOf('/clay'),
-  '/poems': qpuSidebarOf('/poems'),
-  '/sonnet': qpuSidebarOf('/sonnet'),
-  '/apps': qpuSidebarOf('/apps'),
-  '/products': qpuSidebarOf('/products'),
-  '/mapping': qpuSidebarOf('/mapping'),
-  '/input': qpuSidebarOf('/input'),
-  '/releases': qpuSidebarOf('/releases'),
-  '/versions': qpuSidebarOf('/versions'),
-  '/theorems': qpuSidebarOf('/theorems'),
-  '/cited': qpuSidebarOf('/cited'),
-  '/axioms': qpuSidebarOf('/axioms'),
-  '/wings': qpuSidebarOf('/wings'),
-  '/worlds': qpuSidebarOf('/worlds'),
-  '/levels': qpuSidebarOf('/levels'),
-  '/music': qpuSidebarOf('/music'),
-  '/audio': qpuSidebarOf('/audio'),
-  '/art': qpuSidebarOf('/art'),
-  '/look': qpuSidebarOf('/look'),
-  '/literature': qpuSidebarOf('/literature'),
-  '/narrative': qpuSidebarOf('/narrative'),
-  '/math': qpuSidebarOf('/math'),
-  '/vectors': qpuSidebarOf('/vectors'),
-  '/speech': qpuSidebarOf('/speech'),
-  '/voice': qpuSidebarOf('/voice'),
-  '/translator': qpuSidebarOf('/translator'),
-  '/locale': qpuSidebarOf('/locale'),
-  '/human': qpuSidebarOf('/human'),
-  '/metahuman': qpuSidebarOf('/metahuman'),
-  '/pair': qpuSidebarOf('/pair'),
-  '/design': qpuSidebarOf('/design'),
-  '/ui': qpuSidebarOf('/ui'),
-  '/quality': qpuSidebarOf('/quality'),
-  '/presets': qpuSidebarOf('/presets'),
-  '/battle': qpuSidebarOf('/battle'),
-  '/combat': qpuSidebarOf('/combat'),
-  '/strategies': qpuSidebarOf('/strategies'),
-  '/tactics': qpuSidebarOf('/tactics'),
-  '/docs': qpuSidebarOf('/docs'),
-  '/guides': qpuSidebarOf('/guides'),
-  '/insights': qpuSidebarOf('/insights'),
-  '/trace': qpuSidebarOf('/trace'),
-  '/message': qpuSidebarOf('/message'),
-  '/bus': qpuSidebarOf('/bus'),
-  '/graph': qpuSidebarOf('/graph'),
-  '/nodes': qpuSidebarOf('/nodes'),
-  '/card': qpuSidebarOf('/card'),
-  '/deck': qpuSidebarOf('/deck'),
-  '/animation': qpuSidebarOf('/animation'),
-  '/anim': qpuSidebarOf('/anim'),
-  '/locales': qpuSidebarOf('/locales'),
-  '/i18n': qpuSidebarOf('/i18n'),
-  '/library': qpuSidebarOf('/library'),
-  '/fab': qpuSidebarOf('/fab'),
-  '/collections': qpuSidebarOf('/collections'),
-  '/sets': qpuSidebarOf('/sets'),
-  '/roles': qpuSidebarOf('/roles'),
-  '/netrole': qpuSidebarOf('/netrole'),
-  '/icons': qpuSidebarOf('/icons'),
-  '/glyphs': qpuSidebarOf('/glyphs'),
-  '/symbols': qpuSidebarOf('/symbols'),
-  '/sigils': qpuSidebarOf('/sigils'),
-  '/games': qpuSidebarOf('/games'),
-  '/titles': qpuSidebarOf('/titles'),
-  '/heart': qpuSidebarOf('/heart'),
-  '/pulse': qpuSidebarOf('/pulse'),
-  '/fonts': qpuSidebarOf('/fonts'),
-  '/typeface': qpuSidebarOf('/typeface'),
-  '/squad': qpuSidebarOf('/squad'),
-  '/lineup': qpuSidebarOf('/lineup'),
-  '/cdn': qpuSidebarOf('/cdn'),
-  '/cache': qpuSidebarOf('/cache'),
-  '/auth': qpuSidebarOf('/auth'),
-  '/session': qpuSidebarOf('/session'),
-  '/chat': qpuSidebarOf('/chat'),
-  '/room': qpuSidebarOf('/room'),
-  '/mail': qpuSidebarOf('/mail'),
-  '/post': qpuSidebarOf('/post'),
-  '/imagine': qpuSidebarOf('/imagine'),
-  '/vision': qpuSidebarOf('/vision'),
-  '/perf': qpuSidebarOf('/perf'),
-  '/fps': qpuSidebarOf('/fps'),
-  '/audit': qpuSidebarOf('/audit'),
-  '/ledger': qpuSidebarOf('/ledger'),
-  '/uuidna': qpuSidebarOf('/uuidna'),
-  '/kernel': qpuSidebarOf('/kernel'),
-  '/next': qpuSidebarOf('/next'),
-  '/canary': qpuSidebarOf('/canary'),
-  '/radio': qpuSidebarOf('/radio'),
-  '/broadcast': qpuSidebarOf('/broadcast'),
-  '/calc': qpuSidebarOf('/calc'),
-  '/compute': qpuSidebarOf('/compute'),
-  '/involute': qpuSidebarOf('/involute'),
-  '/gear': qpuSidebarOf('/gear'),
-  '/life': qpuSidebarOf('/life'),
-  '/creature': qpuSidebarOf('/creature'),
-  '/linux': qpuSidebarOf('/linux'),
-  '/uname': qpuSidebarOf('/uname'),
-  '/gold': qpuSidebarOf('/gold'),
-  '/ore': qpuSidebarOf('/ore'),
-  '/analyze': qpuSidebarOf('/analyze'),
-  '/probe': qpuSidebarOf('/probe'),
-  '/research': qpuSidebarOf('/research'),
-  '/lab': qpuSidebarOf('/lab'),
-  '/measure': qpuSidebarOf('/measure'),
-  '/gauge': qpuSidebarOf('/gauge'),
-  '/i': qpuSidebarOf('/i'),
-  '/iota': qpuSidebarOf('/iota'),
-  '/install': qpuSidebarOf('/install'),
-  '/iso': qpuSidebarOf('/iso'),
-  '/player': qpuSidebarOf('/player'),
-  '/tournament': qpuSidebarOf('/tournament'),
-  '/chess': qpuSidebarOf('/chess'),
-  '/realize': qpuSidebarOf('/realize'),
-  '/standing': qpuSidebarOf('/standing'),
-  '/events': qpuSidebarOf('/events'),
-  '/speed': qpuSidebarOf('/speed'),
-  '/bindings': qpuSidebarOf('/bindings'),
-  '/environment': qpuSidebarOf('/environment'),
-  '/paper': qpuSidebarOf('/paper'),
-  '/manual': qpuSidebarOf('/manual'),
-  '/author': qpuSidebarOf('/author'),
-}
-for (const f of qpuFacesOf()) sidebar[`/face/${f.face}`] = qpuSidebarOf(`/face/${f.face}`)
+const sidebar = pack.sidebar
 
 export default defineConfig({
   lang: 'en-US',
-  title: 'QPU',
-  titleTemplate: ':title · QPU',
-  description: `Quantum processing unit as three readings. Seat ${seat.seat}. ${h.veFaces} faces × ${h.veFaces} reflections. Captain coins ${DONATE_URL}.`,
+  title: 'Unreal',
+  titleTemplate: ':title · Unreal',
+  description: `Unreal QPU Engine occupies the inner QPU. Seat ${seat.seat}. ${h.veFaces} faces × ${h.veFaces} reflections. Captain coins ${pack.wallet}.`,
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,
   sitemap: { hostname: ORIGIN },
   head: [
     ['link', { rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' }],
-    ['link', { rel: 'payment', href: donateUrl(ORIGIN) }],
-    ['link', { rel: 'me', href: DONATE_URL }],
-    ['meta', { name: 'funding', content: DONATE_URL }],
-    ['meta', { name: 'citation_funding_url', content: DONATE_URL }],
-    ['meta', { property: 'og:see_also', content: DONATE_URL }],
+    ['link', { rel: 'payment', href: pack.donate }],
+    ['link', { rel: 'me', href: pack.wallet }],
+    ['meta', { name: 'funding', content: pack.wallet }],
+    ['meta', { name: 'citation_funding_url', content: pack.wallet }],
+    ['meta', { property: 'og:see_also', content: pack.wallet }],
     ['meta', { name: 'theme-color', content: '#6b46e5' }],
   ],
   markdown: {
@@ -183,7 +39,7 @@ export default defineConfig({
     headers: { level: [2, 3, 4, 5, 6] },
   },
   themeConfig: {
-    siteTitle: 'QPU',
+    siteTitle: 'Unreal',
     logo: '/icon.svg',
     nav,
     sidebar,
@@ -201,7 +57,7 @@ export default defineConfig({
     docFooter: { prev: 'Previous plane', next: 'Next plane' },
     footer: {
       message: 'CC BY-NC-ND 4.0 · proofs on uuidna',
-      copyright: `© Tsvetan Rouschev · ${donateUrl(ORIGIN)}`,
+      copyright: `© Tsvetan Rouschev · ${pack.donate}`,
     },
     externalLinkIcon: true,
     returnToTopLabel: 'Foundation 0',
@@ -210,19 +66,22 @@ export default defineConfig({
     sidebarMenuLabel: 'Hologram',
     skipToContentLabel: 'Skip to reading',
   },
-  async transformPageData(page) {
+  transformPageData(page) {
     page.frontmatter = page.frontmatter ?? {}
     const route = '/' + page.relativePath.replace(/\.md$/, '').replace(/\/index$/, '').replace(/^index$/, '')
     const path = route === '' ? '/' : route
     page.frontmatter.qpuPath = path
     const params = page.params as Record<string, string> | undefined
-    const doc = qpuOgDocOf({
-      title: page.frontmatter.title ?? page.title,
-      description: page.frontmatter.description ?? page.description,
-      hero: page.frontmatter.hero,
-      params,
-    })
-    const seo = qpuSeoOf(path, doc)
-    page.frontmatter.head = [...(page.frontmatter.head ?? []), ...seo.head]
+    const door = params?.n != null ? `/face/${params.n}` : path
+    const reading = pack.readings[door] ?? pack.readings[path]
+    if (reading) page.frontmatter.reading = reading
+    const seo = pack.seo[door] ?? pack.seo[path]
+    if (seo) {
+      page.title = seo.title
+      page.frontmatter.title = seo.title
+      page.description = seo.description
+      page.frontmatter.description = seo.description
+      page.frontmatter.head = [...(page.frontmatter.head ?? []), ...seo.head]
+    }
   },
 })

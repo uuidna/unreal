@@ -3,17 +3,26 @@
 name = "uuidna-unreal"
 main = "worker.js"
 compatibility_date = "2026-08-01"
+workers_dev = true
+
+[[routes]]
+pattern = "unreal.uuidna.com"
+custom_domain = true
+
+[[routes]]
+pattern = "hardware.uuidna.com"
+custom_domain = true
 
 [assets]
 directory = "./docs/.vitepress/dist"
 binding = "ASSETS"
-run_worker_first = true
+run_worker_first = ["/*", "!/assets/*"]
 html_handling = "auto-trailing-slash"
 not_found_handling = "404-page"
 
 [vars]
 QPU_HOST = "unreal.uuidna.com"
-# QPU_PEERS = "https://unreal.uuidna.com"
+# QPU_PEERS = "https://qpu.uuidna.com"
 
 # Serverless entries in worker.js: fetch, scheduled, queue, email. Uncomment to bind. Never commit ids or secrets.
 # [triggers]
@@ -46,4 +55,11 @@ binding = "CF_VERSION_METADATA"
 # [[ai_search_namespaces]]     binding = "AI_SEARCH_NS"
 # [[ratelimits]]               name = "RATE_LIMIT"
 # [[tail_consumers]]
+# [[worker_loaders]]           binding = "LOADER"
+# [media]                      binding = "MEDIA"
+# [stream]                     binding = "STREAM"
+# [[flagship]]                 binding = "FLAGS"
+# [[artifacts]]                binding = "ARTIFACTS"
+# [[vpc_services]]             binding = "VPC"
 # wrangler secret put QPU_SECRET
+# AI Gateway is env.AI.gateway() — optional AI_GATEWAY handle, not a toml section.

@@ -6,9 +6,7 @@ outline: deep
 
 # Width <Badge type="tip" text="pentagram" />
 
-<QpuPentagram />
-
-A fan-out may run as wide as the smallest of CPU, GPU, RAM, CACHE, STORAGE. Today the reading binds CPU.
+BindingPoint width is the inner QPU at [https://qpu.uuidna.com/width](https://qpu.uuidna.com/width). Occupancy JSON on this host is `qpuWidthOf()` from `@uuidna/qpu`. A fan-out may run as wide as the smallest of CPU, GPU, RAM, CACHE, STORAGE.
 
 ::: info JSON
 `curl -sS https://unreal.uuidna.com/width`

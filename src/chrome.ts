@@ -1,8 +1,8 @@
 // chrome — nav, sidebar, and search computed upon request from the hologram. Never hand-typed menus.
+// Search engine: deep-analyze every licensed site from constructors. Census of URL shape, never a live crawl.
 import { QPU_HOST, QPU_POINTS, VE_FACES, qpuFacesOf, qpuHologramOf, qpuSeatOf, qpuSuperpositionsOf } from './hologram.js'
 import { STANDING, standingByFileOf } from './standing.js'
-import { satelliteOccupies } from './satellites.js'
-
+import { qpuRoutesOf, type SeoRoute } from './seo.js'
 export interface ChromeLink {
   text: string
   link: string
@@ -17,7 +17,70 @@ export interface ChromeHit {
   kind: string
   text: string
   link: string
+  site?: string
+  score?: number
 }
+
+const SATELLITES: readonly { host: string; path: string; alias?: string; kind: string; product: string; nav?: string }[] = [
+  { host: 'qpu.uuidna.com', path: '/pqc', kind: 'pqc', product: 'QPU pqc', nav: 'PQC' },
+  { host: 'qpu.uuidna.com', path: '/quantum', kind: 'quantum', product: 'QPU quantum', nav: 'Quantum' },
+  { host: 'qpu.uuidna.com', path: '/licence', kind: 'licence', product: 'QPU licence', nav: 'Licence' },
+  { host: 'qpu.uuidna.com', path: '/messenger', kind: 'messenger', product: 'QPU messenger', nav: 'Messenger' },
+  { host: 'qpu.uuidna.com', path: '/chat', kind: 'chat', product: 'QPU chat', nav: 'Chat' },
+  { host: 'qpu.uuidna.com', path: '/train', kind: 'train', product: 'QPU train', nav: 'Train' },
+  { host: 'qpu.uuidna.com', path: '/config', kind: 'config', product: 'QPU config', nav: 'Config' },
+  { host: 'trading.uuidna.com', path: '/trading', kind: 'trading', product: 'QPU trading', nav: 'Trading' },
+  { host: 'hardware.uuidna.com', path: '/hardware', alias: '/capacity', kind: 'hardware', product: 'QPU hardware', nav: 'Hardware' },
+]
+
+const satelliteHrefOf = (host: string, path: string): string => {
+  if (!host.includes('.') || host.includes('*')) throw new Error('fuse: named domain only')
+  const u = new URL(path, `https://${host}/`)
+  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: http domain only')
+  return u.href
+}
+
+const satelliteDoorsOf = (): string[] => []
+const satelliteOccupies = (_p: string): boolean => false
+const satelliteSearchOf = (): ChromeHit[] =>
+  SATELLITES.map((s) => ({
+    kind: s.kind,
+    text: `${s.product} ${s.kind}`,
+    link: satelliteHrefOf(s.host, s.path),
+    site: s.host,
+  }))
+const OUTER_HOLOGRAM_HOST = QPU_HOST
+
+
+export interface ChromeSearchFilter {
+  site?: string
+  kind?: string
+}
+
+export interface ChromeSearchSite {
+  host: string
+  path: string
+  hits: number
+}
+
+export interface ChromeSearch {
+  q: string
+  hits: ChromeHit[]
+  analyzed: {
+    tokens: string[]
+    indexed: number
+    sites: ChromeSearchSite[]
+    kinds: string[]
+    deep: true
+  }
+}
+
+/** Occupancy doors the worker serves that are not yet a SEO reading row. Exact paths only. */
+const LATTICE_EXTRA: readonly string[] = []
+
+export const latticeExtraOf = (): readonly string[] => LATTICE_EXTRA
+
+const SEARCH_CAP = 64
 
 const faceOfPath = (path: string): number | null => {
   const m = /^\/face\/(\d+)\/?$/.exec(path.split('#')[0] ?? '')
@@ -27,107 +90,131 @@ const faceOfPath = (path: string): number | null => {
   return n
 }
 
+const bareOf = (path: string): string => {
+  const raw = (path.split('#')[0] ?? '/').trim() || '/'
+  if (raw.length > 1 && raw.endsWith('/')) return raw.slice(0, -1)
+  return raw || '/'
+}
+
+const isAliasRoute = (r: SeoRoute): boolean => /^same /i.test(r.description)
+
+const labelOfRoute = (r: SeoRoute): string => {
+  const sat = SATELLITES.find((s) => s.path === r.path)
+  if (sat?.nav) return sat.nav
+  const head = r.title.split('—')[0]?.trim() ?? r.title
+  return head.replace(/^QPU /i, '').replace(/^Unreal /i, '').trim() || r.path
+}
+
+const siteOfPath = (path: string): string => {
+  const bare = bareOf(path)
+  const sat = SATELLITES.find((s) => s.path === bare || s.alias === bare)
+  if (sat) return sat.host
+  if (path.startsWith('http')) {
+    try { return new URL(path).hostname } catch { return QPU_HOST }
+  }
+  return QPU_HOST
+}
+
+/** Licensed hosts this worker occupies. Named licence, no wildcard, no live crawl. */
+export const qpuSitesOf = (): readonly { host: string; path: string; kind: string; product: string }[] => {
+  const rows = [
+    { host: OUTER_HOLOGRAM_HOST, path: '/hologram', kind: 'hologram', product: 'Unreal hologram' },
+    ...SATELLITES.map((s) => ({ host: s.host, path: s.path, kind: s.kind, product: s.product })),
+  ]
+  const seen = new Set<string>()
+  return rows.filter((r) => {
+    const k = `${r.host}:${r.path}`
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
+}
+
+const latticePathsOf = (): Set<string> => {
+  const set = new Set<string>(satelliteDoorsOf())
+  for (const r of qpuRoutesOf()) {
+    if (r.kind === 'reading') set.add(r.path)
+  }
+  for (const p of LATTICE_EXTRA) set.add(p)
+  return set
+}
+
+const occupiesLattice = (path: string): boolean => {
+  const bare = bareOf(path)
+  if (bare === '/' || bare === '/paper' || bare === '/manual' || bare === '/author') return false
+  if (faceOfPath(bare) !== null) return false
+  return satelliteOccupies(bare) || latticePathsOf().has(bare)
+}
+
+const paperOf = (): ChromeGroup[] => [
+  {
+    text: 'Paper',
+    items: [
+      { text: 'Overview', link: '/paper' },
+      { text: 'User manual', link: '/manual' },
+      { text: 'Cite', link: '/author' },
+    ],
+  },
+]
+
+const latticeOf = (): ChromeGroup[] => [
+  {
+    text: `${VE_FACES} faces`,
+    items: qpuSuperpositionsOf().map((s) => ({
+      text: `face ${s.face} door ${s.door} referer ${s.referer}`,
+      link: `/face/${s.face}`,
+    })),
+  },
+]
+
+/** VitePress themeConfig.nav doors — site-root paths only. Satellites stay named HTTPS. */
+export const qpuViteDoorsOf = (): ChromeLink[] => {
+  const seen = new Set<string>()
+  const out: ChromeLink[] = []
+  for (const g of qpuNavOf()) {
+    for (const it of g.items) {
+      if (!it.link.startsWith('/') || seen.has(it.link)) continue
+      seen.add(it.link)
+      out.push(it)
+    }
+  }
+  return out
+}
+
 export const qpuNavOf = (): ChromeGroup[] => {
   const h = qpuHologramOf()
   const seat = qpuSeatOf()
+  const seen = new Set<string>()
+  const readings: ChromeLink[] = []
+  const push = (text: string, link: string) => {
+    if (seen.has(link)) return
+    seen.add(link)
+    readings.push({ text, link })
+  }
+  push(`Seat · ${seat.seat}`, '/seat')
+  push(`Width · ${QPU_POINTS.join(' ')}`, '/width')
+  push(`Hologram · ${h.veFaces} faces`, '/hologram')
+  for (const r of qpuRoutesOf()) {
+    if (r.kind !== 'reading' || isAliasRoute(r)) continue
+    push(labelOfRoute(r), r.path)
+  }
+  for (const p of LATTICE_EXTRA) {
+    push(p.slice(1).replace(/^\w/, (c) => c.toUpperCase()), p)
+  }
+  for (const s of SATELLITES) {
+    push(s.nav ?? s.product, satelliteHrefOf(s.host, s.path))
+  }
   return [
-    {
-      text: 'Readings',
-      items: [
-        { text: `Seat · ${seat.seat}`, link: '/seat' },
-        { text: `Width · ${QPU_POINTS.join(' ')}`, link: '/width' },
-        { text: `Hologram · ${h.veFaces} faces`, link: '/hologram' },
-        { text: 'Chip · merkaba', link: '/chip' },
-        { text: 'Unreal QPU Engine', link: '/unreal' },
-        { text: 'Involution', link: '/involution' },
-        { text: 'Science domains', link: '/science' },
-        { text: 'Academy', link: '/academy' },
-        { text: 'Millennium', link: '/millennium' },
-        { text: 'Poems', link: '/poems' },
-        { text: 'Apps', link: '/apps' },
-        { text: 'Input bindings', link: '/mapping' },
-        { text: 'Releases', link: '/releases' },
-        { text: 'Theorems', link: '/theorems' },
-        { text: 'Axioms', link: '/axioms' },
-        { text: 'Worlds', link: '/worlds' },
-        { text: 'Music', link: '/music' },
-        { text: 'Art', link: '/art' },
-        { text: 'Literature', link: '/literature' },
-        { text: 'Math', link: '/math' },
-        { text: 'Speech', link: '/speech' },
-        { text: 'Translator', link: '/translator' },
-        { text: 'Human', link: '/human' },
-        { text: 'Design', link: '/design' },
-        { text: 'Quality', link: '/quality' },
-        { text: 'Battle', link: '/battle' },
-        { text: 'Strategies', link: '/strategies' },
-        { text: 'Docs', link: '/docs' },
-        { text: 'Insights', link: '/insights' },
-        { text: 'Message', link: '/message' },
-        { text: 'Graph', link: '/graph' },
-        { text: 'Card', link: '/card' },
-        { text: 'Animation', link: '/animation' },
-        { text: 'Locales', link: '/locales' },
-        { text: 'Library', link: '/library' },
-        { text: 'Collections', link: '/collections' },
-        { text: 'Roles', link: '/roles' },
-        { text: 'Icons', link: '/icons' },
-        { text: 'Symbols', link: '/symbols' },
-        { text: 'Games', link: '/games' },
-        { text: 'Heart', link: '/heart' },
-        { text: 'Teams', link: '/teams' },
-        { text: 'Fonts', link: '/fonts' },
-        { text: 'Squad', link: '/squad' },
-        { text: 'CDN', link: '/cdn' },
-        { text: 'Auth', link: '/auth' },
-        { text: 'Chat', link: '/chat' },
-        { text: 'Mail', link: '/mail' },
-        { text: 'Imagine', link: '/imagine' },
-        { text: 'Perf', link: '/perf' },
-        { text: 'Ledger', link: '/audit' },
-        { text: 'uuidna', link: '/uuidna' },
-        { text: 'Next', link: '/next' },
-        { text: 'Radio', link: '/radio' },
-        { text: 'Calc', link: '/calc' },
-        { text: 'Involute', link: '/involute' },
-        { text: 'Life', link: '/life' },
-        { text: 'Linux', link: '/linux' },
-        { text: 'Gold', link: '/gold' },
-        { text: 'Analyze', link: '/analyze' },
-        { text: 'Research', link: '/research' },
-        { text: 'Measure', link: '/measure' },
-        { text: 'I', link: '/i' },
-        { text: 'Install', link: '/install' },
-        { text: 'Player', link: '/player' },
-        { text: 'Tournament', link: '/tournament' },
-        { text: 'Chess', link: '/chess' },
-        { text: 'Metrics', link: '/metrics' },
-        { text: 'Speed', link: '/metrics#speed' },
-        { text: 'Fractal', link: '/fractal' },
-        { text: 'Scale', link: '/scale' },
-        { text: 'Hero · Open Graph', link: '/og' },
-        { text: 'Bindings', link: '/bindings' },
-        { text: 'Environment', link: '/environment' },
-      ],
-    },
+    { text: 'Readings', items: readings },
     {
       text: `${h.veFaces} faces`,
       items: qpuFacesOf().map((f) => ({ text: `${f.face}↔${f.opposite}`, link: `/face/${f.face}` })),
     },
-    {
-      text: 'Paper',
-      items: [
-        { text: 'Research paper', link: '/paper' },
-        { text: 'Proof of concept', link: '/paper#proof-of-concept' },
-        { text: 'Proof of work', link: '/paper#proof-of-work' },
-        { text: 'User manual', link: '/manual' },
-        { text: 'Author', link: '/author' },
-      ],
-    },
+    ...paperOf(),
   ]
 }
 
-/** Sidebar for this path — 14 reflections when the request is a face. */
+/** Sidebar for this path — referer and angles when the request is a face. */
 export const qpuSidebarOf = (path: string): ChromeGroup[] => {
   const raw = path.trim() || '/'
   const face = faceOfPath(raw)
@@ -136,10 +223,14 @@ export const qpuSidebarOf = (path: string): ChromeGroup[] => {
     return [
       {
         text: `Face ${s.face}↔${s.opposite}`,
-        items: s.reflections.map((r) => ({
-          text: `k=${r.k} → ${r.value}|${r.paired}`,
-          link: `/face/${s.face}#k-${r.k}`,
-        })),
+        items: [
+          { text: `referer ${s.referer}`, link: `/face/${s.face}` },
+          { text: `door ${s.door}`, link: `/face/${s.face}` },
+          { text: `hue ${s.angles.hue}°`, link: `/face/${s.face}` },
+          { text: `dash ${s.angles.dash}°`, link: `/face/${s.face}` },
+          { text: `slot ${s.angles.slot}°`, link: `/face/${s.face}` },
+          { text: `reflection ${s.angles.reflection}°`, link: `/face/${s.face}` },
+        ],
       },
       {
         text: 'All faces',
@@ -147,29 +238,11 @@ export const qpuSidebarOf = (path: string): ChromeGroup[] => {
       },
     ]
   }
-  if (satelliteOccupies(raw) || raw.startsWith('/hologram') || raw.startsWith('/chip') || raw.startsWith('/merkaba') || raw.startsWith('/unreal') || raw.startsWith('/engine') || raw.startsWith('/experience') || raw.startsWith('/involution') || raw.startsWith('/pair') || raw.startsWith('/science') || raw.startsWith('/domains') || raw.startsWith('/academy') || raw.startsWith('/school') || raw.startsWith('/millennium') || raw.startsWith('/clay') || raw.startsWith('/poems') || raw.startsWith('/sonnet') || raw.startsWith('/apps') || raw.startsWith('/products') || raw.startsWith('/mapping') || raw.startsWith('/input') || raw.startsWith('/releases') || raw.startsWith('/versions') || raw.startsWith('/theorems') || raw.startsWith('/cited') || raw.startsWith('/axioms') || raw.startsWith('/wings') || raw.startsWith('/worlds') || raw.startsWith('/levels') || raw.startsWith('/music') || raw.startsWith('/audio') || raw.startsWith('/art') || raw.startsWith('/look') || raw.startsWith('/literature') || raw.startsWith('/narrative') || raw.startsWith('/math') || raw.startsWith('/vectors') || raw.startsWith('/speech') || raw.startsWith('/voice') || raw.startsWith('/translator') || raw.startsWith('/locale') || raw.startsWith('/i18n') || raw.startsWith('/library') || raw.startsWith('/fab') || raw.startsWith('/collections') || raw.startsWith('/sets') || raw.startsWith('/roles') || raw.startsWith('/netrole') || raw.startsWith('/icons') || raw.startsWith('/glyphs') || raw.startsWith('/symbols') || raw.startsWith('/sigils') || raw.startsWith('/games') || raw.startsWith('/titles') || raw.startsWith('/heart') || raw.startsWith('/pulse') || raw.startsWith('/teams') || raw.startsWith('/factions') || raw.startsWith('/fonts') || raw.startsWith('/typeface') || raw.startsWith('/squad') || raw.startsWith('/lineup') || raw.startsWith('/cdn') || raw.startsWith('/cache') || raw === '/auth' || raw.startsWith('/session') || raw.startsWith('/chat') || raw.startsWith('/room') || raw === '/mail' || raw.startsWith('/post') || raw.startsWith('/imagine') || raw.startsWith('/vision') || raw.startsWith('/perf') || raw.startsWith('/fps') || raw === '/audit' || raw.startsWith('/ledger') || raw.startsWith('/uuidna') || raw.startsWith('/kernel') || raw.startsWith('/next') || raw.startsWith('/canary') || raw.startsWith('/radio') || raw.startsWith('/broadcast') || raw.startsWith('/calc') || raw.startsWith('/compute') || raw.startsWith('/human') || raw.startsWith('/metahuman') || raw.startsWith('/design') || raw.startsWith('/ui') || raw.startsWith('/quality') || raw.startsWith('/presets') || raw.startsWith('/battle') || raw.startsWith('/combat') || raw.startsWith('/strategies') || raw.startsWith('/tactics') || raw.startsWith('/docs') || raw.startsWith('/guides') || raw.startsWith('/insights') || raw.startsWith('/trace') || raw.startsWith('/message') || raw.startsWith('/bus') || raw.startsWith('/graph') || raw.startsWith('/nodes') || raw.startsWith('/card') || raw.startsWith('/deck') || raw.startsWith('/animation') || raw.startsWith('/anim') || raw.startsWith('/player') || raw.startsWith('/tournament') || raw.startsWith('/chess')) {
+  const bare = bareOf(raw)
+  if (occupiesLattice(bare)) return latticeOf()
+  if (bare === '/paper' || bare === '/manual' || bare === '/author') {
     return [
-      {
-        text: `${VE_FACES} superpositions`,
-        items: qpuSuperpositionsOf().map((s) => ({
-          text: `${s.face}↔${s.opposite} · ${s.reflections.length}`,
-          link: `/face/${s.face}`,
-        })),
-      },
-    ]
-  }
-  if (raw.startsWith('/paper') || raw.startsWith('/manual') || raw.startsWith('/author')) {
-    return [
-      {
-        text: 'Paper',
-        items: [
-          { text: 'Research paper', link: '/paper' },
-          { text: 'Proof of concept', link: '/paper#proof-of-concept' },
-          { text: 'Proof of work', link: '/paper#proof-of-work' },
-          { text: 'User manual', link: '/manual' },
-          { text: 'Author', link: '/author' },
-        ],
-      },
+      ...paperOf(),
       ...standingByFileOf().map((f) => ({
         text: f.file,
         items: f.theorems.map((s) => ({
@@ -182,136 +255,159 @@ export const qpuSidebarOf = (path: string): ChromeGroup[] => {
   return qpuNavOf()
 }
 
+/** VitePress themeConfig.sidebar — every linkable route, from the QPU API only. */
+export const qpuSidebarMapOf = (): Record<string, ChromeGroup[]> => {
+  const map: Record<string, ChromeGroup[]> = {}
+  for (const r of qpuRoutesOf()) map[r.path] = qpuSidebarOf(r.path)
+  for (const p of LATTICE_EXTRA) map[p] = qpuSidebarOf(p)
+  return map
+}
+
 const indexOf = (): ChromeHit[] => {
   const h = qpuHologramOf()
   const hits: ChromeHit[] = [
-    { kind: 'plane', text: `foundation ${h.foundation}`, link: '/hologram' },
-    { kind: 'plane', text: `debit ${h.debit}`, link: '/hologram' },
-    { kind: 'plane', text: `credit ${h.credit}`, link: '/hologram' },
-    { kind: 'plane', text: `pentagram ${h.pentagram}`, link: '/width' },
-    { kind: 'plane', text: `fold ${h.fold}`, link: '/hologram' },
-    { kind: 'plane', text: `octet ${h.octet}`, link: '/hologram' },
-    { kind: 'plane', text: `veFaces ${h.veFaces}`, link: '/hologram' },
-    { kind: 'door', text: 'seat empty', link: '/seat' },
-    { kind: 'door', text: 'width BindingPoint', link: '/width' },
-    { kind: 'door', text: 'hologram superpositions', link: '/hologram' },
-    { kind: 'door', text: 'chip merkaba', link: '/chip' },
-    { kind: 'door', text: 'unreal qpu engine empty engine.uuidna.com', link: '/unreal' },
-    { kind: 'door', text: 'engine pixel streaming empty engine.uuidna.com', link: '/engine' },
-    { kind: 'door', text: 'unreal involution pair empty involution.uuidna.com', link: '/involution' },
-    { kind: 'door', text: 'science domains industries', link: '/science' },
-    { kind: 'door', text: 'unreal academy pupil empty', link: '/academy' },
-    { kind: 'door', text: 'unreal millennium solved empty', link: '/millennium' },
-    { kind: 'door', text: 'unreal poems verse empty', link: '/poems' },
-    { kind: 'door', text: 'unreal apps studio empty', link: '/apps' },
-    { kind: 'door', text: 'unreal bindings mapper empty', link: '/mapping' },
-    { kind: 'door', text: 'unreal releases channel empty', link: '/releases' },
-    { kind: 'door', text: 'unreal theorems mint empty', link: '/theorems' },
-    { kind: 'door', text: 'unreal axioms axiom empty', link: '/axioms' },
-    { kind: 'door', text: 'unreal worlds level empty', link: '/worlds' },
-    { kind: 'door', text: 'unreal music score empty', link: '/music' },
-    { kind: 'door', text: 'unreal art canvas empty', link: '/art' },
-    { kind: 'door', text: 'unreal literature page empty', link: '/literature' },
-    { kind: 'door', text: 'unreal math scalar empty', link: '/math' },
-    { kind: 'door', text: 'unreal speech voice empty', link: '/speech' },
-    { kind: 'door', text: 'unreal translator culture empty', link: '/translator' },
-    { kind: 'door', text: 'unreal human figure empty', link: '/human' },
-    { kind: 'door', text: 'unreal design layout empty', link: '/design' },
-    { kind: 'door', text: 'unreal quality preset empty', link: '/quality' },
-    { kind: 'door', text: 'unreal battle arena empty', link: '/battle' },
-    { kind: 'door', text: 'unreal strategies planner empty', link: '/strategies' },
-    { kind: 'door', text: 'unreal docs shelf empty', link: '/docs' },
-    { kind: 'door', text: 'unreal audit trace empty', link: '/insights' },
-    { kind: 'door', text: 'unreal message inbox empty', link: '/message' },
-    { kind: 'door', text: 'unreal graph pin empty', link: '/graph' },
-    { kind: 'door', text: 'unreal card deck empty', link: '/card' },
-    { kind: 'door', text: 'unreal animation clip empty', link: '/animation' },
-    { kind: 'door', text: 'unreal locales catalog empty', link: '/locales' },
-    { kind: 'door', text: 'unreal library vault empty', link: '/library' },
-    { kind: 'door', text: 'unreal collections set empty', link: '/collections' },
-    { kind: 'door', text: 'unreal roles role empty', link: '/roles' },
-    { kind: 'door', text: 'unreal icons icon empty', link: '/icons' },
-    { kind: 'door', text: 'unreal symbols stack empty', link: '/symbols' },
-    { kind: 'door', text: 'unreal games title empty', link: '/games' },
-    { kind: 'door', text: 'unreal heart pulse empty', link: '/heart' },
-    { kind: 'door', text: 'unreal teams roster empty', link: '/teams' },
-    { kind: 'door', text: 'unreal fonts type empty', link: '/fonts' },
-    { kind: 'door', text: 'unreal tournament player roles position empty', link: '/squad' },
-    { kind: 'door', text: 'unreal cdn origin empty cdn.uuidna.com', link: '/cdn' },
-    { kind: 'door', text: 'unreal auth session empty auth.uuidna.com', link: '/auth' },
-    { kind: 'door', text: 'unreal chat room empty chat.uuidna.com', link: '/chat' },
-    { kind: 'door', text: 'unreal mail mailbox empty mail.uuidna.com', link: '/mail' },
-    { kind: 'door', text: 'unreal imagine frame empty imagine.uuidna.com', link: '/imagine' },
-    { kind: 'door', text: 'unreal speed tick empty', link: '/perf' },
-    { kind: 'door', text: 'unreal named audit ledger empty audit.uuidna.com', link: '/audit' },
-    { kind: 'door', text: 'unreal uuidna apex empty uuidna.com', link: '/uuidna' },
-    { kind: 'door', text: 'unreal next canary empty next.uuidna.com', link: '/next' },
-    { kind: 'door', text: 'unreal radio tuner empty radio.uuidna.com', link: '/radio' },
-    { kind: 'door', text: 'unreal calc pad empty calc.uuidna.com', link: '/calc' },
-    { kind: 'door', text: 'unreal involute tooth empty involute.uuidna.com', link: '/involute' },
-    { kind: 'door', text: 'unreal life creature empty life.uuidna.com', link: '/life' },
-    { kind: 'door', text: 'unreal linux root empty linux.uuidna.com', link: '/linux' },
-    { kind: 'door', text: 'unreal gold vein empty mine.uuidna.com', link: '/gold' },
-    { kind: 'door', text: 'unreal analyze probe empty analyze.uuidna.com', link: '/analyze' },
-    { kind: 'door', text: 'unreal research lab empty research.uuidna.com', link: '/research' },
-    { kind: 'door', text: 'unreal measure gauge empty measure.uuidna.com', link: '/measure' },
-    { kind: 'door', text: 'unreal i iota empty i.uuidna.com', link: '/i' },
-    { kind: 'door', text: 'unreal os install empty os.uuidna.com', link: '/install' },
-    { kind: 'door', text: 'unreal player pawn empty', link: '/player' },
-    { kind: 'door', text: 'unreal tournament ladder', link: '/tournament' },
-    { kind: 'door', text: 'unreal chess board', link: '/chess' },
-    { kind: 'door', text: 'experience inner outer', link: '/experience' },
-    { kind: 'door', text: 'merkaba two rosettes', link: '/merkaba' },
-    { kind: 'door', text: 'metrics compare', link: '/metrics' },
-    { kind: 'door', text: 'speed 2^n', link: '/metrics#speed' },
-    { kind: 'door', text: 'fractal fused', link: '/fractal' },
-    { kind: 'door', text: 'scale serverless', link: '/scale' },
-    { kind: 'door', text: 'hero open graph', link: '/og' },
-    { kind: 'image', text: 'og.svg 1200×630', link: '/og.svg' },
-    { kind: 'paper', text: 'proof of concept', link: '/paper#proof-of-concept' },
-    { kind: 'paper', text: 'proof of work', link: '/paper#proof-of-work' },
-    { kind: 'door', text: 'bindings cloudflare google aws', link: '/bindings' },
-    { kind: 'host', text: QPU_HOST, link: '/' },
+    { kind: 'plane', text: `foundation ${h.foundation}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `debit ${h.debit}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `credit ${h.credit}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `pentagram ${h.pentagram}`, link: '/width', site: QPU_HOST },
+    { kind: 'plane', text: `fold ${h.fold}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `octet ${h.octet}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `veFaces ${h.veFaces}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'image', text: 'og.svg 1200×630', link: '/og.svg', site: QPU_HOST },
+    { kind: 'paper', text: 'paper overview citation APA', link: '/paper', site: QPU_HOST },
+    { kind: 'paper', text: 'user manual', link: '/manual', site: QPU_HOST },
+    { kind: 'host', text: QPU_HOST, link: '/', site: QPU_HOST },
   ]
+  for (const site of qpuSitesOf()) {
+    hits.push({
+      kind: 'site',
+      text: `${site.host} ${site.product} ${site.kind}`,
+      link: site.path,
+      site: site.host,
+    })
+  }
+  for (const s of satelliteSearchOf()) {
+    hits.push({ kind: s.kind, text: s.text, link: s.link, site: siteOfPath(s.link) })
+  }
+  for (const r of qpuRoutesOf()) {
+    hits.push({
+      kind: r.kind === 'reading' ? 'door' : r.kind,
+      text: `${r.title} ${r.description} ${r.path}`,
+      link: r.path,
+      site: siteOfPath(r.path),
+    })
+  }
+  for (const p of LATTICE_EXTRA) {
+    hits.push({ kind: 'door', text: `qpu ${p.slice(1)} reading`, link: p, site: QPU_HOST })
+  }
   for (const f of qpuFacesOf()) {
-    hits.push({ kind: 'face', text: `face ${f.face} opposite ${f.opposite}`, link: `/face/${f.face}` })
+    hits.push({
+      kind: 'face',
+      text: `face ${f.face} opposite ${f.opposite}`,
+      link: `/face/${f.face}`,
+      site: QPU_HOST,
+    })
   }
   for (const s of qpuSuperpositionsOf()) {
-    for (const r of s.reflections) {
-      hits.push({
-        kind: 'reflection',
-        text: `face ${s.face} k=${r.k} ${r.value}|${r.paired}`,
-        link: `/face/${s.face}#k-${r.k}`,
-      })
-    }
+    hits.push({
+      kind: 'face',
+      text: `face ${s.face} opposite ${s.opposite} referer ${s.referer} door ${s.door} hue ${s.angles.hue} dash ${s.angles.dash}`,
+      link: `/face/${s.face}`,
+      site: QPU_HOST,
+    })
   }
   for (const s of STANDING) {
-    hits.push({ kind: `standing-${s.role}`, text: `${s.key} ${s.claim}`, link: `https://uuidna.com/theorem/${s.key}` })
+    hits.push({
+      kind: `standing-${s.role}`,
+      text: `${s.key} ${s.claim}`,
+      link: `https://uuidna.com/theorem/${s.key}`,
+      site: 'uuidna.com',
+    })
   }
   for (const g of qpuNavOf()) {
-    for (const it of g.items) hits.push({ kind: 'nav', text: it.text, link: it.link })
+    for (const it of g.items) {
+      hits.push({ kind: 'nav', text: it.text, link: it.link, site: siteOfPath(it.link) })
+    }
   }
   return hits
 }
 
-/** Search the hologram index — computed for this query. */
-export const qpuSearchOf = (q: string): { q: string; hits: ChromeHit[] } => {
-  const needle = q.trim().toLowerCase()
-  if (!needle) return { q, hits: [] }
-  const hits: ChromeHit[] = []
-  for (const h of indexOf()) {
-    if (`${h.kind} ${h.text} ${h.link}`.toLowerCase().includes(needle)) hits.push(h)
-    if (hits.length >= 64) break
+/** VitePress defineLoader search corpus — Payload/VitePress find, never a crawl. */
+export const qpuSearchIndexOf = (): ChromeHit[] => indexOf()
+
+const scoreOf = (hit: ChromeHit, needle: string, tokens: string[]): number => {
+  const hay = `${hit.kind} ${hit.text} ${hit.link} ${hit.site ?? ''}`.toLowerCase()
+  if (tokens.some((t) => !hay.includes(t))) return 0
+  const path = bareOf(hit.link).toLowerCase()
+  const site = (hit.site ?? '').toLowerCase()
+  let n = 4
+  if (site === needle) n += 100
+  if (path === needle || path === `/${needle}` || hit.link.toLowerCase() === needle) n += 90
+  if (site.endsWith(`.${needle}`) === false && site.includes(needle) && site !== needle) n += 25
+  if (hit.text.toLowerCase().includes(needle)) n += 30
+  if (hit.link.toLowerCase().includes(needle)) n += 20
+  if (hay.includes(needle)) n += 10
+  if (hit.kind === 'site' || hit.kind === 'door' || hit.kind === 'reading') n += 16
+  if (hit.kind === 'nav') n += 8
+  if (hit.kind === 'reflection') n -= 8
+  n += tokens.length * 2
+  return n
+}
+
+const analyzedOf = (hits: ChromeHit[], indexed: number, tokens: string[]) => {
+  const byHost = new Map<string, ChromeSearchSite>()
+  for (const h of hits) {
+    const host = h.site ?? QPU_HOST
+    const row = byHost.get(host)
+    if (row) row.hits += 1
+    else byHost.set(host, { host, path: bareOf(h.link), hits: 1 })
   }
-  return { q, hits }
+  const kinds = [...new Set(hits.map((h) => h.kind))]
+  return {
+    tokens,
+    indexed,
+    sites: [...byHost.values()].sort((a, b) => b.hits - a.hits || (a.host < b.host ? -1 : 1)),
+    kinds,
+    deep: true as const,
+  }
+}
+
+/** Deep-analyze every licensed site in the hologram index — constructors only, never a crawl. */
+export const qpuSearchOf = (q: string, filter: ChromeSearchFilter = {}): ChromeSearch => {
+  const needle = q.trim().toLowerCase()
+  const tokens = needle.split(/\s+/).filter(Boolean)
+  const indexed = indexOf()
+  if (!needle) {
+    return { q, hits: [], analyzed: analyzedOf([], indexed.length, tokens) }
+  }
+  const siteNeedle = filter.site?.trim().toLowerCase()
+  const kindNeedle = filter.kind?.trim().toLowerCase()
+  const ranked: ChromeHit[] = []
+  for (const h of indexed) {
+    if (siteNeedle && (h.site ?? '').toLowerCase() !== siteNeedle) continue
+    if (kindNeedle && h.kind.toLowerCase() !== kindNeedle) continue
+    const score = scoreOf(h, needle, tokens)
+    if (score <= 0) continue
+    ranked.push({ ...h, score })
+  }
+  ranked.sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || (a.link < b.link ? -1 : 1))
+  const hits = ranked.slice(0, SEARCH_CAP)
+  return { q, hits, analyzed: analyzedOf(hits, indexed.length, tokens) }
 }
 
 export const qpuChromeOf = (path: string, q = ''): {
   nav: ChromeGroup[]
   sidebar: ChromeGroup[]
-  search: { q: string; hits: ChromeHit[] }
+  search: ChromeSearch
 } => ({
   nav: qpuNavOf(),
   sidebar: qpuSidebarOf(path),
   search: qpuSearchOf(q),
 })
+
+export const qpuSearchHolds = (s = qpuSearchOf('unreal.uuidna.com')): boolean =>
+  s.analyzed.deep === true &&
+  s.analyzed.indexed > VE_FACES &&
+  s.hits.some((h) => h.link === '/hologram') &&
+  qpuSitesOf().every((site) => site.host.includes('.') && !site.host.includes('*')) &&
+  Object.keys(qpuSidebarMapOf()).includes('/hologram')

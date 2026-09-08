@@ -1,23 +1,23 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import Layout from './Layout.vue'
-import QpuLattice from './QpuLattice.vue'
-import QpuReflections from './QpuReflections.vue'
-import QpuPentagram from './QpuPentagram.vue'
-import QpuSeat from './QpuSeat.vue'
-import QpuDonate from './QpuDonate.vue'
-import QpuMovie from './QpuMovie.vue'
+import { nameOf, viewOf, views } from './autoload.ts'
 import './style.css'
 
 export default {
   extends: DefaultTheme,
-  Layout,
+  Layout: viewOf('Layout') ?? DefaultTheme.Layout,
   enhanceApp({ app }) {
-    app.component('QpuLattice', QpuLattice)
-    app.component('QpuReflections', QpuReflections)
-    app.component('QpuPentagram', QpuPentagram)
-    app.component('QpuSeat', QpuSeat)
-    app.component('QpuDonate', QpuDonate)
-    app.component('QpuMovie', QpuMovie)
+    for (const [path, mod] of Object.entries(views)) {
+      const name = nameOf(path)
+      if (!name || name === 'Layout' || !mod?.default) continue
+      app.component(name, mod.default)
+    }
+    app.mixin({
+      computed: {
+        reading() {
+          return (this as { $frontmatter?: { reading?: unknown } }).$frontmatter?.reading
+        },
+      },
+    })
   },
 } satisfies Theme

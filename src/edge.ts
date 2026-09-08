@@ -2,75 +2,25 @@
 //
 // Same doors, two readings: Accept text/html → site; otherwise JSON.
 // Nav / sidebar / search are computed upon request. Seat stays empty.
-import { QPU_HOST, qpuChipOf, qpuExperienceOf, qpuHologramOf, qpuMachineOf, qpuSeatOf, qpuSuperpositionsOf, qpuWidthOf } from './hologram.js'
-import { UNREAL_ENGINE_HOST, qpuUnrealEngineOf } from './unreal.js'
-import { qpuUnrealScienceOf } from './science.js'
-import { qpuUnrealAcademyOf } from './academy.js'
-import { qpuUnrealMillenniumOf } from './millennium.js'
-import { qpuUnrealPoemsOf } from './poems.js'
-import { qpuUnrealAppsOf } from './apps.js'
-import { qpuUnrealBindingsOf } from './mapping.js'
-import { qpuUnrealReleasesOf } from './releases.js'
+import { QPU_HOST, VE_FACES, qpuChipOf, qpuGatewaysHolds, qpuGatewaysOf, qpuHologramOf, qpuMachineOf, qpuSeatOf, qpuSuperpositionsOf, qpuWidthOf } from './hologram.js'
+import { qpuUnrealEventsOf } from './events.js'
+import { qpuUnrealLiveOf } from './live.js'
+import { qpuUnrealExperienceOf } from './experience.js'
+import { qpuUnrealBootOf } from './boot.js'
+import { qpuStandingOf, qpuUnrealStandingOf } from './standing.js'
+import { qpuUnrealTranslatorOf } from './translator.js'
+import { qpuUnrealEngineOf } from './engine.js'
+import { qpuUnrealScanOf } from './scan.js'
+import { qpuUnrealTradingOf } from './trading.js'
+import { HARDWARE_HOST, qpuUnrealHardwareOf } from './hardware.js'
 import { qpuUnrealTheoremsOf } from './theorems.js'
 import { qpuUnrealAxiomsOf } from './axioms.js'
-import { qpuUnrealWorldsOf } from './worlds.js'
-import { qpuUnrealMusicOf } from './music.js'
-import { qpuUnrealArtOf } from './art.js'
-import { qpuUnrealLiteratureOf } from './literature.js'
-import { qpuUnrealMathOf } from './math.js'
-import { qpuUnrealSpeechOf } from './speech.js'
-import { qpuUnrealTranslatorOf } from './translator.js'
-import { qpuUnrealHumanOf } from './human.js'
-import { qpuUnrealDesignOf } from './design.js'
-import { qpuUnrealQualityOf } from './quality.js'
-import { qpuUnrealBattleOf } from './battle.js'
-import { qpuUnrealStrategiesOf } from './strategies.js'
-import { qpuUnrealDocsOf } from './docs.js'
-import { qpuUnrealAuditOf } from './audit.js'
-import { qpuUnrealMessageOf } from './message.js'
-import { qpuUnrealGraphOf } from './graph.js'
-import { qpuUnrealCardOf } from './card.js'
-import { qpuUnrealAnimationOf } from './animation.js'
-import { qpuUnrealLocalesOf } from './locales.js'
-import { qpuUnrealLibraryOf } from './library.js'
-import { qpuUnrealCollectionsOf } from './collections.js'
-import { qpuUnrealRolesOf } from './roles.js'
-import { qpuUnrealIconsOf } from './icons.js'
-import { qpuUnrealSymbolsOf } from './symbols.js'
-import { qpuUnrealGamesOf } from './games.js'
-import { qpuUnrealHeartOf } from './heart.js'
-import { qpuUnrealTeamsOf } from './teams.js'
-import { qpuUnrealFontsOf } from './fonts.js'
-import { qpuUnrealSquadOf } from './squad.js'
-import { qpuUnrealCdnOf } from './cdn.js'
-import { qpuUnrealAuthOf } from './auth.js'
-import { qpuUnrealChatOf } from './chat.js'
-import { qpuUnrealMailOf } from './mail.js'
-import { qpuUnrealImagineOf } from './imagine.js'
-import { qpuUnrealSpeedOf } from './perf.js'
-import { qpuUnrealLedgerOf } from './ledger.js'
-import { qpuUnrealKernelOf } from './kernel.js'
-import { qpuUnrealNextOf } from './next.js'
-import { qpuUnrealRadioOf } from './radio.js'
-import { qpuUnrealCalcOf } from './calc.js'
-import { qpuUnrealInvoluteOf } from './involute.js'
-import { qpuUnrealLifeOf } from './life.js'
-import { qpuUnrealLinuxOf } from './linux.js'
-import { satelliteByHost, satelliteByPath } from './satellites.js'
-import { UNREAL_INVOLUTION_HOST, qpuUnrealInvolutionOf } from './involution.js'
-import { qpuUnrealPlayerOf } from './player.js'
-import { qpuUnrealTournamentOf } from './tournament.js'
-import { qpuUnrealChessOf } from './chess.js'
-import { qpuUnrealRealizeOf } from './realize.js'
-import { QPU_EVENT_LISTEN, qpuEventOf, qpuEventsHolds, qpuEventsOf } from './events.js'
-import { qpuBootOf } from './boot.js'
-import { STANDING, standingByFileOf, qpuStandingFilesOf, qpuStandingOf } from './standing.js'
 import { qpuChromeOf, qpuNavOf, qpuSearchOf, qpuSidebarOf } from './chrome.js'
 import { qpuCompareHolds, qpuCompareOf } from './metrics.js'
 import { qpuDiscoveryOf } from './discovery.js'
 import { handleQpuMcpRpc, qpuMcpDiscoveryOf } from './mcp-rpc.js'
-import { qpuRobotsTxtOf, qpuSitemapXmlOf } from './seo.js'
-import { qpuProvidersOf, qpuRecognizeOf } from './bindings/index.js'
+import { qpuRobotsTxtOf, qpuRoutesOf, qpuSitemapXmlOf } from './seo.js'
+import { qpuProvidersOf, qpuRecognizeOf, qpuSolidsOf } from './bindings/index.js'
 import { handleQpuSse, handleQpuWebSocket, qpuPeersOf, qpuScaleOf } from './scale.js'
 import { qpuFractalOf } from './fractal.js'
 import { qpuOgOf, qpuOgSvgOf } from './og.js'
@@ -94,6 +44,8 @@ const text = (body: string, type: string): Response =>
 export type { QpuEnv } from './bindings/env.js'
 
 export const QPU_JSON_DOORS = ['/seat', '/width', '/hologram', '/chip', '/merkaba', '/metrics', '/bindings', '/.well-known/qpu.json'] as const
+
+const QPU_GET_HINT = '/ /seat /width /hologram /chip /merkaba /metrics /speed /fractal /scale /og /og.svg /live /now /experience /involution /events /listen /boot /netboot /standing /census /theorems /cited /axioms /wings /translator /locale /engine /docs /scan /parser /trading /leap /hardware /capacity /nav /sidebar /search /superpositions /gateways /face/0 /bindings /environment /mcp /sse /ws /peers /providers /paper /manual /author'
 
 const wantsHtml = (request: Request): boolean =>
   (request.headers.get('accept') || '').includes('text/html')
@@ -153,7 +105,19 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
   }
 
   if (request.method !== 'GET')
-    return json({ error: 'GET a reading — / /seat /width /hologram /chip /merkaba /metrics /speed /fractal /scale /og /og.svg /unreal /engine /live /experience /involution /pair /science /domains /academy /school /millennium /clay /poems /sonnet /apps /products /mapping /input /releases /versions /theorems /cited /axioms /wings /worlds /levels /music /audio /art /look /literature /narrative /math /vectors /speech /voice /translator /locale /locales /i18n /library /fab /collections /sets /roles /netrole /icons /glyphs /symbols /sigils /games /titles /heart /pulse /teams /factions /fonts /typeface /squad /lineup /cdn /cache /auth /session /chat /room /mail /post /imagine /vision /perf /fps /audit /ledger /uuidna /kernel /next /canary /radio /broadcast /calc /compute /involute /gear /life /creature /linux /uname /gold /ore /analyze /probe /research /lab /measure /gauge /i /iota /install /iso /human /metahuman /design /ui /quality /presets /battle /combat /strategies /tactics /docs /guides /insights /trace /message /bus /graph /nodes /card /deck /animation /anim /player /tournament /chess /realize /events /boot /standing /nav /sidebar /search /superpositions /bindings /environment /mcp /sse /ws' }, 405)
+    return json({ error: `GET a reading — ${QPU_GET_HINT}` }, 405)
+
+  if (host === HARDWARE_HOST) {
+    const door = url.pathname === '/' || url.pathname === '' || url.pathname === '/hardware' || url.pathname === '/capacity'
+    if (!door) return json({ error: 'no such reading' }, 404)
+    if (html) {
+      const dest = new URL(request.url)
+      dest.pathname = '/hardware'
+      const a = await assetsOf(env, new Request(dest, request))
+      if (a) return a
+    }
+    return json(qpuUnrealHardwareOf())
+  }
 
   if (url.pathname === '/og.svg')
     return new Response(qpuOgSvgOf(), {
@@ -173,56 +137,78 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     return json({ ...qpuDiscoveryOf(url.origin), environment: qpuRecognizeOf(env) })
   if (url.pathname === '/nav') return json({ nav: qpuNavOf() })
   if (url.pathname === '/sidebar') return json({ path: url.searchParams.get('path') || '/', sidebar: qpuSidebarOf(url.searchParams.get('path') || '/') })
-  if (url.pathname === '/search') return json(qpuSearchOf(url.searchParams.get('q') || ''))
+  if (url.pathname === '/search') {
+    return json(qpuSearchOf(url.searchParams.get('q') || '', {
+      site: url.searchParams.get('site') || undefined,
+      kind: url.searchParams.get('kind') || undefined,
+    }))
+  }
   if (url.pathname === '/superpositions')
     return json({ veFaces: qpuHologramOf().veFaces, superpositions: qpuSuperpositionsOf() })
-  if (url.pathname === '/sse') return handleQpuSse(env)
-  if (url.pathname === '/live') {
+  if (url.pathname === '/gateways') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const { qpuLiveOf } = await import('./live.js')
-    const at = Number(url.searchParams.get('at'))
-    return json(qpuLiveOf(at === at && at >= 0 ? at : Date.now()))
+    const gateways = qpuGatewaysOf()
+    return json({ neighbours: gateways.length, gateways, holds: qpuGatewaysHolds(gateways) })
   }
-  if (url.pathname === '/unreal' || url.pathname === '/engine') {
+  if (url.pathname === '/sse') return handleQpuSse(env)
+  if (url.pathname === '/live' || url.pathname === '/now') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const at = Number(url.searchParams.get('at'))
+    return json(qpuUnrealLiveOf(at === at && at >= 0 ? at : Date.now()))
+  }
+  if (url.pathname === '/experience' || url.pathname === '/involution') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealExperienceOf())
+  }
+  if (url.pathname === '/events' || url.pathname === '/listen') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealEventsOf())
+  }
+  if (url.pathname === '/boot' || url.pathname === '/netboot') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealBootOf())
+  }
+  if (url.pathname === '/standing' || url.pathname === '/census') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const file = url.searchParams.get('file') || undefined
+    const roleRaw = url.searchParams.get('role')
+    const role = roleRaw === 'is' || roleRaw === 'can' || roleRaw === 'may' ? roleRaw : undefined
+    if (file || role) return json(qpuStandingOf({ file, role }))
+    return json(qpuUnrealStandingOf())
+  }
+  if (url.pathname === '/translator' || url.pathname === '/locale') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealTranslatorOf())
+  }
+  if (url.pathname === '/engine' || url.pathname === '/docs') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json(qpuUnrealEngineOf())
   }
-  if (url.pathname === '/experience') {
+  if (url.pathname === '/scan' || url.pathname === '/parser') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuExperienceOf())
+    const raw = url.searchParams.get('ray')
+    if (raw !== null && raw !== '') {
+      const ray = Number(raw)
+      const reading = qpuUnrealScanOf(ray)
+      if (!reading.holds) return json(reading, 404)
+      return json(reading)
+    }
+    return json(qpuUnrealScanOf())
   }
-  if (url.pathname === '/involution' || url.pathname === '/pair') {
+  if (url.pathname === '/trading' || url.pathname === '/leap') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const at = Number(url.searchParams.get('at'))
-    return json(qpuUnrealInvolutionOf(at === at && at >= 0 ? at : 0))
+    const raw = url.searchParams.get('face')
+    if (raw !== null && raw !== '') {
+      const face = Number(raw)
+      const reading = qpuUnrealTradingOf(face)
+      if (!reading.holds) return json(reading, 404)
+      return json(reading)
+    }
+    return json(qpuUnrealTradingOf())
   }
-  if (url.pathname === '/science' || url.pathname === '/domains') {
+  if (url.pathname === '/hardware' || url.pathname === '/capacity') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealScienceOf())
-  }
-  if (url.pathname === '/academy' || url.pathname === '/school') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealAcademyOf())
-  }
-  if (url.pathname === '/millennium' || url.pathname === '/clay') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealMillenniumOf())
-  }
-  if (url.pathname === '/poems' || url.pathname === '/sonnet') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealPoemsOf())
-  }
-  if (url.pathname === '/apps' || url.pathname === '/products') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealAppsOf())
-  }
-  if (url.pathname === '/mapping' || url.pathname === '/input') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealBindingsOf())
-  }
-  if (url.pathname === '/releases' || url.pathname === '/versions') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealReleasesOf())
+    return json(qpuUnrealHardwareOf())
   }
   if (url.pathname === '/theorems' || url.pathname === '/cited') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
@@ -231,220 +217,6 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
   if (url.pathname === '/axioms' || url.pathname === '/wings') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json(qpuUnrealAxiomsOf())
-  }
-  if (url.pathname === '/worlds' || url.pathname === '/levels') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealWorldsOf())
-  }
-  if (url.pathname === '/music' || url.pathname === '/audio') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealMusicOf())
-  }
-  if (url.pathname === '/art' || url.pathname === '/look') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealArtOf())
-  }
-  if (url.pathname === '/literature' || url.pathname === '/narrative') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealLiteratureOf())
-  }
-  if (url.pathname === '/math' || url.pathname === '/vectors') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealMathOf())
-  }
-  if (url.pathname === '/speech' || url.pathname === '/voice') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealSpeechOf())
-  }
-  if (url.pathname === '/translator' || url.pathname === '/locale') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealTranslatorOf())
-  }
-  if (url.pathname === '/human' || url.pathname === '/metahuman') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealHumanOf())
-  }
-  if (url.pathname === '/design' || url.pathname === '/ui') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealDesignOf())
-  }
-  if (url.pathname === '/quality' || url.pathname === '/presets') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealQualityOf())
-  }
-  if (url.pathname === '/battle' || url.pathname === '/combat') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealBattleOf())
-  }
-  if (url.pathname === '/strategies' || url.pathname === '/tactics') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealStrategiesOf())
-  }
-  if (url.pathname === '/docs' || url.pathname === '/guides') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealDocsOf())
-  }
-  if (url.pathname === '/insights' || url.pathname === '/trace') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealAuditOf())
-  }
-  if (url.pathname === '/message' || url.pathname === '/bus') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealMessageOf())
-  }
-  if (url.pathname === '/graph' || url.pathname === '/nodes') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealGraphOf())
-  }
-  if (url.pathname === '/card' || url.pathname === '/deck') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealCardOf())
-  }
-  if (url.pathname === '/animation' || url.pathname === '/anim') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealAnimationOf())
-  }
-  if (url.pathname === '/locales' || url.pathname === '/i18n') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealLocalesOf())
-  }
-  if (url.pathname === '/library' || url.pathname === '/fab') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealLibraryOf())
-  }
-  if (url.pathname === '/collections' || url.pathname === '/sets') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealCollectionsOf())
-  }
-  if (url.pathname === '/roles' || url.pathname === '/netrole') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealRolesOf())
-  }
-  if (url.pathname === '/icons' || url.pathname === '/glyphs') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealIconsOf())
-  }
-  if (url.pathname === '/symbols' || url.pathname === '/sigils') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealSymbolsOf())
-  }
-  if (url.pathname === '/games' || url.pathname === '/titles') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealGamesOf())
-  }
-  if (url.pathname === '/heart' || url.pathname === '/pulse') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealHeartOf())
-  }
-  if (url.pathname === '/teams' || url.pathname === '/factions') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealTeamsOf())
-  }
-  if (url.pathname === '/fonts' || url.pathname === '/typeface') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealFontsOf())
-  }
-  if (url.pathname === '/squad' || url.pathname === '/lineup') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealSquadOf())
-  }
-  if (url.pathname === '/cdn' || url.pathname === '/cache') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealCdnOf())
-  }
-  if (url.pathname === '/auth' || url.pathname === '/session') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealAuthOf())
-  }
-  if (url.pathname === '/chat' || url.pathname === '/room') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealChatOf())
-  }
-  if (url.pathname === '/mail' || url.pathname === '/post') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealMailOf())
-  }
-  if (url.pathname === '/imagine' || url.pathname === '/vision') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealImagineOf())
-  }
-  if (url.pathname === '/perf' || url.pathname === '/fps') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealSpeedOf())
-  }
-  if (url.pathname === '/audit' || url.pathname === '/ledger') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealLedgerOf())
-  }
-  if (url.pathname === '/uuidna' || url.pathname === '/kernel') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealKernelOf())
-  }
-  if (url.pathname === '/next' || url.pathname === '/canary') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealNextOf())
-  }
-  if (url.pathname === '/radio' || url.pathname === '/broadcast') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealRadioOf())
-  }
-  if (url.pathname === '/calc' || url.pathname === '/compute') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealCalcOf())
-  }
-  if (url.pathname === '/involute' || url.pathname === '/gear') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealInvoluteOf())
-  }
-  if (url.pathname === '/life' || url.pathname === '/creature') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealLifeOf())
-  }
-  if (url.pathname === '/linux' || url.pathname === '/uname') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealLinuxOf())
-  }
-  {
-    const sat = satelliteByPath(url.pathname)
-    if (sat) {
-      if (html) { const a = await assetsOf(env, request); if (a) return a }
-      return json(sat.of())
-    }
-  }
-  if (url.pathname === '/player') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const at = Number(url.searchParams.get('at'))
-    return json(qpuUnrealPlayerOf(at === at && at >= 0 ? at : Date.now()))
-  }
-  if (url.pathname === '/tournament') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const at = Number(url.searchParams.get('at'))
-    return json(qpuUnrealTournamentOf(at === at && at >= 0 ? at : Date.now()))
-  }
-  if (url.pathname === '/chess') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuUnrealChessOf())
-  }
-  if (url.pathname === '/realize') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const rounds = Number(url.searchParams.get('rounds'))
-    return json(qpuUnrealRealizeOf(rounds === rounds && rounds >= 1 ? rounds : 8))
-  }
-  if (url.pathname === '/events') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json({ kinds: qpuEventsOf(), listen: QPU_EVENT_LISTEN, holds: qpuEventsHolds(), seat: qpuSeatOf() })
-  }
-  if (url.pathname === '/boot') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    return json(qpuBootOf())
-  }
-  if (url.pathname === '/standing') {
-    if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const file = url.searchParams.get('file') || undefined
-    const roleRaw = url.searchParams.get('role')
-    const role = roleRaw === 'is' || roleRaw === 'can' || roleRaw === 'may' ? roleRaw : undefined
-    if (file || role) return json(qpuStandingOf({ file, role }))
-    return json({ files: qpuStandingFilesOf(), byFile: standingByFileOf(), standing: STANDING })
   }
   if (url.pathname === '/scale') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
@@ -469,6 +241,10 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
       environment,
       bindings: environment.bindings.filter((b) => !url.searchParams.get('provider') || b.provider === url.searchParams.get('provider')),
     })
+  }
+  if (url.pathname === '/solids') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuSolidsOf())
   }
   if (url.pathname === '/environment') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
@@ -498,15 +274,28 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
   if (url.pathname === '/speed') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     const { qpuSpeedOf } = await import('./metrics.js')
-    return json({ speed: qpuSpeedOf(4), seat: qpuSeatOf() })
+    return json({ speed: qpuSpeedOf(), seat: qpuSeatOf() })
   }
   if (url.pathname === '/' || url.pathname === '') {
-    if (host === UNREAL_ENGINE_HOST) return json(qpuUnrealEngineOf())
-    if (host === UNREAL_INVOLUTION_HOST) return json(qpuUnrealInvolutionOf())
-    const sat = satelliteByHost(host)
-    if (sat && sat.id !== 'kernel') return json(sat.of())
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json({ ...qpuDiscoveryOf(url.origin), machine: qpuMachineOf(), environment: qpuRecognizeOf(env), chrome: qpuChromeOf('/') })
+  }
+
+  if (url.pathname === '/paper' || url.pathname === '/manual' || url.pathname === '/author') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const r = qpuRoutesOf().find((x) => x.path === url.pathname)
+    return json({ kind: r?.kind ?? url.pathname.slice(1), title: r?.title, description: r?.description })
+  }
+
+  const faceMatch = /^\/face\/(\d+)\/?$/.exec(url.pathname)
+  if (faceMatch) {
+    const n = Number(faceMatch[1])
+    if (!Number.isInteger(n) || n < 0 || n >= VE_FACES)
+      return json({ error: 'no such reading' }, 404)
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const g = qpuGatewaysOf()[n]!
+    const s = qpuSuperpositionsOf()[n]!
+    return json({ ...g, superposition: s, holds: qpuGatewaysHolds() })
   }
 
   const page = await assetsOf(env, request)

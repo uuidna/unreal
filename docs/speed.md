@@ -6,6 +6,6 @@ outline: deep
 
 # QPU speed
 
-The speed reading is **[Metrics](/metrics)**: constructor µs versus 2^n climbs for n that finish. Tick occupancy stays at [Perf](/perf). Formula versus peer stays at `/metrics`. Calc stays at [Calc](/calc).
+Constructor µs versus 2^n is the inner QPU at [https://qpu.uuidna.com/speed](https://qpu.uuidna.com/speed). Occupancy JSON on this host is `qpuSpeedOf()` from `@uuidna/qpu`. Formula versus peer stays at [Metrics](/metrics).
 
 `curl -sS https://unreal.uuidna.com/speed`

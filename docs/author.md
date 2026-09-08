@@ -5,7 +5,7 @@ title: Author
 
 <script setup>
 import { VPTeamPage, VPTeamPageTitle, VPTeamMembers } from 'vitepress/theme'
-import { donateUrl, QPU_HOST } from '../src/hologram.ts'
+import { data } from './.vitepress/hologram.data.ts'
 
 const members = [
   {
@@ -15,7 +15,7 @@ const members = [
     org: 'uuidna',
     orgLink: 'https://uuidna.com',
     desc: 'Constructors on this worker. Captain coins https://revolut.me/ceccec. Algebra, proof, and claim stay with the uuidna kernel.',
-    sponsor: donateUrl(`https://${QPU_HOST}`),
+    sponsor: data.donate,
     actionText: 'Captain coins',
     links: [
       { icon: 'github', link: 'https://github.com/ceccec' },

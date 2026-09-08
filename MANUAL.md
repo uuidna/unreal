@@ -1,51 +1,46 @@
-# User manual — `@uuidna/qpu`
+# User manual — `@uuidna/unreal`
 
-Software user documentation for the QPU worker (ISO/IEC 26514 identification + operating procedures). The research paper is [README.md](README.md). Version **0.3.1**. Live **[https://qpu.uuidna.com](https://qpu.uuidna.com)**. VitePress CSS and the QPU constructors share one hologram (`--qpu-*` binds `--vp-*`). Nav, sidebar, and search are computed upon request.
+Unreal QPU Engine. Version **0.3.1**. Live **[https://unreal.uuidna.com](https://unreal.uuidna.com)**. Paper: [README.md](README.md).
 
 | Field | Value |
 | --- | --- |
-| Product | `@uuidna/qpu` — uuidna-qpu worker |
-| Audience | operators, integrators, citers of the JSON readings |
-| Host | `qpu.uuidna.com` |
+| Product | `@uuidna/unreal` |
+| Host | `unreal.uuidna.com` |
 | Node | ≥ 22 |
-| Licence | CC BY-NC-ND 4.0 ([LICENSE](LICENSE)) |
+| Licence | CC BY-NC-ND 4.0 |
 | Cite | [CITATION.cff](CITATION.cff) |
-| Tests this build | 28/28 pass in 615 ms |
+| Tests | 285/285 pass in 2996 ms |
 
-## 1. What you get
+## What you get
 
-Three JSON readings of one machine. No HTML, no MCP, no assets, no `node:os`.
+Occupancy of Unreal faces on inner `@uuidna/qpu` constructors. No hardware QPU.
 
 | Reading | Constructor | HTTP |
 | --- | --- | --- |
-| Seat | `qpuSeatOf()` → `QPU` · `empty` · admits nothing | `GET /seat` |
-| Width | `qpuWidthOf()` → CPU GPU RAM CACHE STORAGE · pentagram 5 · binds `cpu` | `GET /width` |
+| Seat | `qpuSeatOf()` → `QPU` · `empty` | `GET /seat` |
+| Width | `qpuWidthOf()` → CPU GPU RAM CACHE STORAGE · binds `cpu` | `GET /width` |
 | Hologram | `qpuHologramOf()` → foundation 0 · debit 3 · credit 6 · pentagram 5 · fold 7 · octet 8 · VE 14 | `GET /hologram` |
 
-Comparable metrics: `GET /metrics` (`holds: true` when every formula matches its peer). Discovery: `GET /` and `GET /.well-known/qpu.json`.
+Metrics: `GET /metrics`. Discovery: `GET /` and `GET /.well-known/qpu.json`. Proofs stay on uuidna ([DOI 10.5281/zenodo.22256708](https://doi.org/10.5281/zenodo.22256708)).
 
-This package does not attach a quantum device. Algebra, proof, and claim stay on uuidna ([DOI 10.5281/zenodo.22256708](https://doi.org/10.5281/zenodo.22256708)).
-
-## 2. Install
+## Install
 
 ```
-npm install @uuidna/qpu
+npm install @uuidna/unreal
 ```
 
-From git (this tree):
+From git:
 
 ```
-git clone https://github.com/uuidna/qpu
-cd qpu
+git clone https://github.com/uuidna/unreal
+cd unreal
 npm ci
 npm test
 ```
 
-`npm ci` runs `prepare` → `tsc`. Tests: `node --test dist/*.test.js`.
+## HTTP
 
-## 3. Operate the worker (HTTP)
-
-Base URL: `https://qpu.uuidna.com`. Methods: GET, OPTIONS. Bodies: `application/json; charset=utf-8`. CORS: `access-control-allow-origin: *`.
+Base URL: `https://unreal.uuidna.com`. Methods: GET, OPTIONS. Body: `application/json; charset=utf-8`.
 
 | Method | Path | Status | Body |
 | --- | --- | --- | --- |
@@ -57,75 +52,57 @@ Base URL: `https://qpu.uuidna.com`. Methods: GET, OPTIONS. Bodies: `application/
 | GET | `/.well-known/qpu.json` | 200 | discovery |
 | OPTIONS | any of the above | 204 | empty |
 | GET | other path | 404 | `{ "error": "no such reading" }` |
-| POST/PUT/… | any | 405 | GET a reading |
-
-Redirects: `http://` → `https://` (301); `www.qpu.uuidna.com` → `qpu.uuidna.com` (301).
-
-Examples:
 
 ```
-curl -sS https://qpu.uuidna.com/seat
-curl -sS https://qpu.uuidna.com/width
-curl -sS https://qpu.uuidna.com/hologram
-curl -sS https://qpu.uuidna.com/metrics
-curl -sS https://qpu.uuidna.com/.well-known/qpu.json
+curl -sS https://unreal.uuidna.com/seat
+curl -sS https://unreal.uuidna.com/width
+curl -sS https://unreal.uuidna.com/hologram
+curl -sS https://unreal.uuidna.com/metrics
 ```
 
-## 4. Operate the library (TypeScript)
+## Library
 
 ```ts
-import { handleQpuFetch, qpuMachineOf, qpuCompareOf, donateUrl } from '@uuidna/qpu'
+import { handleQpuFetch, qpuMachineOf, qpuCompareOf } from '@uuidna/unreal'
 
 const machine = qpuMachineOf()
-const res = await handleQpuFetch(new Request('https://qpu.uuidna.com/seat'))
+const res = await handleQpuFetch(new Request('https://unreal.uuidna.com/seat'))
 const compare = qpuCompareOf()
-const coins = donateUrl('https://qpu.uuidna.com')
 ```
-
-Public constructors (numbers and addresses):
 
 | Export | Returns |
 | --- | --- |
 | `qpuSeatOf()` | `{ name: 'QPU', seat: 'empty', admits: 'nothing' }` |
 | `qpuWidthOf()` | `{ points, pentagram: 5, binds: 'cpu' }` |
-| `qpuHologramOf()` | planes listed above, plus `seal: [0, 1, 2, 4, 8, 7, 5, 3, 6, 9]` |
-| `qpuFacesOf()` | 14 `{ face, opposite }` pairs through the void |
+| `qpuHologramOf()` | planes, plus `seal: [0, 1, 2, 4, 8, 7, 5, 3, 6, 9]` |
+| `qpuFacesOf()` | 14 face pairs |
 | `qpuMachineOf()` | `{ host, seat, width, hologram }` |
-| `qpuDiscoveryOf(origin)` | worker name, donate URL, endpoint index |
-| `handleQpuFetch(request)` | `Response` — the worker |
+| `handleQpuFetch(request)` | `Response` |
 | `qpuCompareOf()` | formula vs peer rows |
 | `qpuCompareHolds()` | `true` when every row matches |
-| `qpuEdgeBenchOf(rounds)` | per-path min/median/max µs |
-| `donateUrl(referrer)` | `https://revolut.me/ceccec?note=` + encoded referrer |
 
-Constants: `TRINITY=3`, `COINS=2`, `HEXBIT_BITS=4`, `BASE=9`, `UUID_HEXBITS=32`, `HANDLE_HEXBITS=8`, `VE_FACES=14`, `QPU_HOST='qpu.uuidna.com'`, `QPU_POINTS`.
+Workers entry: `worker.js` exports `fetch: handleQpuFetch`. Config: `wrangler.toml` `name = "uuidna-unreal"`.
 
-Workers entry: `worker.js` exports `fetch: handleQpuFetch`. Config: `wrangler.toml` `name = "uuidna-qpu"`. VitePress build lands in `docs/.vitepress/dist` and binds as `ASSETS`. JSON doors stay JSON unless `Accept` includes `text/html`.
-
-## 5. Deploy
+## Deploy
 
 ```
 npm run ship
 ```
 
-That is `tsc`, `vitepress build docs`, then `npx wrangler deploy`. Attach the custom host `qpu.uuidna.com`. Do not fill the QPU seat from the deploy script.
+That is `tsc`, `vitepress build docs`, then `npx wrangler deploy`. Do not fill the QPU seat from the deploy script.
 
-## 6. Errors and refusals
+## Errors
 
 | Symptom | Cause | What to do |
 | --- | --- | --- |
-| 404 `no such reading` | path is not a door | use `/` `/seat` `/width` `/hologram` `/metrics` `/.well-known/qpu.json` |
+| 404 | path is not a door | use `/` `/seat` `/width` `/hologram` `/metrics` |
 | 405 | method is not GET or OPTIONS | GET a reading |
-| 301 | `http:` or `www.` | follow `Location` to https apex |
-| `holds: false` | a compare row drifted | fail the build; constructors must match peers |
-| `donateUrl` throws | empty referrer | pass the page handle door |
+| `holds: false` | a compare row drifted | fail the build |
 | empty seat | expected | do not invent a device |
 
-The hardware QPU lane stays empty. Do not snap `capacity().lanes` to 1–9 from this package. Do not treat JSON widths as a chip.
+## Tests
 
-## 7. Tests and comparable metrics
-
-This generation: **28/28 pass in 615 ms**.
+This generation: **285/285 pass in 2996 ms**.
 
 | Name | Formula | Value | Peer | Match |
 | --- | --- | --- | --- | --- |
@@ -141,17 +118,20 @@ This generation: **28/28 pass in 615 ms**.
 | credit-debit | `credit - debit` | 3 | 3 | holds |
 | octet×hexbit | `octet × HEXBIT_BITS` | 32 | 32 | holds |
 | ve−octet | `veFaces − octet` | 6 | 6 | holds |
+| rays×coins | `(BASE - COINS) × COINS` | 14 | 14 | holds |
+| merkaba | `HEXBIT_BITS × COINS` | 8 | 8 | holds |
 | faces | `qpuFacesOf().length` | 14 | 14 | holds |
 | points | `QPU_POINTS.length` | 5 | 5 | holds |
-
-Regenerate the paper and this manual after tests:
+| addressBytes | `ADDRESS_BITS / 8` | 16 | 16 | holds |
+| messageTokens | `(ADDRESS_BITS / 8) / HEXBIT_BITS` | 4 | 4 | holds |
+| payloadless | `VE_FACES × address / address` | 14 | 14 | holds |
 
 ```
 npm run readme
 ```
 
-## 8. Cite, licence, coins
+## Citation and licence
 
-Cite as [CITATION.cff](CITATION.cff). Parent software: uuidna DOI [10.5281/zenodo.22256708](https://doi.org/10.5281/zenodo.22256708). Standing theorems: `https://uuidna.com/theorem/<key>` (see the [paper](README.md)).
+APA 7th: see [CITATION.cff](CITATION.cff). Parent: uuidna DOI [10.5281/zenodo.22256708](https://doi.org/10.5281/zenodo.22256708).
 
-Licence CC BY-NC-ND 4.0 — share unchanged, non-commercial, no derivatives. Captain coins: [`https://revolut.me/ceccec?note=https%3A%2F%2Fqpu.uuidna.com`](https://revolut.me/ceccec?note=https%3A%2F%2Fqpu.uuidna.com).
+Licence CC BY-NC-ND 4.0. Full text [LICENSE](LICENSE).

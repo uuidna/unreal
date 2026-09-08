@@ -1,12 +1,13 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { HANDLE_HEXBITS, TRINITY, qpuSeatOf } from './hologram.js'
+import { HANDLE_HEXBITS, QPU_HOST, TRINITY, VE_FACES, qpuSeatOf } from './hologram.js'
 import {
   QPU_BOOT_ARCHES, QPU_BOOT_PARTS, qpuBootHolds, qpuBootOf, qpuBootUrlOf, qpuImageCheckOf,
   qpuImagesOf, qpuKernelCodeOf, qpuKernelPatchOf, qpuKernelSplitOf, qpuPatchParseOf, qpuPatchTextOf,
 } from './boot.js'
 import { handleQpuFetch } from './edge.js'
 import { qpuMcpCall } from './mcp-catalog.js'
+import { qpuSidebarOf } from './chrome.js'
 
 test('boot matrix is eight ISAs times trinity parts; URLs are https; chip empty', () => {
   assert.equal(QPU_BOOT_ARCHES.length, HANDLE_HEXBITS)
@@ -46,15 +47,22 @@ test('unified diff parse refuses binary and path escape; text apply is one file'
   assert.equal(qpuImageCheckOf('nope', 'nope').ok, false)
 })
 
-test('GET /boot and MCP qpu_boot; harvest uses the given fetch', async () => {
-  const res = await handleQpuFetch(new Request('https://qpu.uuidna.com/boot'))
+test('GET /boot and /netboot and MCP qpu_boot match; harvest uses the given fetch', async () => {
+  const res = await handleQpuFetch(new Request(`https://${QPU_HOST}/boot`))
   assert.equal(res.status, 200)
-  const body = await res.json() as { alpine: number; holds: boolean; images: number }
+  const body = await res.json() as { alpine: number; holds: boolean; images: number; kind: string }
+  assert.equal(body.kind, 'boot')
   assert.equal(body.alpine, 8)
   assert.equal(body.holds, true)
   assert.equal(body.images, 24)
-  const mcp = await qpuMcpCall('qpu_boot', {}) as { holds: boolean }
+  const alias = await handleQpuFetch(new Request(`https://${QPU_HOST}/netboot`))
+  assert.equal(alias.status, 200)
+  assert.equal((await alias.json() as { kind: string }).kind, 'boot')
+  const mcp = await qpuMcpCall('qpu_boot', {}) as { holds: boolean; kind: string }
   assert.equal(mcp.holds, true)
+  assert.equal(mcp.kind, 'boot')
+  const named = await qpuMcpCall('qpu_netboot', {}) as { kind: string }
+  assert.equal(named.kind, 'boot')
   const yaml = `
 -
   flavor: alpine-netboot
@@ -69,4 +77,13 @@ test('GET /boot and MCP qpu_boot; harvest uses the given fetch', async () => {
   assert.equal(mocked.ported, 8)
   assert.equal(mocked.holds, true)
   assert.equal(mocked.pins[0]!.sha256.length, 64)
+})
+
+test('chrome does not let /netboot steal /next or /netrole; startsWith /ne is refused', () => {
+  assert.equal('/next'.startsWith('/netboot'), false)
+  assert.equal('/netboot'.startsWith('/next'), false)
+  assert.equal('/netrole'.startsWith('/netboot'), false)
+  assert.equal('/netboot'.startsWith('/ne'), true)
+  assert.equal(qpuSidebarOf('/boot')[0]!.items.length, VE_FACES)
+  assert.equal(qpuSidebarOf('/netboot')[0]!.items.length, VE_FACES)
 })

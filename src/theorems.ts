@@ -1,136 +1,123 @@
-// theorems — Unreal occupancy of uuidna Lean keys. Fourteen faces × eight live theorem tiles.
-// Desk wiring. Numbers and addresses. Mint empty. This package does not mint keys.
+// theorems — occupancy of Lean theorems. JSON replica; HTML points at lean.uuidna.com.
+// Occupancy leads fuse constructor uses onto named uuidna.com/theorem doors. Mint empty.
+import './licence.js'
+import { VE_FACES } from './hologram.js'
 import {
-  HANDLE_HEXBITS, QPU_HOST, QPU_POINTS, TETRA, VE_FACES, qpuSeatOf,
-} from './hologram.js'
-import { STANDING, THEOREM_HOST } from './standing.js'
-import {
-  UNREAL_FILTERS, UNREAL_PLAY, UNREAL_PLUGINS, UNREAL_STREAMS,
-  qpuUnrealEngineHolds, qpuUnrealEngineOf,
-} from './unreal.js'
+  CAPTAIN, ORCID, QPU_USES, STANDING, THEOREM_HOST, UUIDNA_DOI, type Standing,
+} from './standing.js'
+export {
+  LEAN_THEOREM_FACES as UNREAL_THEOREM_FACES,
+  LEAN_THEOREM_CENSUS as UNREAL_THEOREM_CENSUS,
+  LEAN_THEOREM_METHODS as UNREAL_THEOREM_METHODS,
+  LEAN_THEOREM_TRACKS as UNREAL_THEOREM_TRACKS,
+} from '@uuidna/lean'
+import { qpuLeanTheoremsHolds, qpuLeanTheoremsOf } from '@uuidna/lean'
 
-/** Sealed keys on plugin faces — fourteen VE. Occupancy of the cite, not a new mint. */
-export const UNREAL_THEOREM_FACES = [
-  've_fourteen_faces',
-  've_faces_are_handle_hexbit_coins',
-  'two_seven_ray_rosettes_are_ve_faces',
-  'merkaba_vertices_are_two_tetrahedra',
-  'qpu_cpu_gpu_self_balance',
-  'qpu_merkaba_fusion_is_the_chip',
-  'qpu_inner_and_outer_experience',
-  'qpu_serial_blueprint_matches_every_replica',
-  'qpu_live_and_ui_are_ve_faces',
-  'qpu_superpositions_are_the_ve_square',
-  'pentagram_single_stroke',
-  'z7rays_seven',
-  'width_is_the_binding_point_0',
-  'n_qubit_dimension',
-] as const
+const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 
-/** Kernel census — eight handle tiles. Slugs are live uuidna.com/theorem paths. */
-export const UNREAL_THEOREM_CENSUS = [
-  { name: 'VE', slug: 've_fourteen_faces' },
-  { name: 'Pentagram', slug: 'pentagram_single_stroke' },
-  { name: 'Merkaba', slug: 'merkaba_vertices_are_two_tetrahedra' },
-  { name: 'Chip', slug: 'qpu_merkaba_fusion_is_the_chip' },
-  { name: 'Involution', slug: 'qpu_inner_and_outer_experience' },
-  { name: 'Blueprint', slug: 'qpu_serial_blueprint_matches_every_replica' },
-  { name: 'Live', slug: 'qpu_live_and_ui_are_ve_faces' },
-  { name: 'Width', slug: 'width_is_the_binding_point_0' },
-] as const
+/** Unique occupancy constructor keys, hologram-wide. Skips theorems and axioms uses. */
+export const occupancyTheoremLeadsOf = (): readonly Standing[] => {
+  const byKey = new Map(STANDING.map((s) => [s.key, s]))
+  const seen = new Set<string>()
+  const rows: Standing[] = []
+  for (const u of QPU_USES) {
+    if (u.id === 'theorems' || u.id === 'axioms') continue
+    for (const k of u.keys) {
+      if (seen.has(k)) continue
+      seen.add(k)
+      const row = byKey.get(k)
+      if (row) rows.push(row)
+    }
+  }
+  return rows
+}
 
-/** BindingPoint methods. Cite the kernel, never mint. */
-export const UNREAL_THEOREM_METHODS = [
-  'Cite',
-  'Decide',
-  'File',
-  'Role',
-  'Name',
-] as const
-
-/** Inner tetra — axiom wings this worker stands on. */
-export const UNREAL_THEOREM_TRACKS = ['Quantum', 'Qpu', 'Clay', 'Wave'] as const
-
-const ORIGIN = `https://${QPU_HOST}`
-const KERNEL = `${THEOREM_HOST}/`
-const theoremHrefOf = (slug: string): string => new URL(slug, KERNEL).href
-
-/** Unreal theorems. Mint empty. Pixel Streaming opens this origin. */
+/** Occupancy of Lean theorems. Leads fuse onto the Lean register. Mint empty. */
 export const qpuUnrealTheoremsOf = () => {
-  const engine = qpuUnrealEngineOf()
-  const href = new URL('/theorems', `${ORIGIN}/`).href
-  const faces = UNREAL_THEOREM_FACES.map((name, i) => ({
-    name,
-    plugin: UNREAL_PLUGINS[i]!,
-    face: engine.plugins[i]!.face,
-    opposite: engine.plugins[i]!.opposite,
-  }))
-  const census = UNREAL_THEOREM_CENSUS.map((row, i) => ({
-    name: row.name,
-    slug: row.slug,
-    filter: UNREAL_FILTERS[i]!,
-    href: theoremHrefOf(row.slug),
-  }))
-  const methods = UNREAL_THEOREM_METHODS.map((name, i) => ({
-    name,
-    point: QPU_POINTS[i]!,
-    play: UNREAL_PLAY[i]!,
-  }))
-  const tracks = UNREAL_THEOREM_TRACKS.map((name, i) => ({
-    name,
-    stream: UNREAL_STREAMS[i]!,
-    vertex: engine.streams[i]!.vertex,
-  }))
-  const mint = { name: 'Mint' as const, seat: 'empty' as const, admits: 'nothing' as const }
-  const standingKeys = new Set(STANDING.map((s) => s.key))
+  const inner = qpuLeanTheoremsOf()
+  const posted = new Map(inner.publications.leads.map((row) => [row.key, row]))
+  const leads = occupancyTheoremLeadsOf().map((row) => {
+    const lead = posted.get(row.key)
+    return {
+      key: row.key,
+      role: row.role,
+      file: row.file,
+      claim: row.claim,
+      prior: lead?.prior ?? '',
+      doi: lead?.doi ?? '',
+      captain: lead?.captain ?? '',
+      orcid: lead?.orcid ?? '',
+      zenodo: lead?.zenodo === true,
+      share: lead?.share === 'elsewhere' ? 'elsewhere' as const : false as const,
+    }
+  })
   const holds =
-    faces.length === VE_FACES &&
-    faces.length === engine.plugins.length &&
-    census.length === HANDLE_HEXBITS &&
-    census.length === engine.automation.length &&
-    methods.length === QPU_POINTS.length &&
-    tracks.length === TETRA &&
-    mint.seat === 'empty' &&
-    faces.every((row) => standingKeys.has(row.name)) &&
-    census.every((row) => {
-      const u = new URL(row.href)
-      return u.protocol === 'https:' && u.hostname === 'uuidna.com' && u.pathname === `/theorem/${row.slug}` && standingKeys.has(row.slug)
-    }) &&
-    new URL(href).protocol === 'https:' &&
-    engine.holds &&
-    qpuUnrealEngineHolds(engine) &&
-    qpuSeatOf().seat === 'empty'
+    inner.holds === true &&
+    qpuLeanTheoremsHolds(inner) &&
+    inner.publications.host === 'lean.uuidna.com' &&
+    inner.publications.doi.verified === true &&
+    inner.publications.doi.redirect === 'referer' &&
+    inner.publications.media.zenodo.publication === true &&
+    inner.publications.media.elsewhere.every((row) => row.share === true && row.url === inner.publications.doi.referer) &&
+    inner.publications.open.host === 'prove2.me' &&
+    inner.publications.open.status === 'Open' &&
+    inner.publications.open.captain === null &&
+    leads.length > 0 &&
+    leads.length >= VE_FACES &&
+    leads.every((row) => {
+      const prior = new URL(row.prior)
+      const lead = posted.get(row.key)
+      return (
+        lead !== undefined &&
+        prior.protocol === 'https:' &&
+        prior.hostname === 'uuidna.com' &&
+        prior.pathname === `/theorem/${row.key}` &&
+        row.file.endsWith('.lean') &&
+        row.prior === lead.prior &&
+        row.doi === UUIDNA_DOI &&
+        row.captain === CAPTAIN &&
+        row.orcid === ORCID &&
+        row.zenodo === true &&
+        row.share === 'elsewhere' &&
+        row.doi === lead.doi &&
+        row.captain === lead.captain &&
+        row.orcid === lead.orcid
+      )
+    })
   return {
-    name: 'QPU' as const,
-    product: 'Unreal theorems',
+    ...inner,
     kind: 'theorems' as const,
     holds,
-    seat: qpuSeatOf().seat,
-    mint,
-    editor: engine.editor,
-    firmware: engine.firmware,
-    engine: engine.product,
-    streaming: { ...engine.streaming, href },
-    faces,
-    census,
-    methods,
-    tracks,
-    chip: qpuSeatOf(),
-    faceCount: VE_FACES,
-    handle: HANDLE_HEXBITS,
-    pentagram: QPU_POINTS.length,
-    tetra: TETRA,
+    leads,
   }
 }
 
 export const qpuUnrealTheoremsHolds = (t = qpuUnrealTheoremsOf()): boolean =>
   t.holds === true &&
   t.kind === 'theorems' &&
-  t.seat === 'empty' &&
   t.mint.seat === 'empty' &&
-  t.faces[0]!.name === 've_fourteen_faces' &&
-  t.faces[0]!.plugin === 'Rendering' &&
-  t.census[0]!.slug === 've_fourteen_faces' &&
-  t.methods[0]!.point === 'CPU' &&
-  t.tracks[1]!.name === 'Qpu' &&
-  new URL(t.streaming.href).pathname === '/theorems'
+  t.faces.length === VE_FACES &&
+  t.leads.length >= VE_FACES &&
+  t.publications.host === 'lean.uuidna.com' &&
+  t.publications.kind === 'register' &&
+  t.publications.doi.sealed === true &&
+  t.publications.doi.captain === CAPTAIN &&
+  t.publications.doi.verified === true &&
+  t.publications.doi.redirect === 'referer' &&
+  t.publications.media.initiate === true &&
+  t.publications.media.url === t.publications.doi.referer &&
+  t.publications.media.zenodo.publication === true &&
+  t.publications.open.host === 'prove2.me' &&
+  t.publications.open.status === 'Open' &&
+  t.publications.open.captain === null &&
+  t.leads.every((row) =>
+    row.prior === theoremHrefOf(row.key) &&
+    row.doi === UUIDNA_DOI &&
+    row.captain === CAPTAIN &&
+    row.zenodo === true &&
+    row.share === 'elsewhere' &&
+    t.publications.leads.some((lead) =>
+      lead.key === row.key && lead.prior === row.prior && lead.doi === row.doi && lead.captain === row.captain,
+    ),
+  ) &&
+  qpuLeanTheoremsHolds(t)
