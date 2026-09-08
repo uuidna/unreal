@@ -1,0 +1,78 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { QPU_HOST } from './hologram.js'
+import { qpuFirmwareOf, qpuUnrealEngineOf } from './unreal.js'
+import { QPU_WORKER } from './blueprint.js'
+import { handleQpuFetch } from './edge.js'
+import { qpuRoutesOf, qpuSeoAuditOf } from './seo.js'
+
+const ROOT = join(import.meta.dirname, '..')
+const wrangler = readFileSync(join(ROOT, 'wrangler.toml'), 'utf8')
+const layout = readFileSync(join(ROOT, 'docs/.vitepress/theme/Layout.vue'), 'utf8')
+const css = readFileSync(join(ROOT, 'docs/.vitepress/theme/style.css'), 'utf8')
+const loader = readFileSync(join(ROOT, 'docs/.vitepress/hologram.data.ts'), 'utf8')
+const edge = readFileSync(join(ROOT, 'src/edge.ts'), 'utf8')
+
+test('VitePress firmware constructor fuses host, assets path, and invisible editor', () => {
+  const fw = qpuFirmwareOf()
+  const engine = qpuUnrealEngineOf()
+  assert.equal(fw.name, 'vitepress')
+  assert.equal(fw.role, 'editor')
+  assert.equal(fw.visible, false)
+  assert.equal(fw.assets, 'docs/.vitepress/dist')
+  assert.equal(fw.host, QPU_HOST)
+  assert.equal(QPU_HOST, 'unreal.uuidna.com')
+  assert.equal(QPU_WORKER, 'uuidna-unreal')
+  assert.equal(engine.firmware.name, 'vitepress')
+  assert.equal(engine.firmware.visible, false)
+  assert.equal(engine.holds, true)
+})
+
+test('wrangler ASSETS bind the same VitePress dist the firmware names', () => {
+  const fw = qpuFirmwareOf()
+  assert.match(wrangler, /^name = "uuidna-unreal"/m)
+  assert.match(wrangler, /run_worker_first = true/)
+  assert.match(wrangler, /binding = "ASSETS"/)
+  assert.match(wrangler, new RegExp(`directory = "\\./${fw.assets.replace(/\//g, '\\/')}"`))
+  assert.match(wrangler, /QPU_HOST = "unreal\.uuidna\.com"/)
+})
+
+test('VitePress theme paints hologram firmware; VP tokens bind QPU planes', () => {
+  assert.match(layout, /data-firmware="vitepress"/)
+  assert.match(layout, /data-engine="unreal"/)
+  assert.match(layout, /applyHologram/)
+  assert.match(css, /--vp-c-brand-1:\s*hsl\(calc\(var\(--qpu-fold\)/)
+  assert.match(css, /singularity — VitePress tokens ARE the hologram planes/)
+  assert.match(loader, /defineLoader/)
+  assert.match(loader, /qpuHologramOf/)
+})
+
+test('edge fuses HTML to ASSETS and JSON when Accept is not html', async () => {
+  assert.match(edge, /Same doors, two readings: Accept text\/html → site; otherwise JSON/)
+  const env = {
+    ASSETS: {
+      fetch: async () => new Response('<html data-firmware="vitepress">hologram</html>', {
+        headers: { 'content-type': 'text/html' },
+      }),
+    },
+  }
+  const html = await handleQpuFetch(new Request(`https://${QPU_HOST}/`, { headers: { accept: 'text/html' } }), env)
+  assert.equal(html.status, 200)
+  assert.match(await html.text(), /data-firmware="vitepress"/)
+  const json = await handleQpuFetch(new Request(`https://${QPU_HOST}/`))
+  assert.match(json.headers.get('content-type') ?? '', /json/)
+  const body = await json.json() as { host: string; machine: { seat: { seat: string } } }
+  assert.equal(body.host, QPU_HOST)
+  assert.equal(body.machine.seat.seat, 'empty')
+})
+
+test('SEO audit stays clean beside the VitePress hologram', () => {
+  const audit = qpuSeoAuditOf()
+  assert.equal(audit.ok, true, JSON.stringify(audit.gaps))
+  const paths = new Set(qpuRoutesOf().map((r) => r.path))
+  assert.ok(paths.has('/unreal'))
+  assert.ok(paths.has('/engine'))
+  assert.ok(paths.has('/hologram'))
+})

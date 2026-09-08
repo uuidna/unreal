@@ -1,0 +1,85 @@
+{
+  "name": "@uuidna/unreal",
+  "version": "0.3.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Unreal QPU Engine at https://unreal.uuidna.com — quantum processing unit as three readings: empty seat, BindingPoint width, hologram. Captain coins https://revolut.me/ceccec.",
+  "type": "module",
+  "license": "CC-BY-NC-ND-4.0",
+  "funding": {
+    "type": "individual",
+    "url": "https://revolut.me/ceccec"
+  },
+  "author": {
+    "name": "Tsvetan Rouschev",
+    "email": "ceccec@psg.bg",
+    "url": "https://revolut.me/ceccec"
+  },
+  "homepage": "https://unreal.uuidna.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uuidna/unreal.git"
+  },
+  "bugs": {
+    "url": "https://github.com/uuidna/unreal/issues"
+  },
+  "keywords": [
+    "qpu",
+    "unreal",
+    "unreal-engine",
+    "unreal-academy",
+    "unreal-apps",
+    "unreal-bindings",
+    "quantum-processing-unit",
+    "quantum-computing",
+    "uuidna",
+    "cloudflare-workers",
+    "hologram",
+    "binding-point",
+    "pentagram",
+    "revolut"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "worker.js",
+    "wrangler.toml",
+    "README.md",
+    "MANUAL.md",
+    "LICENSE",
+    "CITATION.cff",
+    "!dist/**/*.test.js",
+    "!dist/**/*.test.d.ts",
+    "!dist/gen-readme.js",
+    "!dist/gen-readme.d.ts"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "prepare": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/*.test.js dist/bindings/*.test.js",
+    "readme": "npm run build && node dist/gen-readme.js",
+    "docs": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "ci": "npm test && npm run docs:build",
+    "ship": "npm run build && npm run docs:build && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "@types/node": "26.2.0",
+    "typescript": "5.9.3",
+    "vitepress": "1.6.4",
+    "wrangler": "4.121.0"
+  }
+}
