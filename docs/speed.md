@@ -1,11 +1,13 @@
 ---
 title: QPU speed
-description: Constructor occupancy versus 2^n. Every finite IEEE rung is walked. Hardware QPU lane stays empty.
+description: Speed from capacity fusing entropy in harmony. Verify beats recompute by magnitudes. Hardware any. When never.
 outline: deep
 ---
 
 # QPU speed
 
-Constructor µs versus 2^n is the inner QPU at [https://qpu.uuidna.com/speed](https://qpu.uuidna.com/speed). Occupancy JSON on this host is `qpuSpeedOf()` from `@uuidna/qpu`. Formula versus peer stays at [Metrics](/metrics).
+From `{{ reading.from }}` fusing `{{ reading.fusing }}`. Harmony `{{ reading.harmony }}`. Magnitudes `{{ reading.magnitudes.beats }}`. Temperature morph `{{ reading.temperature.morph }}` heading `{{ reading.heading }}`. Seat `{{ reading.seat }}`. Hardware any.
 
-`curl -sS https://unreal.uuidna.com/speed`
+Capacity fuses entropy in inner/outer harmony (fuse 0). Verify `2^{{ reading.magnitudes.n }}` beats recompute `{{ reading.magnitudes.recompute }}` by magnitudes. Fold temperature is morph t=0, not live Kelvin (`fetches {{ reading.temperature.fetches }}`). Gateways `{{ reading.capacity.gateways }}`. Waves `{{ reading.capacity.waves.count }}`. Formula versus peer stays at [Metrics](/metrics). Always-on heading stays in the chrome.
+
+`curl -sS https://unreal.uuidna.com/speed` · `npm run unreal -- qpu_speed`

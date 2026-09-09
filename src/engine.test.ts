@@ -75,6 +75,28 @@ test('GET /engine and /docs and MCP qpu_engine match; Reflection occupies the ha
   assert.equal(named.reflection.census.length, HANDLE_HEXBITS)
 })
 
+test('GET /worlds and /build and MCP qpu_worlds match; chrome does not steal /boot', async () => {
+  const res = await handleQpuFetch(new Request(`https://${QPU_HOST}/worlds`))
+  assert.equal(res.status, 200)
+  const body = await res.json() as { kind: string; holds: boolean; any: boolean }
+  assert.equal(body.kind, 'worlds')
+  assert.equal(body.holds, true)
+  assert.equal(body.any, true)
+  const alias = await handleQpuFetch(new Request(`https://${QPU_HOST}/build`))
+  assert.equal(alias.status, 200)
+  assert.equal((await alias.json() as { kind: string }).kind, 'worlds')
+  const mcp = await qpuMcpCall('qpu_worlds', {}) as { kind: string; faces: number }
+  assert.equal(mcp.kind, 'worlds')
+  assert.equal(mcp.faces, VE_FACES)
+  const named = await qpuMcpCall('qpu_build', {}) as { product: string }
+  assert.equal(named.product, 'Unreal Engine')
+  const miss = await handleQpuFetch(new Request(`https://${QPU_HOST}/worlds?face=${VE_FACES}`))
+  assert.equal(miss.status, 404)
+  assert.equal('/boot'.startsWith('/build'), false)
+  assert.equal('/build'.startsWith('/boot'), false)
+  assert.equal('/wings'.startsWith('/worlds'), false)
+})
+
 test('chrome does not let /engine steal /environment; startsWith /en is refused', () => {
   assert.equal('/environment'.startsWith('/engine'), false)
   assert.equal('/engine'.startsWith('/environment'), false)

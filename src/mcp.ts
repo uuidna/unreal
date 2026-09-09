@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // mcp — occupancy stdio. Inner catalog is this package; Cursor --cursor is one involution door.
-import { qpuMcpFrameOf, qpuMcpTakeOf } from '@uuidna/qpu/mcp'
+import { qpuMcpFrameOf, qpuMcpTakeOf, qpuMcpCliRunOf } from '@uuidna/qpu/mcp'
 import { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
 import { handleQpuMcpRpc, type McpRpc } from './mcp-rpc.js'
 import { QPU_MCP_NAME } from './version.js'
@@ -21,33 +21,8 @@ const isMain = (() => {
   return tail === QPU_MCP_NAME || tail === 'qpu' || tail === 'unreal' || tail === 'mcp.js' || tail === `${QPU_MCP_NAME}.js`
 })()
 
-const cli = async (): Promise<boolean> => {
-  const argv = process.argv.slice(2).filter((a) => a !== '--cursor')
-  if (argv[0] === '--list') {
-    process.stdout.write(`${qpuMcpToolNames().join('\n')}\n`)
-    return true
-  }
-  if (argv[0] === '--call') {
-    const name = argv[1]
-    if (!name) {
-      process.stderr.write('usage: qpu --call <tool> [json]\n')
-      process.exitCode = 1
-      return true
-    }
-    let args: Record<string, unknown> = {}
-    if (argv[2]) {
-      try { args = JSON.parse(argv[2]) as Record<string, unknown> } catch {
-        process.stderr.write('qpu --call: arguments must be JSON\n')
-        process.exitCode = 1
-        return true
-      }
-    }
-    const out = await qpuMcpCall(name, args)
-    process.stdout.write(`${typeof out === 'string' ? out : JSON.stringify(out, null, 2)}\n`)
-    return true
-  }
-  return false
-}
+const cli = async (): Promise<boolean> =>
+  qpuMcpCliRunOf(process.argv.slice(2), qpuMcpCall, qpuMcpToolNames, 'npm run unreal -- <tool> [json]')
 
 const stdio = (): void => {
   let buf = ''

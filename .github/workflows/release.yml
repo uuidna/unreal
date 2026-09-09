@@ -2,6 +2,7 @@ name: release
 
 # A version tag ships only what `npm run ci` already proved. prepublishOnly is that same door.
 # Tag must equal package.json. OIDC trusted publishing — no NPM_TOKEN.
+# Sibling involution matches ci.yml.
 
 on:
   push:
@@ -22,16 +23,36 @@ jobs:
   publish:
     needs: [ci]
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unreal
     permissions:
       contents: write
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: uuidna/qpu
+          path: qpu
+      - uses: actions/checkout@v7
+        with:
+          repository: uuidna/lean
+          path: lean
+      - uses: actions/checkout@v7
+        with:
+          path: unreal
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: unreal/package-lock.json
           registry-url: 'https://registry.npmjs.org'
+      - name: Inner QPU
+        working-directory: qpu
+        run: npm ci
+      - name: Lean
+        working-directory: lean
+        run: npm ci
       - run: npm ci
       - name: Tag matches package.json
         if: startsWith(github.ref, 'refs/tags/')
@@ -57,12 +78,35 @@ jobs:
     needs: [ci]
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: unreal
     steps:
       - uses: actions/checkout@v7
+        with:
+          repository: uuidna/qpu
+          path: qpu
+      - uses: actions/checkout@v7
+        with:
+          repository: uuidna/lean
+          path: lean
+      - uses: actions/checkout@v7
+        with:
+          path: unreal
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
+          cache-dependency-path: |
+            qpu/package-lock.json
+            lean/package-lock.json
+            unreal/package-lock.json
+      - name: Inner QPU
+        working-directory: qpu
+        run: npm ci
+      - name: Lean
+        working-directory: lean
+        run: npm ci
       - run: npm ci
       - run: npm run build
       - run: npm run docs:build

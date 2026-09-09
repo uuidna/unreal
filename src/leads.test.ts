@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { HANDLE_HEXBITS, QPU_HOST, VE_FACES } from './hologram.js'
+import { HANDLE_HEXBITS, HEXBIT_PAGE, QPU_HOST, VE_FACES, qpuGlagoliticOf } from './hologram.js'
 import { occupancyTheoremLeadsOf, qpuUnrealTheoremsHolds, qpuUnrealTheoremsOf } from './theorems.js'
 import { occupancyAxiomLeadsOf, qpuUnrealAxiomsHolds, qpuUnrealAxiomsOf } from './axioms.js'
 import { QPU_USES } from './standing.js'
@@ -13,10 +13,12 @@ import {
 
 test('occupancy theorem leads fuse onto the Lean register', () => {
   const t = qpuUnrealTheoremsOf()
-  const leads = occupancyTheoremLeadsOf()
+  const occupancy = occupancyTheoremLeadsOf()
   const register = qpuLeanPublicationsOf()
   const registered = new Set(register.leads.map((row) => row.key))
   assert.equal(t.kind, 'theorems')
+  assert.equal(t.derived, 'lean')
+  assert.deepEqual(t.traitors, [])
   assert.equal(t.mint.seat, 'empty')
   assert.equal(t.faces.length, VE_FACES)
   assert.equal(t.census.length, HANDLE_HEXBITS)
@@ -29,16 +31,20 @@ test('occupancy theorem leads fuse onto the Lean register', () => {
   assert.equal(t.publications.media.initiate, true)
   assert.equal(t.publications.media.url, t.publications.doi.referer)
   assert.equal(t.publications.media.zenodo.publication, true)
-  assert.equal(t.leads.length, leads.length)
+  assert.equal(t.leads.length, register.leads.length)
+  assert.ok(t.leads.length >= occupancy.length)
   assert.ok(t.leads.length >= VE_FACES)
-  const cited = new Set(QPU_USES.filter((u) => u.id !== 'theorems' && u.id !== 'axioms').flatMap((u) => [...u.keys]))
-  assert.equal(t.leads.length, cited.size)
+  const cited = new Set(QPU_USES.filter((u) => u.id !== 'theorems' && u.id !== 'axioms' && u.id !== 'cern').flatMap((u) => [...u.keys]))
+  for (const row of occupancy) {
+    assert.ok(cited.has(row.key), row.key)
+    assert.ok(registered.has(row.key), row.key)
+    assert.ok(t.leads.some((lead) => lead.key === row.key), row.key)
+  }
   for (const row of t.leads) {
     const prior = new URL(row.prior)
     assert.equal(prior.protocol, 'https:')
     assert.equal(prior.hostname, 'uuidna.com')
     assert.equal(prior.pathname, `/theorem/${row.key}`)
-    assert.ok(cited.has(row.key))
     assert.ok(registered.has(row.key), row.key)
     assert.equal(row.file.endsWith('.lean'), true)
     assert.equal(row.doi, '10.5281/zenodo.22256708')
@@ -71,6 +77,8 @@ test('occupancy axiom leads fuse onto Lean standing files', () => {
   const a = qpuUnrealAxiomsOf()
   const leads = occupancyAxiomLeadsOf()
   assert.equal(a.kind, 'axioms')
+  assert.equal(a.derived, 'lean')
+  assert.deepEqual(a.traitors, [])
   assert.equal(a.axiom.seat, 'empty')
   assert.equal(a.faces.length, VE_FACES)
   assert.equal(a.leads.length, leads.length)

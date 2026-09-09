@@ -115,7 +115,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'home',
       jsonAlternate: true,
       title: 'Unreal QPU — three readings, one machine',
-      description: `Quantum processing unit as three JSON and HTML readings. Seat ${seat.seat}. Width ${points}. Hologram ${h.veFaces} faces × ${h.veFaces} reflections.`,
+      description: `Quantum processing unit as three JSON and HTML readings. Seat ${seat.seat}. Width ${points}. Hologram ${h.veFaces} faces and particle 1.`,
     },
     {
       path: '/seat',
@@ -178,7 +178,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'reading',
       jsonAlternate: true,
       title: 'Unreal QPU fractal — fused hologram at every scale',
-      description: 'Pentagram stroke, hologram planes, fourteen faces × fourteen reflections, every provider folder, every serverless lane. Chip stays empty.',
+      description: 'Pentagram stroke, hologram planes, fourteen VE faces and one empty center, every provider folder, every serverless lane. Chip stays empty.',
     },
     {
       path: '/scale',
@@ -220,7 +220,14 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'reading',
       jsonAlternate: true,
       title: 'Unreal QPU hero — Open Graph card',
-      description: 'The homepage hero is the Open Graph image: a 1200×630 SVG of the BindingPoint pentagram, the empty seat, and the 14×14 hologram.',
+      description: 'The homepage hero is the Open Graph image: a 1200×630 SVG of the BindingPoint pentagram, the empty seat, and fourteen VE faces.',
+    },
+    {
+      path: '/widgets',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Unreal widgets — UUID streams, payload off',
+      description: 'Unreal occupies licensed-site chrome widgets. UUID streams only. Payload off. Fourteen Glagolitic glyphs and one empty center. Hardware QPU lane stays empty.',
     },
     {
       path: '/bindings',
@@ -242,7 +249,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'paper',
       jsonAlternate: false,
       title: 'Unreal QPU worker',
-      description: `Software overview for @uuidna/unreal. Constructors here; Lean proofs on uuidna. ${h.veFaces} faces × ${h.veFaces} reflections.`,
+      description: `Software overview for @uuidna/unreal. Constructors here; Lean proofs on uuidna. ${h.veFaces} faces and particle 1.`,
     },
     {
       path: '/manual',
@@ -315,6 +322,20 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       description: 'Same Unreal occupancy of Lean theorems as /theorems. Fourteen fused keys, eight uuidna.com tiles. Mint empty. Hardware QPU lane stays empty.',
     },
     {
+      path: '/cern',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Unreal occupies Lean CERN — mint empty',
+      description: 'Occupancy of Lean CERN. Fourteen named CERN HTTPS APIs. Leads are the Lean register fused onto INSPIRE literature. HTML publishes at cern.uuidna.com. Mint empty.',
+    },
+    {
+      path: '/lhc',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Unreal occupies Lean LHC — same as /cern',
+      description: 'Same Unreal occupancy of Lean CERN as /cern. Fourteen named CERN HTTPS APIs. Mint empty. Hardware QPU lane stays empty.',
+    },
+    {
       path: '/axioms',
       kind: 'reading',
       jsonAlternate: true,
@@ -327,6 +348,62 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       jsonAlternate: true,
       title: 'Unreal occupies axiom wings — same as /axioms',
       description: 'Same Unreal occupancy of Lean axioms as /axioms. Fourteen .lean files, eight uuidna.com/lean tiles. Axiom empty. Hardware QPU lane stays empty.',
+    },
+    {
+      path: '/solutions',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Uuidna solutions — harmonic error correction',
+      description: 'Uuidna involutes error correction from the harmonic perspective. Drift explained by Lean theorem/axiom ratios. Proof and format stay named HTTPS. Hardware any. When never.',
+    },
+    {
+      path: '/drift',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'QPU drift — same reading as /solutions',
+      description: 'Same uuidna solutions occupancy as /solutions. Harmonic error correction. Drift explained by Lean theorem/axiom ratios. Proof and format stay named HTTPS. Hardware any. When never.',
+    },
+    {
+      path: '/models',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Uuidna models — live AI, quantum, and hardware APIs',
+      description: 'Uuidna intelligence, reasoning, and autonomy at scale versus live AI, quantum, and hardware APIs. Comparisons use only live API data. Hardware any. When never.',
+    },
+    {
+      path: '/intelligence',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'QPU intelligence — same reading as /models',
+      description: 'Same uuidna models occupancy as /models. Comparisons use only live API data. Hardware any. When never.',
+    },
+    {
+      path: '/codec',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Unreal codec — lossless hexbit pack and unpack',
+      description: 'Lossless hexbit compress and decompress on every occupancy door and axiom wing. Interact true. Fetches never. Hardware any. When never.',
+    },
+    {
+      path: '/pack',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'QPU pack — same reading as /codec',
+      description: 'Same Unreal codec occupancy as /codec. Hexbit pack and unpack on every interactive door and axiom wing. Hardware any. When never.',
+    },
+    {
+      path: '/intruders',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Unreal intruders — hexbit page detector',
+      description: 'Occupancy of the hexbit page: sixteen folded bytes. Named traitors are forgeries in the artifact, never a person. Hardware any. When never.',
+    },
+    {
+      path: '/guard',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'QPU guard — same reading as /intruders',
+      description: 'Same Unreal intruders occupancy as /intruders. Hexbit page admits sixteen. Named traitors are artifact forgeries. Hardware any. When never.',
     },
     {
       path: '/translator',
@@ -355,6 +432,20 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       jsonAlternate: true,
       title: 'QPU docs — same reading as /engine',
       description: 'Same Unreal Engine occupancy as /engine. Fourteen Building Virtual Worlds faces, C++ BindingPoint, Reflection census. Compile empty. When never.',
+    },
+    {
+      path: '/worlds',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'Unreal worlds — fourteen faces on any hardware',
+      description: 'Build any world from fourteen Unreal Engine faces on serverless ops. Compile empty. Hardware any. Console npm run unreal -- qpu_worlds. When never.',
+    },
+    {
+      path: '/build',
+      kind: 'reading',
+      jsonAlternate: true,
+      title: 'QPU build — same reading as /worlds',
+      description: 'Same Unreal worlds occupancy as /worlds. Fourteen faces on serverless ops. Compile empty. Hardware any. Chrome must not steal /boot. When never.',
     },
     {
       path: '/scan',
@@ -405,7 +496,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'face',
       jsonAlternate: false,
       title: `Unreal QPU face ${f.face}↔${f.opposite}`,
-      description: `Vector-equilibrium face ${f.face} pairs through the void with ${f.opposite}. ${VE_FACES} reflections of this superposition.`,
+      description: `Vector-equilibrium face ${f.face} pairs through the void with ${f.opposite}. Fourteen rim glyphs and one empty center. Perspective angles, not a photography lattice.`,
     })
   }
   return routes

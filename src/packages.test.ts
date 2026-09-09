@@ -27,6 +27,8 @@ test('inner QPU and Lean keys are the runtime deps; exact allowlisted pins; stam
     dependencies?: Record<string, string>
     devDependencies?: Record<string, string>
     engines?: { node?: string }
+    scripts?: Record<string, string>
+    bin?: Record<string, string>
   }
   assert.deepEqual(file.dependencies ?? {}, { '@uuidna/qpu': 'file:../qpu', '@uuidna/lean': 'file:../lean' })
   assert.deepEqual(file.devDependencies, QPU_PKG_STAMP.devDependencies)
@@ -34,6 +36,9 @@ test('inner QPU and Lean keys are the runtime deps; exact allowlisted pins; stam
   assert.equal(QPU_PKG_STAMP.version, file.version)
   assert.equal(QPU_PKG_STAMP.name, file.name)
   assert.equal(QPU_VERSION, file.version, 'MCP initialize and the stamp must advertise package.json')
+  assert.equal(file.bin?.unreal, './dist/mcp.js')
+  assert.equal(file.scripts?.unreal, 'node dist/mcp.js')
+  assert.equal(file.scripts?.ci, 'npm run docs:build && npm test')
 })
 
 test('MCP initialize advertises the package version', async () => {

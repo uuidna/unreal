@@ -21,10 +21,23 @@ test('GET /seat /width /hologram and well-known', async () => {
   assert.deepEqual(seat, qpuSeatOf())
   const width = await (await get('/width')).json() as { pentagram: number }
   assert.equal(width.pentagram, 5)
-  const holo = await (await get('/hologram')).json() as { veFaces: number; foundation: number; superpositions: unknown[] }
+  const holo = await (await get('/hologram')).json() as {
+    veFaces: number
+    foundation: number
+    superpositions: unknown[]
+    combinations: { hardware: { cartesian: number; fetches: number } }
+    learn: { architecture: { kernel: string }; crypto: { binds: boolean; inner: string } }
+    holds: boolean
+  }
   assert.equal(holo.veFaces, 14)
   assert.equal(holo.foundation, 0)
   assert.equal(holo.superpositions.length, VE_FACES)
+  assert.equal(holo.combinations.hardware.cartesian, 768)
+  assert.equal(holo.combinations.hardware.fetches, 0)
+  assert.equal(holo.learn.architecture.kernel, 'i386')
+  assert.equal(holo.learn.crypto.binds, false)
+  assert.equal(holo.learn.crypto.inner, 'https://qpu.uuidna.com/pqc')
+  assert.equal(holo.holds, true)
   const disc = await (await get('/.well-known/qpu.json')).json() as { readings: string[]; wallet: string; donate: string }
   assert.ok(disc.readings.includes('superpositions'))
   assert.ok(disc.readings.includes('nav'))
@@ -43,12 +56,15 @@ test('GET /seat /width /hologram and well-known', async () => {
   assert.equal(metrics.holds, true)
   assert.ok(metrics.compare.length >= 12)
   for (const row of metrics.compare) assert.equal(row.value, row.peer, row.name)
-  const speed = await (await get('/speed')).json() as { speed: { name: string; walked: boolean }[]; seat: { seat: string } }
-  assert.equal(speed.seat.seat, 'empty')
-  assert.ok(speed.speed.some((r) => r.name === 'hologram'))
-  assert.ok(speed.speed.some((r) => r.name === 'logical 2^48' && r.walked === true))
-  assert.ok(speed.speed.some((r) => r.name === 'address 2^128' && r.walked === true))
-  assert.ok(speed.speed.some((r) => r.name === 'verify 2^20' && r.walked === true))
+  const speed = await (await get('/speed')).json() as { kind: string; from: string; fusing: string; seat: string; rungs: { name: string; walked: boolean }[] }
+  assert.equal(speed.kind, 'speed')
+  assert.equal(speed.from, 'capacity')
+  assert.equal(speed.fusing, 'entropy')
+  assert.equal(speed.seat, 'empty')
+  assert.ok(speed.rungs.some((r) => r.name === 'hologram'))
+  assert.ok(speed.rungs.some((r) => r.name === 'logical 2^48' && r.walked === true))
+  assert.ok(speed.rungs.some((r) => r.name === 'address 2^128' && r.walked === true))
+  assert.ok(speed.rungs.some((r) => r.name === 'verify 2^20' && r.walked === true))
 })
 
 test('nav sidebar search superpositions are computed upon request', async () => {

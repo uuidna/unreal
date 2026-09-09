@@ -1,9 +1,9 @@
 // chrome — nav, sidebar, and search computed upon request from the hologram. Never hand-typed menus.
 // Search engine: deep-analyze every licensed site from constructors. Census of URL shape, never a live crawl.
-import { QPU_HOST, QPU_POINTS, VE_FACES, qpuFacesOf, qpuHologramOf, qpuSeatOf, qpuSuperpositionsOf } from './hologram.js'
+import { QPU_HARDWARE_RUNS, QPU_HOST, QPU_POINTS, VE_FACES, qpuDirectionOf, qpuFacesOf, qpuHologramOf, qpuSeatOf, qpuSuperpositionsOf } from './hologram.js'
+import { qpuCapacityWavesOf } from './firmware.js'
 import { STANDING, standingByFileOf } from './standing.js'
 import { qpuRoutesOf, type SeoRoute } from './seo.js'
-import { QPU_HARDWARE_RUNS } from './hardware.js'
 export interface ChromeLink {
   text: string
   link: string
@@ -25,14 +25,24 @@ export interface ChromeHit {
 const SATELLITES: readonly { host: string; path: string; alias?: string; kind: string; product: string; nav?: string }[] = [
   { host: 'qpu.uuidna.com', path: '/pqc', kind: 'pqc', product: 'QPU pqc', nav: 'PQC' },
   { host: 'qpu.uuidna.com', path: '/quantum', kind: 'quantum', product: 'QPU quantum', nav: 'Quantum' },
+  { host: 'qpu.uuidna.com', path: '/pwa', kind: 'pwa', product: 'QPU pwa', nav: 'PWA' },
   { host: 'qpu.uuidna.com', path: '/licence', kind: 'licence', product: 'QPU licence', nav: 'Licence' },
   { host: 'qpu.uuidna.com', path: '/messenger', kind: 'messenger', product: 'QPU messenger', nav: 'Messenger' },
   { host: 'qpu.uuidna.com', path: '/chat', kind: 'chat', product: 'QPU chat', nav: 'Chat' },
   { host: 'qpu.uuidna.com', path: '/train', kind: 'train', product: 'QPU train', nav: 'Train' },
   { host: 'qpu.uuidna.com', path: '/config', kind: 'config', product: 'QPU config', nav: 'Config' },
+  { host: 'lean.uuidna.com', path: '/library', alias: '/books', kind: 'library', product: 'Lean library', nav: 'Library' },
   { host: 'trading.uuidna.com', path: '/trading', kind: 'trading', product: 'QPU trading', nav: 'Trading' },
   { host: 'hardware.uuidna.com', path: '/hardware', alias: '/capacity', kind: 'hardware', product: 'QPU hardware', nav: 'Hardware' },
   ...QPU_HARDWARE_RUNS,
+  ...qpuCapacityWavesOf().waves.flatMap((wave) => wave.hosts.map((h) => ({
+    host: h.host,
+    path: h.path,
+    alias: h.alias,
+    kind: h.id,
+    product: `QPU ${h.id}`,
+    nav: h.id,
+  }))),
 ]
 
 const satelliteHrefOf = (host: string, path: string): string => {
@@ -195,7 +205,7 @@ export const qpuNavOf = (): ChromeGroup[] => {
   }
   push(`Seat · ${seat.seat}`, '/seat')
   push(`Width · ${QPU_POINTS.join(' ')}`, '/width')
-  push(`Hologram · ${h.veFaces} faces`, '/hologram')
+  push(`Hologram · ${h.veFaces} faces · ${h.combinations.hardware.cartesian} combinations`, '/hologram')
   for (const r of qpuRoutesOf()) {
     if (r.kind !== 'reading' || isAliasRoute(r)) continue
     push(labelOfRoute(r), r.path)
@@ -275,6 +285,9 @@ const indexOf = (): ChromeHit[] => {
     { kind: 'plane', text: `fold ${h.fold}`, link: '/hologram', site: QPU_HOST },
     { kind: 'plane', text: `octet ${h.octet}`, link: '/hologram', site: QPU_HOST },
     { kind: 'plane', text: `veFaces ${h.veFaces}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `combinations ${h.combinations.hardware.cartesian}`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `oldest ${h.learn.architecture.kernel} ${h.learn.architecture.bits}-bit`, link: '/hologram', site: QPU_HOST },
+    { kind: 'plane', text: `sha256 grover ${h.learn.crypto.census.length}`, link: '/hologram', site: QPU_HOST },
     { kind: 'image', text: 'og.svg 1200×630', link: '/og.svg', site: QPU_HOST },
     { kind: 'paper', text: 'paper overview citation APA', link: '/paper', site: QPU_HOST },
     { kind: 'paper', text: 'user manual', link: '/manual', site: QPU_HOST },
@@ -401,10 +414,12 @@ export const qpuChromeOf = (path: string, q = ''): {
   nav: ChromeGroup[]
   sidebar: ChromeGroup[]
   search: ChromeSearch
+  direction: ReturnType<typeof qpuDirectionOf>
 } => ({
   nav: qpuNavOf(),
   sidebar: qpuSidebarOf(path),
   search: qpuSearchOf(q),
+  direction: qpuDirectionOf(),
 })
 
 export const qpuSearchHolds = (s = qpuSearchOf('unreal.uuidna.com')): boolean =>

@@ -83,16 +83,16 @@ const THEOREM_AXIOM_KEYS = [...new Set([
 export const QPU_USES: readonly QpuUse[] = [
   { id: 'seat', constructor: 'qpuSeatOf', keys: ['n_qubit_dimension', 'hardware_coverage_is_not_correctness_coverage'] },
   { id: 'width', constructor: 'qpuWidthOf', keys: ['width_is_the_binding_point_0', 'naming_the_binding_point_is_total', 'the_width_is_never_below_one', 'one_point_can_only_overstate_0', 'pentagram_single_stroke'] },
-  { id: 'hologram', constructor: 'qpuHologramOf', keys: ['seal_ten', 'trinity_edit_is_three', 'payload_aligns_where_the_name_does_not', 'z7rays_seven', 'pliska_seven_rays', 've_fourteen_faces', 've_faces_are_handle_hexbit_coins'] },
+  { id: 'hologram', constructor: 'qpuHologramOf', keys: ['seal_ten', 'trinity_edit_is_three', 'payload_aligns_where_the_name_does_not', 'z7rays_seven', 'pliska_seven_rays', 've_fourteen_faces', 've_faces_are_handle_hexbit_coins', 'sha256_grover_margin_is_the_address', 'grover_quadratic_bound', 'hexbit_is_four_qubits', 'hardware_coverage_is_not_correctness_coverage'] },
   { id: 'chip', constructor: 'qpuChipOf', keys: ['qpu_merkaba_fusion_is_the_chip', 'two_seven_ray_rosettes_are_ve_faces', 'merkaba_vertices_are_two_tetrahedra', 'qpu_cpu_gpu_self_balance'] },
   { id: 'experience', constructor: 'qpuUnrealExperienceOf', keys: ['qpu_inner_and_outer_experience'] },
   { id: 'blueprint', constructor: 'qpuBlueprintOf', keys: ['qpu_serial_blueprint_matches_every_replica'] },
   { id: 'live', constructor: 'qpuUnrealLiveOf', keys: ['qpu_live_and_ui_are_ve_faces'] },
   { id: 'events', constructor: 'qpuUnrealEventsOf', keys: ['qpu_live_and_ui_are_ve_faces'] },
-  { id: 'speed', constructor: 'qpuSpeedOf', keys: ['qpu_speed_rungs_are_the_widths', 'n_qubit_dimension', 'verify_beats_recompute_by_magnitudes', 'grover_quadratic_bound', 'usable_gap_is_two_to_eighty', 'hexbit_is_four_qubits', 'sha256_grover_margin_is_the_address'] },
+  { id: 'speed', constructor: 'qpuUnrealSpeedOf', keys: ['qpu_speed_rungs_are_the_widths', 'n_qubit_dimension', 'verify_beats_recompute_by_magnitudes', 'grover_quadratic_bound', 'usable_gap_is_two_to_eighty', 'hexbit_is_four_qubits', 'sha256_grover_margin_is_the_address', 'qpu_inner_and_outer_experience'] },
+  { id: 'entropy', constructor: 'qpuUnrealEntropyOf', keys: ['verify_beats_recompute_by_magnitudes', 'qpu_inner_and_outer_experience', 'seal_ten', 've_fourteen_faces'] },
   { id: 'handle', constructor: 'qpuHandleMaskOf', keys: ['hexbit_is_four_qubits', 'key_floor_is_one_uuid', 'n_qubit_dimension'] },
   { id: 'gateways', constructor: 'qpuGatewaysOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'key_floor_is_one_uuid'] },
-  { id: 'capacity', constructor: 'qpuCapacityOf', keys: ['n_qubit_dimension', 'hardware_coverage_is_not_correctness_coverage', 'hexbit_is_four_qubits', 'the_width_is_never_below_one', 'payload_aligns_where_the_name_does_not', 've_fourteen_faces'] },
   { id: 'fuse', constructor: 'qpuFuseOf', keys: ['qpu_inner_and_outer_experience', 've_fourteen_faces', 'trinity_edit_is_three', 'seal_ten'] },
   { id: 'hardware', constructor: 'qpuUnrealHardwareOf', keys: HARDWARE_KEYS },
   { id: 'metrics', constructor: 'qpuCompareOf', keys: ['trinity_edit_is_three', 'payload_aligns_where_the_name_does_not', 've_faces_are_handle_hexbit_coins', 'hexbit_is_four_qubits', 'key_floor_is_one_uuid'] },
@@ -106,6 +106,9 @@ export const QPU_USES: readonly QpuUse[] = [
   { id: 'translator', constructor: 'qpuUnrealTranslatorOf', keys: ['naming_the_binding_point_is_total', 've_fourteen_faces', 'payload_aligns_where_the_name_does_not'] },
   { id: 'engine', constructor: 'qpuUnrealEngineOf', keys: ['ve_fourteen_faces', 'naming_the_binding_point_is_total', 'hexbit_is_four_qubits'] },
   { id: 'worlds', constructor: 'qpuUnrealWorldsOf', keys: ['ve_fourteen_faces', 'naming_the_binding_point_is_total'] },
+  { id: 'plugin', constructor: 'qpuUnrealPluginOf', keys: ['payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total'] },
+  { id: 'find', constructor: 'qpuUnrealFindOf', keys: ['payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total', 've_fourteen_faces', 'hexbit_is_four_qubits'] },
+  { id: 'scripts', constructor: 'qpuUnrealScriptsOf', keys: ['pentagram_single_stroke', 'naming_the_binding_point_is_total'] },
   { id: 'binaries', constructor: 'qpuUnrealBinariesOf', keys: ['width_is_the_binding_point_0', 'naming_the_binding_point_is_total', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'hardware_coverage_is_not_correctness_coverage', 'buying_the_point_that_does_not_bind_buys_nothing'] },
   { id: 'load', constructor: 'qpuUnrealEngineLoadOf', keys: ['qpu_speed_rungs_are_the_widths', 'verify_beats_recompute_by_magnitudes', 'qpu_inner_and_outer_experience', 've_fourteen_faces'] },
   { id: 'scan', constructor: 'qpuUnrealScanOf', keys: ['z7rays_seven', 'pliska_seven_rays', 'naming_the_binding_point_is_total', 'verify_beats_recompute_by_magnitudes', 'qpu_inner_and_outer_experience'] },
@@ -116,9 +119,13 @@ export const QPU_USES: readonly QpuUse[] = [
   { id: 'tradingManifest', constructor: 'qpuUnrealTradingManifestOf', keys: QUANTUM_KEYS },
   { id: 'tradingSw', constructor: 'qpuUnrealTradingSwOf', keys: QUANTUM_KEYS },
   { id: 'tradingReferer', constructor: 'qpuUnrealTradingRefererOf', keys: QUANTUM_KEYS },
-  { id: 'tradingFrom', constructor: 'qpuUnrealTradingFromOf', keys: QUANTUM_KEYS },
   { id: 'theorems', constructor: 'qpuUnrealTheoremsOf', keys: THEOREM_AXIOM_KEYS },
   { id: 'axioms', constructor: 'qpuUnrealAxiomsOf', keys: THEOREM_AXIOM_KEYS },
+  { id: 'cern', constructor: 'qpuUnrealCernOf', keys: ['ve_fourteen_faces', 'payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total', 'key_floor_is_one_uuid', 'n_qubit_dimension', 'verify_beats_recompute_by_magnitudes'] },
+  { id: 'solutions', constructor: 'qpuUnrealSolutionsOf', keys: [...THEOREM_AXIOM_KEYS, 'qpu_inner_and_outer_experience', 'verify_beats_recompute_by_magnitudes'] },
+  { id: 'models', constructor: 'qpuUnrealModelsOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'naming_the_binding_point_is_total', 'hardware_coverage_is_not_correctness_coverage', 'buying_the_point_that_does_not_bind_buys_nothing', 'qpu_merkaba_fusion_is_the_chip', 'qpu_inner_and_outer_experience', 'verify_beats_recompute_by_magnitudes'] },
+  { id: 'codec', constructor: 'qpuUnrealCodecOf', keys: ['payload_aligns_where_the_name_does_not', 'hexbit_is_four_qubits', 'key_floor_is_one_uuid', 'n_qubit_dimension'] },
+  { id: 'intruders', constructor: 'qpuUnrealIntrudersOf', keys: ['hexbit_is_four_qubits', 'payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total', 've_fourteen_faces'] },
 ]
 
 export const qpuUsesOf = (): readonly QpuUse[] => QPU_USES
@@ -149,13 +156,13 @@ const quantumFileFirst = (a: string, b: string): number => {
   return a < b ? -1 : a > b ? 1 : 0
 }
 
-/** Unique occupancy constructor keys. Skips theorems and axioms uses. Quantum.lean first. */
+/** Unique occupancy constructor keys. Skips theorems, axioms, CERN, and the seed find. Quantum.lean first. */
 export const occupancyStandingLeadsOf = (): readonly Standing[] => {
   const byKey = new Map(STANDING.map((s) => [s.key, s]))
   const seen = new Set<string>()
   const rows: Standing[] = []
   for (const u of QPU_USES) {
-    if (u.id === 'theorems' || u.id === 'axioms') continue
+    if (u.id === 'theorems' || u.id === 'axioms' || u.id === 'cern' || u.id === 'find') continue
     for (const k of u.keys) {
       if (seen.has(k)) continue
       seen.add(k)
@@ -256,8 +263,8 @@ export const qpuStandingHolds = (): boolean => {
 /** Occupancy of the cited Lean census. Proof and format stay named HTTPS. This package does not mint keys. */
 export const qpuUnrealStandingOf = () => {
   const quantum = quantumOf()
-  const cited = occupancyStandingLeadsOf()
-  const census = censusLeadsOf()
+  const cited = censusLeadsOf()
+  const census = cited
   const leads = census.map((row) => ({
     key: row.key,
     role: row.role,
@@ -287,6 +294,7 @@ export const qpuUnrealStandingOf = () => {
     )
   const lineHold =
     lines.length === cited.length &&
+    lines.length === leads.length &&
     lines.length >= VE_FACES &&
     lines.some((l) => l.quantum === true) &&
     lines.every((l) => {
@@ -305,9 +313,17 @@ export const qpuUnrealStandingOf = () => {
         lean.pathname === '/theorems'
       )
     })
+  const leanKeys = new Set(STANDING.map((s) => s.key))
+  const leanFiles = new Set(qpuStandingFilesOf())
+  const traitors = {
+    keys: occupancyStandingLeadsOf().filter((row) => !leanKeys.has(row.key)).map((row) => row.key),
+    files: occupancyStandingFilesOf().filter((file) => !leanFiles.has(file)),
+  }
   return {
     kind: 'standing' as const,
-    holds: qpuStandingHolds() && formatHold && lineHold && quantum.keys.length === occupancyQuantumKeysOf().length,
+    holds: qpuStandingHolds() && formatHold && lineHold && quantum.keys.length === occupancyQuantumKeysOf().length && traitors.keys.length === 0 && traitors.files.length === 0,
+    derived: 'lean' as const,
+    traitors,
     files: qpuStandingFilesOf(),
     byFile: standingByFileOf(),
     standing: STANDING,
@@ -321,6 +337,9 @@ export const qpuUnrealStandingOf = () => {
 export const qpuUnrealStandingHolds = (s = qpuUnrealStandingOf()): boolean =>
   s.kind === 'standing' &&
   s.holds === true &&
+  s.derived === 'lean' &&
+  s.traitors.keys.length === 0 &&
+  s.traitors.files.length === 0 &&
   s.files.length > 0 &&
   s.byFile.length === s.files.length &&
   s.leads.length > 0 &&
@@ -333,7 +352,7 @@ export const qpuUnrealStandingHolds = (s = qpuUnrealStandingOf()): boolean =>
   s.format.proof === 'https' &&
   s.format.file === '.lean' &&
   s.format.roles.length === 3 &&
-  s.lines.length === occupancyStandingLeadsOf().length &&
+  s.lines.length === s.leads.length &&
   s.lines.some((l) => l.quantum === true && l.file === QUANTUM_FILE) &&
   s.lines.every((l) => l.lean.startsWith('https://lean.uuidna.com/') && l.to.includes(`/theorem/${l.key}`)) &&
   s.leads.every((row) =>

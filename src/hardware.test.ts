@@ -32,6 +32,11 @@ test('hardware occupies every named ISA and hardware point; HTML at hardware.uui
   assert.equal(h.fuse.recursive, true)
   assert.equal(h.fuse.fetches, 0)
   assert.equal(h.fuse.rungs.length, 10)
+  assert.equal(h.waves.will, true)
+  assert.equal(h.waves.mounted, false)
+  assert.equal(h.waves.hardware, 'any')
+  assert.equal(h.waves.kernel.length, 3)
+  assert.equal(h.waves.waves[0]!.count, 5)
   for (const a of QPU_BOOT_ARCHES) {
     const row = h.record.find((r) => r.lane === 'isa' && r.name === a.alpine)
     assert.equal(row !== undefined, true, a.alpine)

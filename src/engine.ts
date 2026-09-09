@@ -363,7 +363,7 @@ const timeOf = (fn: () => void) => {
   return { minUs: us, medianUs: us, maxUs: us, rounds: n }
 }
 
-const bytesOf = (value: unknown): number => JSON.stringify(value).length
+const bytesOf = (value: unknown): number => new TextEncoder().encode(JSON.stringify(value)).byteLength
 
 /** Pattern walk vs crawl. One involution. Zero Epic fetches. Fail fast. */
 export const qpuUnrealEngineLoadOf = () => {

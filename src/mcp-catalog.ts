@@ -1,7 +1,7 @@
 // mcp-catalog — ONE tool list. Stdio and HTTP subtract nothing: every tool is Workers-safe.
-import { donateUrl, qpuChipOf, qpuFacesOf, qpuFastenOf, qpuGatewaysOf, qpuHologramOf, qpuMachineOf, qpuMerkabaOf, qpuSeatOf, qpuSuperpositionsOf, qpuTokensOf, qpuWidthOf } from './hologram.js'
+import { donateUrl, qpuChipOf, qpuFacesOf, qpuGatewaysOf, qpuHologramOf, qpuMachineOf, qpuMerkabaOf, qpuSeatOf, qpuSuperpositionsOf, qpuTokensOf, qpuWidthOf } from './hologram.js'
 import { qpuChromeOf, qpuNavOf, qpuSearchOf, qpuSidebarOf } from './chrome.js'
-import { qpuCompareHolds, qpuCompareOf, qpuSpeedOf } from './metrics.js'
+import { qpuCompareHolds, qpuCompareOf, qpuUnrealSpeedOf } from './metrics.js'
 import { qpuDiscoveryOf } from './discovery.js'
 import { qpuStandingOf, qpuUnrealStandingOf } from './standing.js'
 import { qpuEventOf, qpuUnrealEventsOf } from './events.js'
@@ -9,12 +9,18 @@ import { qpuUnrealLiveOf } from './live.js'
 import { qpuUnrealExperienceOf } from './experience.js'
 import { QPU_BOOT_ARCHES, qpuBootHarvestOf, qpuUnrealBootOf } from './boot.js'
 import { qpuUnrealTranslatorOf } from './translator.js'
-import { qpuUnrealEngineOf } from './engine.js'
+import { qpuUnrealEngineOf, qpuUnrealWorldsOf } from './engine.js'
 import { qpuUnrealScanOf } from './scan.js'
 import { qpuUnrealTradingOf } from './trading.js'
 import { qpuUnrealHardwareOf } from './hardware.js'
 import { qpuUnrealTheoremsOf } from './theorems.js'
+import { qpuUnrealCernOf } from './cern.js'
 import { qpuUnrealAxiomsOf } from './axioms.js'
+import { qpuUnrealSolutionsOf } from './solutions.js'
+import { qpuUnrealModelsOf } from './models.js'
+import { qpuUnrealCodecOf } from './codec.js'
+import { qpuUnrealIntrudersOf } from './intruders.js'
+import { qpuWidgetsOf } from './widgets.js'
 import {
   qpuRobotsTxtOf, qpuRoutesOf, qpuSeoAuditOf, qpuSeoOf, qpuSitemapOf, qpuSitemapXmlOf,
 } from './seo.js'
@@ -101,12 +107,12 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_speed',
-    description: 'Constructor µs vs 2^n climbs. Optional {rounds}. Handle-bit masks, fourteen neighbour gateways, licensed hex including 48 and 128.',
+    description: 'Speed from capacity fusing entropy in harmony. Verify beats recompute by magnitudes. Optional {rounds}. Hardware any.',
     inputSchema: {
       type: 'object',
       properties: { rounds: { type: 'integer' } },
     },
-    run: (a) => ({ speed: qpuSpeedOf(num(a.rounds) ?? qpuFastenOf().rounds) }),
+    run: (a) => qpuUnrealSpeedOf(num(a.rounds)),
   },
 {
     name: 'qpu_metrics',
@@ -128,7 +134,7 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_sidebar',
-    description: 'Sidebar for {path}. Face paths list 14 reflections.',
+    description: 'Sidebar for {path}. Face paths list referer, door, and angles.',
     inputSchema: { type: 'object', properties: { path: { type: 'string' } } },
     run: (a) => qpuSidebarOf(str(a.path, '/')),
   },
@@ -140,9 +146,18 @@ const tools: McpTool[] = [
   },
 {
     name: 'qpu_chrome',
-    description: 'Nav, sidebar, search for {path} and {q}.',
+    description: 'Nav, sidebar, search, and always-on scale/speed/temperature direction for {path} and {q}.',
     inputSchema: { type: 'object', properties: { path: { type: 'string' }, q: { type: 'string' } } },
     run: (a) => qpuChromeOf(str(a.path, '/'), str(a.q)),
+  },
+{
+    name: 'qpu_widgets',
+    description: 'Licensed-site chrome widgets. UUID streams only. Payload off. Share across named HTTPS hosts.',
+    inputSchema: { type: 'object', properties: { at: { type: 'number' } } },
+    run: (a) => {
+      const at = num(a.at)
+      return qpuWidgetsOf(at === undefined ? 0 : at)
+    },
   },
 {
     name: 'qpu_seo',
@@ -305,6 +320,24 @@ const tools: McpTool[] = [
     run: () => qpuUnrealEngineOf(),
   },
 {
+    name: 'qpu_worlds',
+    description: 'Build any world from fourteen Unreal Engine faces on serverless ops. Optional {face}. Compile empty. Hardware any. When never.',
+    inputSchema: { type: 'object', properties: { face: { type: 'integer' } } },
+    run: (a) => {
+      const face = num(a.face)
+      return face === undefined ? qpuUnrealWorldsOf() : qpuUnrealWorldsOf(face)
+    },
+  },
+{
+    name: 'qpu_build',
+    description: 'Same reading as qpu_worlds.',
+    inputSchema: { type: 'object', properties: { face: { type: 'integer' } } },
+    run: (a) => {
+      const face = num(a.face)
+      return face === undefined ? qpuUnrealWorldsOf() : qpuUnrealWorldsOf(face)
+    },
+  },
+{
     name: 'qpu_scan',
     description: 'RealityScan occupancy. Seven named Epic HTTPS features. paRSer pattern involutes Remote Command REST/gRPC. Compile empty. Optional {ray}. When never.',
     inputSchema: { type: 'object', properties: { ray: { type: 'integer' } } },
@@ -365,6 +398,26 @@ const tools: McpTool[] = [
     run: () => qpuUnrealTheoremsOf(),
   },
 {
+    name: 'qpu_cern',
+    description: 'Unreal occupies Lean CERN. Fourteen named CERN HTTPS APIs. Leads are the Lean register fused onto INSPIRE. Mint empty. HTML publishes at cern.uuidna.com.',
+    inputSchema: { type: 'object', properties: { face: { type: 'integer' } } },
+    run: (a) => {
+      const raw = a.face
+      const face = raw == null || raw === '' ? undefined : Number(raw)
+      return face === undefined ? qpuUnrealCernOf() : qpuUnrealCernOf(face)
+    },
+  },
+{
+    name: 'qpu_lhc',
+    description: 'Same reading as qpu_cern.',
+    inputSchema: { type: 'object', properties: { face: { type: 'integer' } } },
+    run: (a) => {
+      const raw = a.face
+      const face = raw == null || raw === '' ? undefined : Number(raw)
+      return face === undefined ? qpuUnrealCernOf() : qpuUnrealCernOf(face)
+    },
+  },
+{
     name: 'qpu_axioms',
     description: 'Axioms explained by theorems and visualised in quantum. Clear proof and format. Complex lines lead to Lean discoveries. Axiom empty. HTML publishes at lean.uuidna.com.',
     inputSchema: { type: 'object', properties: {} },
@@ -375,6 +428,54 @@ const tools: McpTool[] = [
     description: 'Same reading as qpu_axioms.',
     inputSchema: { type: 'object', properties: {} },
     run: () => qpuUnrealAxiomsOf(),
+  },
+{
+    name: 'qpu_solutions',
+    description: 'Uuidna involutes error correction from the harmonic perspective. Solutions explain drift with Lean theorem/axiom ratios. Hardware any. When never.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealSolutionsOf(),
+  },
+{
+    name: 'qpu_drift',
+    description: 'Same reading as qpu_solutions.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealSolutionsOf(),
+  },
+{
+    name: 'qpu_models',
+    description: 'Uuidna intelligence, reasoning, and autonomy at scale versus live AI, quantum, and hardware APIs. Comparisons use only live API data. Hardware any. When never.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealModelsOf(),
+  },
+{
+    name: 'qpu_intelligence',
+    description: 'Same reading as qpu_models.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealModelsOf(),
+  },
+{
+    name: 'qpu_codec',
+    description: 'Lossless hexbit compress and decompress on every occupancy door and axiom wing. Interact true. Fetches never. Hardware any. When never.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealCodecOf(),
+  },
+{
+    name: 'qpu_pack',
+    description: 'Same reading as qpu_codec.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealCodecOf(),
+  },
+{
+    name: 'qpu_intruders',
+    description: 'Hexbit page detector. Sixteen folded bytes. Named traitors are forgeries in the artifact, never a person. Hardware any. When never.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealIntrudersOf(),
+  },
+{
+    name: 'qpu_guard',
+    description: 'Same reading as qpu_intruders.',
+    inputSchema: { type: 'object', properties: {} },
+    run: () => qpuUnrealIntrudersOf(),
   },
 {
     name: 'qpu_discovery',

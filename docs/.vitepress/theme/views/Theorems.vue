@@ -11,7 +11,17 @@ type Lead = {
   prior: string
   axiom: { file: string; href: string }
 }
-type Plane = { quantum: { file: string; href: string; amplitudes: number; faces: number; particle: number; stroke: number[]; merge: boolean; interact: boolean }; leads: Lead[]; lines: { face: number; door: number; bend: number; from: string; to: string; key: string; file: string; quantum: boolean; lean: string }[] }
+type Face = { name: string; glue?: string; hex?: string; latex?: string; key?: string; face: number; opposite: number }
+type Tile = { name: string; slug: string; href: string }
+type Plane = {
+  derived: string
+  traitors: string[]
+  faces: Face[]
+  census: Tile[]
+  quantum: { file: string; href: string; amplitudes: number; faces: number; particle: number; stroke: number[]; merge: boolean; interact: boolean }
+  leads: Lead[]
+  lines: { face: number; door: number; bend: number; from: string; to: string; key: string; file: string; quantum: boolean; lean: string }[]
+}
 
 const theorems = data.readings['/theorems'] as Plane
 const axioms = data.readings['/axioms'] as Plane
@@ -28,19 +38,39 @@ const hardware = data.readings['/hardware'] as { runs: { host: string; href: str
     :ve-faces="data.veFaces"
     :hue-step="data.hueStep"
   />
-  <section class="qpu-card qpu-axiom-plane" aria-label="Theorems explained by axioms">
+  <section class="qpu-card qpu-axiom-plane" aria-label="Lean theorems this occupancy cites">
     <p>
-      Theorems draw attention when axioms explain them in quantum.
-      {{ theorems.quantum.file }} is 2^{{ theorems.quantum.faces }} = {{ theorems.quantum.amplitudes }} amplitudes.
-      {{ theorems.lines.length }} complex lines lead to Lean discoveries.
-      Proof and format stay named HTTPS doors.
+      Occupancy of Lean theorems. Derived {{ theorems.derived }}. Traitors {{ theorems.traitors.length }}.
+      Fourteen faces are sealed uuidna keys. Census tiles stay on uuidna.com. Mint empty.
+      This occupancy does not mint keys.
     </p>
     <table>
-      <caption>Clear proof and format for each occupancy theorem</caption>
+      <caption>Fourteen Lean theorem faces</caption>
       <thead>
         <tr>
-          <th scope="col">Format</th>
-          <th scope="col">Proof</th>
+          <th scope="col">Face</th>
+          <th scope="col">Name</th>
+          <th scope="col">Hex</th>
+          <th scope="col">LaTeX</th>
+          <th scope="col">Key</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="f in theorems.faces" :key="f.hex ?? f.name">
+          <td>{{ f.face }}↔{{ f.opposite }}</td>
+          <th scope="row">{{ f.name }}</th>
+          <td><code>{{ f.hex }}</code></td>
+          <td><code>{{ f.latex }}</code></td>
+          <td><code>{{ f.key }}</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <table>
+      <caption>Lean register — every sealed claim</caption>
+      <thead>
+        <tr>
+          <th scope="col">Role</th>
+          <th scope="col">Key</th>
           <th scope="col">Axiom</th>
           <th scope="col">Claim</th>
         </tr>

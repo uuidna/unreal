@@ -98,14 +98,6 @@ export const qpuUnrealTradingRefererOf = (referrer: string | null | undefined) =
   return particleOf(hostFaceOf(host), host, 'internet')
 }
 
-export const qpuUnrealTradingFromOf = (pathname: string, searchFace: string | null, referrer: string | null | undefined) => {
-  const pathFace = qpuUnrealTradingFaceOf(pathname, searchFace)
-  if (pathFace !== undefined) return qpuUnrealTradingOf(pathFace)
-  const inbound = qpuUnrealTradingRefererOf(referrer)
-  if (inbound.scale === 'particle' && inbound.face !== undefined) return qpuUnrealTradingOf(inbound.face)
-  return qpuUnrealTradingOf()
-}
-
 /** Three-dimensional hue of one applied strategy. HSL is the compiled analog; xyz moves. */
 export const qpuUnrealTradingHueOf = (face: number) => {
   const plane = ((face % BASE) + BASE) % BASE

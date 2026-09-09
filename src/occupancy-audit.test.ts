@@ -86,7 +86,7 @@ test('Cursor fuses occupancy MCP as one involution door', () => {
 })
 
 test('QPU-owned APIs stay on qpu.uuidna.com; occupancy cannot serve them locally', async () => {
-  for (const path of ['/pqc', '/quantum', '/licence', '/messenger', '/chat', '/room', '/train', '/config']) {
+  for (const path of ['/pqc', '/quantum', '/licence', '/messenger', '/chat', '/room', '/train', '/config', '/pwa']) {
     const res = await handleQpuFetch(new Request(`https://${QPU_HOST}${path}`))
     assert.equal(res.status, 404, path)
   }
@@ -109,8 +109,16 @@ test('occupancy constructors cite standing; missed leads and stranded uses are e
   assert.ok(occupancy.includes('qpuUnrealTradingOf'))
   assert.ok(occupancy.includes('qpuUnrealHardwareOf'))
   assert.ok(occupancy.includes('qpuUnrealTheoremsOf'))
+  assert.ok(occupancy.includes('qpuUnrealCernOf'))
   assert.ok(occupancy.includes('qpuUnrealAxiomsOf'))
+  assert.ok(occupancy.includes('qpuUnrealSolutionsOf'))
+  assert.ok(occupancy.includes('qpuUnrealModelsOf'))
+  assert.ok(occupancy.includes('qpuUnrealCodecOf'))
+  assert.ok(occupancy.includes('qpuUnrealIntrudersOf'))
+  assert.ok(occupancy.includes('qpuUnrealSpeedOf'))
+  assert.ok(occupancy.includes('qpuUnrealEntropyOf'))
   assert.ok(occupancy.includes('qpuUnrealEventsOf'))
   assert.ok(occupancy.includes('qpuUnrealBootOf'))
   assert.ok(occupancy.includes('qpuUnrealStandingOf'))
+  assert.ok(occupancy.includes('qpuUnrealFindOf'))
 })

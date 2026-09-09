@@ -2,9 +2,9 @@
 // Occupancy leads fuse cited axiom files onto named uuidna.com/lean doors. Axiom empty.
 // Axioms draw attention when explained with theorems and visualised in quantum, and vice versa.
 import './licence.js'
-import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
+import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, occupancyStandingFilesOf, standingByFileOf,
+  LEAN_HOST, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf, standingByFileOf,
 } from './standing.js'
 export {
   LEAN_AXIOM_FACES as UNREAL_AXIOM_FACES,
@@ -79,13 +79,21 @@ const discoveryLinesOf = (leads: readonly {
   return lines
 }
 
-/** Unique occupancy-cited axiom files. Quantum.lean draws attention first. */
-export const occupancyAxiomLeadsOf = occupancyStandingFilesOf
+/** Lean standing files. Quantum.lean first. Occupancy files that are not Lean are traitors. */
+export const occupancyAxiomLeadsOf = (): readonly string[] => {
+  const files = [...qpuStandingFilesOf()]
+  return files.sort((a, b) => {
+    if (a === QUANTUM_FILE && b !== QUANTUM_FILE) return -1
+    if (b === QUANTUM_FILE && a !== QUANTUM_FILE) return 1
+    return a < b ? -1 : a > b ? 1 : 0
+  })
+}
 
-/** Occupancy of Lean axioms. Each wing is explained by its theorems. Axiom empty. */
+/** Occupancy of Lean axioms. Each wing is a standing .lean file. Axiom empty. */
 export const qpuUnrealAxiomsOf = () => {
   const inner = qpuLeanAxiomsOf()
   const quantum = quantumOf()
+  const leanFiles = new Set(qpuStandingFilesOf())
   const leads = occupancyAxiomLeadsOf().map((file) => {
     const row = standingByFileOf(file)[0]!
     return {
@@ -100,11 +108,14 @@ export const qpuUnrealAxiomsOf = () => {
       })),
     }
   })
+  const traitors = leads.map((row) => row.file).filter((file) => !leanFiles.has(file))
   const holds =
     inner.holds === true &&
     qpuLeanAxiomsHolds(inner) &&
+    leads.length === qpuStandingFilesOf().length &&
     leads.length > 0 &&
     leads[0]?.file === QUANTUM_FILE &&
+    traitors.length === 0 &&
     quantum.keys.length === occupancyQuantumKeysOf().length &&
     leads.every((row) => {
       const u = new URL(row.href)
@@ -159,6 +170,8 @@ export const qpuUnrealAxiomsOf = () => {
     ...inner,
     kind: 'axioms' as const,
     holds: holds && lineHold && formatHold,
+    derived: 'lean' as const,
+    traitors,
     quantum,
     format,
     lines,
@@ -170,8 +183,10 @@ export const qpuUnrealAxiomsHolds = (a = qpuUnrealAxiomsOf()): boolean =>
   a.holds === true &&
   a.kind === 'axioms' &&
   a.axiom.seat === 'empty' &&
+  a.derived === 'lean' &&
+  a.traitors.length === 0 &&
   a.faces.length === VE_FACES &&
-  a.leads.length > 0 &&
+  a.leads.length === occupancyAxiomLeadsOf().length &&
   a.leads[0]!.file === QUANTUM_FILE &&
   a.leads[0]!.quantum === true &&
   a.quantum.file === QUANTUM_FILE &&
@@ -184,5 +199,16 @@ export const qpuUnrealAxiomsHolds = (a = qpuUnrealAxiomsOf()): boolean =>
   a.lines.length > a.leads.length &&
   a.lines.some((l) => l.quantum === true && l.file === QUANTUM_FILE) &&
   a.lines.every((l) => l.lean.startsWith('https://lean.uuidna.com/') && l.to.includes(`/theorem/${l.key}`)) &&
+  a.faces.every((row, i) => {
+    const page = qpuHexPageOf(i)
+    return (
+      row.glue === page.glagolitic &&
+      row.latex === page.latex &&
+      row.hex === page.hex &&
+      row.rosetta === page.hex &&
+      row.payload === page.hex &&
+      row.name.endsWith('.lean')
+    )
+  }) &&
   a.leads[0]!.href.startsWith(`${LEAN_HOST}/`) &&
   qpuLeanAxiomsHolds(a)

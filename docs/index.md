@@ -3,7 +3,7 @@ layout: home
 hero:
   name: Unreal
   text: Occupancy of the inner QPU
-  tagline: Empty seat. BindingPoint width. Fourteen faces, fourteen reflections each. Inner machine at qpu.uuidna.com.
+  tagline: Empty seat. BindingPoint width. Fourteen VE faces and one empty center. Inner machine at qpu.uuidna.com.
   actions:
     - theme: brand
       text: Hologram
@@ -33,7 +33,7 @@ features:
     linkText: GET /translator
   - icon: ◆
     title: Hologram
-    details: 14 superpositions × 14 reflections. VitePress is invisible firmware of the QPU.
+    details: Fourteen VE faces and one empty center. VitePress is invisible firmware of the QPU.
     link: /hologram
     linkText: GET /hologram
   - icon: ▣

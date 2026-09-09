@@ -39,6 +39,9 @@
     "binding-point",
     "pentagram"
   ],
+  "bin": {
+    "unreal": "./dist/mcp.js"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -75,7 +78,8 @@
     "docs": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
-    "ci": "npm test && npm run docs:build",
+    "unreal": "node dist/mcp.js",
+    "ci": "npm run docs:build && npm test",
     "ship": "npm run build && npm run docs:build && npx wrangler deploy"
   },
   "devDependencies": {

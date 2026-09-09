@@ -1,16 +1,18 @@
 export {
   TRINITY, COINS, HEXBIT_BITS, BASE, HEXBIT_STATES, UUID_HEXBITS, HANDLE_HEXBITS, HANDLE_BITS, VE_FACES, ADDRESS_BITS,
   RAYS, TETRA, MERKABA_VERTICES, SEAL_TEN, digitalRoot, throughVoid, QPU_HOST, DONATE_URL, donateUrl, QPU_POINTS, qpuTwoNOf,
-  qpuSeatOf, qpuWidthOf, qpuFastenOf, qpuFastenHolds, qpuHologramOf, qpuFacesOf, qpuGatewaysOf, qpuGatewaysHolds, qpuSuperpositionsOf, qpuTokensOf, applyHologram,
+  qpuSeatOf, qpuWidthOf, qpuFastenOf, qpuFastenHolds, qpuHologramOf, qpuFacesOf, qpuEquilibriumOf, qpuEquilibriumHolds, qpuAnimateOf, qpuAnimateHolds, qpuGlagoliticStateOf, qpuGatewaysOf, qpuGatewaysHolds, qpuSuperpositionsOf, qpuTokensOf, applyHologram,
   qpuRosetteOf, qpuMerkabaOf, qpuBalanceOf, qpuChipOf, qpuChipHolds, qpuMachineOf, QPU_HUE_STEP,
   qpuBitDigitsOf, qpuIntegerOfBits, qpuHexbitDigitsOf, qpuIntegerOfHexbits, qpuVersionIntegerOf,
   qpuVersionMaskOf, qpuVersionMaskHolds, qpuCaptainOrdersHolds, qpuHandleMaskOf, qpuHandleMaskHolds, QPU_VERSION_COMMAND, QPU_VERSION_REMINDER, QPU_VERSION_MASK,
   qpuExperienceOf, qpuExperienceHolds, qpuTetrahedraOf,
-  QPU_STAR_PTS, qpuStarStrokeOf, QPU_DOORS, QPU_SHADCN_DOORS, QPU_SHADCN_RAYS,
-  qpuCombinationsOf, qpuCombinationsHolds, qpuMorphOf, qpuMorphHolds, qpuFuseOf, qpuFuseHolds,
+  QPU_STAR_PTS, qpuStarStrokeOf, qpuStarStrokeInverseOf, QPU_DOORS, QPU_SHADCN_DOORS, QPU_SHADCN_RAYS,
+  qpuCombinationsOf, qpuCombinationsHolds, qpuMorphOf, qpuMorphHolds, qpuFuseOf, qpuFuseHolds, qpuEntropyOf, qpuEntropyHolds, QPU_HARDWARE_RUNS,
+  GLAGOLITIC_BASE, HEXBIT_PAGE, qpuHexOf, qpuGlagoliticOf, qpuGlagoliticLatexOf, qpuHexPageOf, qpuHexAdmitOf, qpuPageFoldOf, qpuPageScanOf, qpuDirectionOf,
   type QpuSpin, type QpuAngles, type QpuSuperposition, type QpuVersionInteger, type QpuCombo, type QpuMorphCell,
 } from './hologram.js'
 export { qpuNavOf, qpuViteDoorsOf, qpuSidebarOf, qpuSidebarMapOf, qpuSearchOf, qpuSearchIndexOf, qpuSearchHolds, qpuSitesOf, qpuChromeOf } from './chrome.js'
+export { QPU_WIDGETS, qpuUuidStreamOf, qpuUuidStreamHolds, qpuWidgetsOf, qpuWidgetsHolds } from './widgets.js'
 export { qpuDiscoveryOf, handleQpuFetch, type QpuEnv } from './edge.js'
 export { qpuOgOf, qpuOgSvgOf, qpuOgHolds, qpuOgHrefOf, qpuOgDocOf, OG_WIDTH, OG_HEIGHT, OG_PATH, OG_TYPE, type QpuOgDoc } from './og.js'
 export {
@@ -27,6 +29,7 @@ export {
 export { CLOUDFLARE_BINDINGS, cloudflare, mockCloudflareEnv } from './bindings/cloudflare/index.js'
 export {
   qpuCompareOf, qpuCompareHolds, qpuEdgeBenchOf, qpuSpeedOf, QPU_BENCH_PATHS,
+  qpuUnrealEntropyOf, qpuUnrealEntropyHolds, qpuUnrealSpeedOf, qpuUnrealSpeedHolds,
   type CompareRow, type BenchRow, type SpeedRow,
 } from './metrics.js'
 export { qpuProofsOf, type QpuReceipt } from './proofs.js'
@@ -48,17 +51,30 @@ export { handleQpuMcpRpc } from './mcp-rpc.js'
 export {
   qpuRobotsTxtOf, qpuRoutesOf, qpuSeoAuditOf, qpuSeoOf, qpuSitemapOf, qpuSitemapXmlOf, qpuSeoGaps,
 } from './seo.js'
-export { qpuFirmwareOf, qpuFirmwareHolds, qpuConfigOf, qpuConfigHolds, qpuPayloadOf, qpuPayloadHolds } from './firmware.js'
+export { qpuFirmwareOf, qpuFirmwareHolds, qpuConfigOf, qpuConfigHolds, qpuPayloadOf, qpuPayloadHolds, qpuUnrealPluginOf, qpuUnrealPluginHolds, qpuUnrealScriptsOf, qpuUnrealScriptsHolds } from './firmware.js'
+export { qpuUnrealFindOf, qpuUnrealFindHolds } from './seed.js'
 export {
   occupancyTheoremLeadsOf,
   UNREAL_THEOREM_FACES, UNREAL_THEOREM_CENSUS, UNREAL_THEOREM_METHODS, UNREAL_THEOREM_TRACKS,
   qpuUnrealTheoremsOf, qpuUnrealTheoremsHolds,
 } from './theorems.js'
 export {
+  CERN_HOST, CERN_INSPIRE_COLLECTIONS, CERN_OPEN_APIS, CERN_CENSUS, CERN_EXPERIMENTS, CERN_METHODS,
+  qpuUnrealCernOf, qpuUnrealCernHolds,
+} from './cern.js'
+export {
   occupancyAxiomLeadsOf,
   UNREAL_AXIOM_FACES, UNREAL_AXIOM_CENSUS, UNREAL_AXIOM_METHODS, UNREAL_AXIOM_TRACKS,
   qpuUnrealAxiomsOf, qpuUnrealAxiomsHolds,
 } from './axioms.js'
+export { UNREAL_FOLD_HABITS, qpuUnrealSolutionsOf, qpuUnrealSolutionsHolds } from './solutions.js'
+export { qpuUnrealCodecOf, qpuUnrealCodecHolds } from './codec.js'
+export { qpuUnrealIntrudersOf, qpuUnrealIntrudersHolds } from './intruders.js'
+export {
+  UNREAL_MODEL_AXES, UNREAL_MODEL_KINDS, UNREAL_LIVE_APIS,
+  qpuUnrealModelsOf, qpuUnrealModelsHolds,
+  type UnrealModelKind, type UnrealLivePeer, type UnrealLivePeers,
+} from './models.js'
 export {
   UNREAL_TRANSLATOR_CULTURES, UNREAL_TRANSLATOR_LANGUAGES, UNREAL_TRANSLATOR_CENSUS, UNREAL_TRANSLATOR_METHODS, UNREAL_TRANSLATOR_TRACKS,
   qpuUnrealTranslatorOf, qpuUnrealTranslatorHolds,
@@ -73,7 +89,7 @@ export {
   qpuUnrealScanOf, qpuUnrealScanHolds,
 } from './scan.js'
 export { qpuUnrealTradingOf, qpuUnrealTradingHolds, qpuUnrealTradingHueOf } from './trading.js'
-export { HARDWARE_HOST, QPU_HARDWARE_RUNS, qpuUnrealHardwareOf, qpuUnrealHardwareHolds } from './hardware.js'
+export { HARDWARE_HOST, qpuUnrealHardwareOf, qpuUnrealHardwareHolds } from './hardware.js'
 export {
   qpuOccupancySessionOf, qpuOccupancySessionHolds, qpuDiscoverySessionGapsOf,
   type OccupancySession,

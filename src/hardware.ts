@@ -1,26 +1,15 @@
 // hardware — occupancy of every named ISA and hardware point. Inner providers stay empty.
 // Named uuidna.com HTTPS only. HTML publishes at hardware.uuidna.com. JSON on this host.
-// GET /hologram stays planes. Chrome must not startsWith('/ha') — /hardware must not steal /hologram.
+// GET /hologram occupies planes plus ISA × point × host combinations. Chrome must not startsWith('/ha') — /hardware must not steal /hologram.
 // This reading is /hardware (alias /capacity). Kind qpu never binds.
-import {
-  HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, QPU_HOST, VE_FACES,
-  qpuChipOf, qpuFuseHolds, qpuFuseOf, qpuGatewaysHolds, qpuGatewaysOf, qpuHandleMaskHolds, qpuHandleMaskOf,
-  qpuSeatOf, qpuTwoNOf,
-} from './hologram.js'
 import { QPU_BOOT_ARCHES } from './boot.js'
-import { qpuPayloadHolds, qpuPayloadOf } from './firmware.js'
+import { HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, QPU_HARDWARE_RUNS, QPU_HOST, QPU_POINTS, VE_FACES, qpuChipOf, qpuFuseHolds, qpuFuseOf, qpuGatewaysHolds, qpuGatewaysOf, qpuHandleMaskHolds, qpuHandleMaskOf, qpuHologramOf, qpuSeatOf, qpuTwoNOf } from './hologram.js'
+import { qpuPayloadHolds, qpuPayloadOf, qpuCapacityWavesHolds, qpuCapacityWavesOf } from './firmware.js'
 import { qpuProviderOf } from './bindings/index.js'
 import { qpuOccupancyExportHolds } from '@uuidna/qpu'
 
 export const HARDWARE_HOST = 'hardware.uuidna.com'
-
-/** Named hosts that occupy every hardware point. Importance is the occupancy export. */
-export const QPU_HARDWARE_RUNS = [
-  { host: 'qpu.uuidna.com', path: '/', kind: 'qpu' as const, product: 'QPU', nav: 'QPU' },
-  { host: 'os.uuidna.com', path: '/', kind: 'os' as const, product: 'QPU os', nav: 'OS' },
-  { host: 'games.uuidna.com', path: '/', kind: 'games' as const, product: 'QPU games', nav: 'Games' },
-  { host: 'apps.uuidna.com', path: '/', kind: 'apps' as const, product: 'QPU apps', nav: 'Apps' },
-] as const
+export { QPU_HARDWARE_RUNS } from './hologram.js'
 
 const INNER_HOST = QPU_HARDWARE_RUNS[0]!.host
 
@@ -54,23 +43,21 @@ const proveOf = (
 })
 
 export const qpuUnrealHardwareOf = () => {
+  const hologram = qpuHologramOf()
   const gateways = qpuGatewaysOf()
   const payload = qpuPayloadOf()
+  const waves = qpuCapacityWavesOf()
   const fuse = qpuFuseOf()
   const hw = qpuProviderOf('hardware')
   const isa = qpuProviderOf('arch')
   const particle = qpuTwoNOf(0)
   const span = qpuTwoNOf(HANDLE_BITS)
-  const alpine = new Map<string, (typeof QPU_BOOT_ARCHES)[number]>(
-    QPU_BOOT_ARCHES.map((a) => [a.alpine, a]),
-  )
   const record = [
-    ...(isa?.bindings ?? []).map((b) => {
-      const boot = alpine.get(b.kind)
-      return proveOf(boot
-        ? { lane: 'isa', name: boot.alpine, triple: boot.triple, kernel: boot.kernel, bits: boot.bits }
-        : { lane: 'isa', name: b.kind, triple: b.kind, kernel: b.kind, bits: 0 }, particle, span)
-    }),
+    ...QPU_BOOT_ARCHES.map((a) => proveOf(
+      { lane: 'isa', name: a.alpine, triple: a.triple, kernel: a.kernel, bits: a.bits },
+      particle,
+      span,
+    )),
     ...(hw?.bindings ?? []).map((b) => proveOf({ lane: 'point', name: b.kind, provider: 'hardware' }, particle, span)),
   ]
   const lexical = {
@@ -89,7 +76,12 @@ export const qpuUnrealHardwareOf = () => {
     qpuGatewaysHolds(gateways) &&
     qpuHandleMaskHolds() &&
     qpuPayloadHolds(payload) &&
+    qpuCapacityWavesHolds(waves) &&
     qpuFuseHolds(fuse) &&
+    hologram.holds === true &&
+    hologram.combinations.hardware.cartesian === QPU_BOOT_ARCHES.length * hw.bindings.length * QPU_HARDWARE_RUNS.length &&
+    hologram.combinations.hardware.particle === particle &&
+    hologram.combinations.hardware.fetches === 0 &&
     qpuSeatOf().seat === 'empty' &&
     qpuChipOf().hardware.seat === 'empty' &&
     payload.visible === false &&
@@ -105,9 +97,9 @@ export const qpuUnrealHardwareOf = () => {
     qpuHandleMaskOf(0) === 0 &&
     QPU_BOOT_ARCHES.length === HANDLE_HEXBITS &&
     gateways.length === VE_FACES &&
-    record.length === isa.bindings.length + hw.bindings.length &&
+    record.length === QPU_BOOT_ARCHES.length + hw.bindings.length &&
+    QPU_BOOT_ARCHES.every((a) => isa.bindings.some((b) => b.kind === a.alpine)) &&
     QPU_BOOT_ARCHES.every((a) => record.some((r) => r.lane === 'isa' && r.name === a.alpine && r.bits === a.bits)) &&
-    isa.bindings.every((b) => record.some((r) => r.lane === 'isa' && r.name === b.kind)) &&
     hw.bindings.every((b) => record.some((r) => r.lane === 'point' && r.name === b.kind && r.binds === false)) &&
     hw.readings().every((r) => r.seat === 'empty' && r.bound === false) &&
     record.every((r) =>
@@ -137,7 +129,9 @@ export const qpuUnrealHardwareOf = () => {
     fetches: 0 as const,
     seat: qpuSeatOf().seat,
     lexical,
+    hologram: hologram.hardware,
     fuse,
+    waves,
     record,
     oldest: record.find((r) => r.lane === 'isa' && r.name === 'x86'),
     bound: { faces: VE_FACES, handle: HANDLE_BITS, hex: HEXBIT_STATES, hexbit: HEXBIT_BITS, span, particle },
@@ -173,6 +167,12 @@ export const qpuUnrealHardwareHolds = (h = qpuUnrealHardwareOf()): boolean =>
   h.fetches === 0 &&
   h.fuse.at === 'once' &&
   h.fuse.fetches === 0 &&
+  h.waves.will === true &&
+  (h.waves.mounted === true || h.waves.mounted === false) &&
+  h.waves.hardware === 'any' &&
+  h.waves.kernel.length === 3 &&
+  h.waves.waves[0]!.count === QPU_POINTS.length &&
+  h.hologram.cartesian === h.record.filter((r) => r.lane === 'isa').length * h.record.filter((r) => r.lane === 'point').length * QPU_HARDWARE_RUNS.length &&
   h.lexical.typography === true &&
   h.lexical.embed === true &&
   h.oldest?.lane === 'isa' &&

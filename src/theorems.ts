@@ -1,7 +1,7 @@
 // theorems — occupancy of Lean theorems. JSON replica; HTML points at lean.uuidna.com.
 // Occupancy leads fuse constructor uses onto named uuidna.com/theorem doors. Mint empty.
 import './licence.js'
-import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
+import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
   CAPTAIN, LEAN_HOST, ORCID, THEOREM_HOST, UUIDNA_DOI,
   occupancyQuantumKeysOf, occupancyQuantumVisualOf, occupancyStandingLeadsOf,
@@ -55,31 +55,39 @@ const discoveryLinesOf = (leads: readonly { key: string; file: string; prior: st
   })
 }
 
-/** Unique occupancy constructor keys, hologram-wide. Skips theorems and axioms uses. */
+/** Occupancy constructor keys this desk cites. Traitors if missing from the Lean register. */
 export const occupancyTheoremLeadsOf = occupancyStandingLeadsOf
 
-/** Occupancy of Lean theorems. Leads fuse onto the Lean register. Mint empty. */
+const quantumFileFirst = (a: string, b: string): number => {
+  if (a === QUANTUM_FILE && b !== QUANTUM_FILE) return -1
+  if (b === QUANTUM_FILE && a !== QUANTUM_FILE) return 1
+  return a < b ? -1 : a > b ? 1 : 0
+}
+
+/** Occupancy of Lean theorems. Leads are the Lean register. Mint empty. Traitors are leftovers. */
 export const qpuUnrealTheoremsOf = () => {
   const inner = qpuLeanTheoremsOf()
-  const posted = new Map(inner.publications.leads.map((row) => [row.key, row]))
-  const quantum = quantumOf()
-  const leads = occupancyTheoremLeadsOf().map((row) => {
-    const lead = posted.get(row.key)
-    return {
-      key: row.key,
-      role: row.role,
-      file: row.file,
-      claim: row.claim,
-      axiom: { file: row.file, href: axiomHrefOf(row.file) },
-      quantum: row.file === QUANTUM_FILE,
-      prior: lead?.prior ?? '',
-      doi: lead?.doi ?? '',
-      captain: lead?.captain ?? '',
-      orcid: lead?.orcid ?? '',
-      zenodo: lead?.zenodo === true,
-      share: lead?.share === 'elsewhere' ? 'elsewhere' as const : false as const,
-    }
+  const posted = [...inner.publications.leads].sort((a, b) => {
+    const files = quantumFileFirst(a.file, b.file)
+    return files !== 0 ? files : a.key < b.key ? -1 : a.key > b.key ? 1 : 0
   })
+  const quantum = quantumOf()
+  const leads = posted.map((lead) => ({
+    key: lead.key,
+    role: lead.role,
+    file: lead.file,
+    claim: lead.claim,
+    axiom: { file: lead.file, href: axiomHrefOf(lead.file) },
+    quantum: lead.file === QUANTUM_FILE,
+    prior: lead.prior,
+    doi: lead.doi,
+    captain: lead.captain,
+    orcid: lead.orcid,
+    zenodo: lead.zenodo === true,
+    share: lead.share === 'elsewhere' ? 'elsewhere' as const : false as const,
+  }))
+  const registered = new Set(inner.publications.leads.map((row) => row.key))
+  const traitors = occupancyTheoremLeadsOf().filter((row) => !registered.has(row.key)).map((row) => row.key)
   const holds =
     inner.holds === true &&
     qpuLeanTheoremsHolds(inner) &&
@@ -91,26 +99,22 @@ export const qpuUnrealTheoremsOf = () => {
     inner.publications.open.host === 'prove2.me' &&
     inner.publications.open.status === 'Open' &&
     inner.publications.open.captain === null &&
-    leads.length > 0 &&
+    leads.length === inner.publications.leads.length &&
     leads.length >= VE_FACES &&
+    traitors.length === 0 &&
     leads.every((row) => {
       const prior = new URL(row.prior)
-      const lead = posted.get(row.key)
       return (
-        lead !== undefined &&
+        registered.has(row.key) &&
         prior.protocol === 'https:' &&
         prior.hostname === 'uuidna.com' &&
         prior.pathname === `/theorem/${row.key}` &&
         row.file.endsWith('.lean') &&
-        row.prior === lead.prior &&
         row.doi === UUIDNA_DOI &&
         row.captain === CAPTAIN &&
         row.orcid === ORCID &&
         row.zenodo === true &&
         row.share === 'elsewhere' &&
-        row.doi === lead.doi &&
-        row.captain === lead.captain &&
-        row.orcid === lead.orcid &&
         row.axiom.file === row.file &&
         row.axiom.href === axiomHrefOf(row.file) &&
         row.quantum === (row.file === QUANTUM_FILE)
@@ -157,6 +161,8 @@ export const qpuUnrealTheoremsOf = () => {
     ...inner,
     kind: 'theorems' as const,
     holds: holds && lineHold && formatHold,
+    derived: 'lean' as const,
+    traitors,
     quantum,
     format,
     lines,
@@ -168,7 +174,10 @@ export const qpuUnrealTheoremsHolds = (t = qpuUnrealTheoremsOf()): boolean =>
   t.holds === true &&
   t.kind === 'theorems' &&
   t.mint.seat === 'empty' &&
+  t.derived === 'lean' &&
+  t.traitors.length === 0 &&
   t.faces.length === VE_FACES &&
+  t.leads.length === t.publications.leads.length &&
   t.leads.length >= VE_FACES &&
   t.publications.host === 'lean.uuidna.com' &&
   t.publications.kind === 'register' &&
@@ -195,6 +204,17 @@ export const qpuUnrealTheoremsHolds = (t = qpuUnrealTheoremsOf()): boolean =>
   t.lines.length === t.leads.length &&
   t.lines.some((l) => l.quantum === true && l.file === QUANTUM_FILE) &&
   t.lines.every((l) => l.lean.startsWith('https://lean.uuidna.com/') && l.to.includes(`/theorem/${l.key}`)) &&
+  t.faces.every((row, i) => {
+    const page = qpuHexPageOf(i)
+    return (
+      row.name === page.glagolitic &&
+      row.glue === row.name &&
+      row.latex === page.latex &&
+      row.hex === page.hex &&
+      row.rosetta === page.hex &&
+      row.payload === page.hex
+    )
+  }) &&
   t.leads.every((row) =>
     row.prior === theoremHrefOf(row.key) &&
     row.axiom.href === axiomHrefOf(row.file) &&

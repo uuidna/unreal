@@ -47,9 +47,13 @@ test('GET /standing and /census and MCP qpu_standing match; /paper stays the ove
     quantum: { file: string; merge: boolean }
     leads: { key: string; file: string }[]
     lines: unknown[]
+    derived: string
+    traitors: { keys: string[]; files: string[] }
   }
   assert.equal(body.kind, 'standing')
   assert.equal(body.holds, true)
+  assert.equal(body.derived, 'lean')
+  assert.deepEqual(body.traitors, { keys: [], files: [] })
   assert.ok(body.files.includes('Qpu.lean'))
   assert.equal(body.byFile.length, body.files.length)
   assert.equal(body.format.proof, 'https')
@@ -58,6 +62,7 @@ test('GET /standing and /census and MCP qpu_standing match; /paper stays the ove
   assert.equal(body.quantum.merge, true)
   assert.equal(body.leads[0]!.file, 'Quantum.lean')
   assert.ok(body.lines.length >= VE_FACES)
+  assert.equal(body.lines.length, body.leads.length)
   assert.equal(qpuUnrealStandingHolds(), true)
   assert.equal(occupancyStandingLeadsOf()[0]!.file, 'Quantum.lean')
   assert.equal(occupancyStandingFilesOf()[0], 'Quantum.lean')

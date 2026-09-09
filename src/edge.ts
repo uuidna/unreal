@@ -9,12 +9,18 @@ import { qpuUnrealExperienceOf } from './experience.js'
 import { qpuUnrealBootOf } from './boot.js'
 import { qpuStandingOf, qpuUnrealStandingOf } from './standing.js'
 import { qpuUnrealTranslatorOf } from './translator.js'
-import { qpuUnrealEngineOf } from './engine.js'
+import { qpuUnrealEngineOf, qpuUnrealWorldsOf } from './engine.js'
 import { qpuUnrealScanOf } from './scan.js'
 import { qpuUnrealTradingOf } from './trading.js'
 import { HARDWARE_HOST, qpuUnrealHardwareOf } from './hardware.js'
 import { qpuUnrealTheoremsOf } from './theorems.js'
+import { qpuUnrealCernOf } from './cern.js'
 import { qpuUnrealAxiomsOf } from './axioms.js'
+import { qpuUnrealSolutionsOf } from './solutions.js'
+import { qpuUnrealModelsOf } from './models.js'
+import { qpuUnrealCodecOf } from './codec.js'
+import { qpuUnrealIntrudersOf } from './intruders.js'
+import { qpuWidgetsOf } from './widgets.js'
 import { qpuChromeOf, qpuNavOf, qpuSearchOf, qpuSidebarOf } from './chrome.js'
 import { qpuCompareHolds, qpuCompareOf } from './metrics.js'
 import { qpuDiscoveryOf } from './discovery.js'
@@ -45,7 +51,7 @@ export type { QpuEnv } from './bindings/env.js'
 
 export const QPU_JSON_DOORS = ['/seat', '/width', '/hologram', '/chip', '/merkaba', '/metrics', '/bindings', '/.well-known/qpu.json'] as const
 
-const QPU_GET_HINT = '/ /seat /width /hologram /chip /merkaba /metrics /speed /fractal /scale /og /og.svg /live /now /experience /involution /events /listen /boot /netboot /standing /census /theorems /cited /axioms /wings /translator /locale /engine /docs /scan /parser /trading /leap /hardware /capacity /nav /sidebar /search /superpositions /gateways /face/0 /bindings /environment /mcp /sse /ws /peers /providers /paper /manual /author'
+const QPU_GET_HINT = '/ /seat /width /hologram /chip /merkaba /metrics /speed /fractal /scale /og /og.svg /live /now /experience /involution /events /listen /boot /netboot /standing /census /theorems /cited /cern /lhc /axioms /wings /solutions /drift /models /intelligence /codec /pack /intruders /guard /translator /locale /engine /docs /worlds /build /scan /parser /trading /leap /hardware /capacity /widgets /nav /sidebar /search /superpositions /gateways /face/0 /bindings /environment /mcp /sse /ws /peers /providers /paper /manual /author'
 
 const wantsHtml = (request: Request): boolean =>
   (request.headers.get('accept') || '').includes('text/html')
@@ -135,7 +141,7 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
 
   if (url.pathname === '/.well-known/qpu.json')
     return json({ ...qpuDiscoveryOf(url.origin), environment: qpuRecognizeOf(env) })
-  if (url.pathname === '/nav') return json({ nav: qpuNavOf() })
+  if (url.pathname === '/nav') return json({ nav: qpuNavOf(), direction: qpuChromeOf('/').direction })
   if (url.pathname === '/sidebar') return json({ path: url.searchParams.get('path') || '/', sidebar: qpuSidebarOf(url.searchParams.get('path') || '/') })
   if (url.pathname === '/search') {
     return json(qpuSearchOf(url.searchParams.get('q') || '', {
@@ -151,6 +157,11 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     return json({ neighbours: gateways.length, gateways, holds: qpuGatewaysHolds(gateways) })
   }
   if (url.pathname === '/sse') return handleQpuSse(env)
+  if (url.pathname === '/widgets') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const at = Number(url.searchParams.get('at'))
+    return json(qpuWidgetsOf(at === at && at >= 0 ? at : Date.now()))
+  }
   if (url.pathname === '/live' || url.pathname === '/now') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     const at = Number(url.searchParams.get('at'))
@@ -184,6 +195,17 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json(qpuUnrealEngineOf())
   }
+  if (url.pathname === '/worlds' || url.pathname === '/build') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const raw = url.searchParams.get('face')
+    if (raw !== null && raw !== '') {
+      const face = Number(raw)
+      const reading = qpuUnrealWorldsOf(face)
+      if (!reading.holds) return json(reading, 404)
+      return json(reading)
+    }
+    return json(qpuUnrealWorldsOf())
+  }
   if (url.pathname === '/scan' || url.pathname === '/parser') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     const raw = url.searchParams.get('ray')
@@ -214,9 +236,35 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json(qpuUnrealTheoremsOf())
   }
+  if (url.pathname === '/cern' || url.pathname === '/lhc') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    const raw = url.searchParams.get('face')
+    if (raw !== null && raw !== '') {
+      const reading = qpuUnrealCernOf(Number(raw))
+      if ('error' in reading || !reading.holds) return json(reading, 404)
+      return json(reading)
+    }
+    return json(qpuUnrealCernOf())
+  }
   if (url.pathname === '/axioms' || url.pathname === '/wings') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
     return json(qpuUnrealAxiomsOf())
+  }
+  if (url.pathname === '/solutions' || url.pathname === '/drift') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealSolutionsOf())
+  }
+  if (url.pathname === '/models' || url.pathname === '/intelligence') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealModelsOf())
+  }
+  if (url.pathname === '/codec' || url.pathname === '/pack') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealCodecOf())
+  }
+  if (url.pathname === '/intruders' || url.pathname === '/guard') {
+    if (html) { const a = await assetsOf(env, request); if (a) return a }
+    return json(qpuUnrealIntrudersOf())
   }
   if (url.pathname === '/scale') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
@@ -273,8 +321,8 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
   }
   if (url.pathname === '/speed') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }
-    const { qpuSpeedOf } = await import('./metrics.js')
-    return json({ speed: qpuSpeedOf(), seat: qpuSeatOf() })
+    const { qpuUnrealSpeedOf } = await import('./metrics.js')
+    return json(qpuUnrealSpeedOf())
   }
   if (url.pathname === '/' || url.pathname === '') {
     if (html) { const a = await assetsOf(env, request); if (a) return a }

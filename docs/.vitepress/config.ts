@@ -19,7 +19,7 @@ export default defineConfig({
   lang: 'en-US',
   title: 'Unreal',
   titleTemplate: ':title · Unreal',
-  description: `Unreal QPU Engine occupies the inner QPU. Seat ${seat.seat}. ${h.veFaces} faces × ${h.veFaces} reflections. Captain coins ${pack.wallet}.`,
+  description: `Unreal QPU Engine occupies the inner QPU. Seat ${seat.seat}. ${h.veFaces} faces and particle 1. Captain coins ${pack.wallet}.`,
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: false,

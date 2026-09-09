@@ -11,7 +11,7 @@ type Lead = {
   prior: string
   axiom: { file: string; href: string }
 }
-type Plane = { quantum: { file: string; href: string; amplitudes: number; faces: number; particle: number; stroke: number[]; merge: boolean; interact: boolean }; leads: Lead[]; lines: { face: number; door: number; bend: number; from: string; to: string; key: string; file: string; quantum: boolean; lean: string }[] }
+type Plane = { derived?: string; traitors?: { keys?: string[]; files?: string[] } | string[]; quantum: { file: string; href: string; amplitudes: number; faces: number; particle: number; stroke: number[]; merge: boolean; interact: boolean }; leads: Lead[]; lines: { face: number; door: number; bend: number; from: string; to: string; key: string; file: string; quantum: boolean; lean: string }[] }
 
 const standing = data.readings['/standing'] as Plane
 const theorems = data.readings['/theorems'] as Plane
@@ -31,12 +31,12 @@ const hardware = data.readings['/hardware'] as { runs: { host: string; href: str
   />
   <section class="qpu-card qpu-axiom-plane" aria-label="Standing census of proof and format">
     <p>
-      Standing census draws attention when proof and format stay named HTTPS.
-      {{ standing.quantum.file }} is 2^{{ standing.quantum.faces }} = {{ standing.quantum.amplitudes }} amplitudes.
-      {{ standing.lines.length }} occupancy lines merge with {{ standing.leads.length }} census claims.
+      Lean census this occupancy is licensed to cite. Derived {{ standing.derived }}.
+      Traitor keys {{ Array.isArray(standing.traitors) ? standing.traitors.length : standing.traitors?.keys?.length ?? 0 }}.
+      This package does not mint keys. Quantum.lean is first.
     </p>
     <table>
-      <caption>Clear proof and format for each Lean key this occupancy cites</caption>
+      <caption>Sealed Lean keys</caption>
       <thead>
         <tr>
           <th scope="col">Format</th>

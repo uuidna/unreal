@@ -21,11 +21,17 @@ const LATTICE_SESSION: readonly OccupancySession[] = [
   { path: '/standing', alias: '/census', kind: 'standing', tools: ['qpu_standing', 'qpu_census'], use: 'standing' },
   { path: '/translator', alias: '/locale', kind: 'translator', tools: ['qpu_translator', 'qpu_locale'], use: 'translator' },
   { path: '/engine', alias: '/docs', kind: 'engine', tools: ['qpu_engine', 'qpu_docs'], use: 'engine' },
+  { path: '/worlds', alias: '/build', kind: 'worlds', tools: ['qpu_worlds', 'qpu_build'], use: 'worlds' },
   { path: '/scan', alias: '/parser', kind: 'scan', tools: ['qpu_scan', 'qpu_parser'], use: 'scan' },
   { path: '/trading', alias: '/leap', kind: 'trading', tools: ['qpu_trading', 'qpu_leap'], use: 'trading' },
   { path: '/hardware', alias: '/capacity', kind: 'hardware', tools: ['qpu_hardware', 'qpu_capacity'], use: 'hardware' },
   { path: '/theorems', alias: '/cited', kind: 'theorems', tools: ['qpu_theorems', 'qpu_cited'], use: 'theorems' },
+  { path: '/cern', alias: '/lhc', kind: 'cern', tools: ['qpu_cern', 'qpu_lhc'], use: 'cern' },
   { path: '/axioms', alias: '/wings', kind: 'axioms', tools: ['qpu_axioms', 'qpu_wings'], use: 'axioms' },
+  { path: '/solutions', alias: '/drift', kind: 'solutions', tools: ['qpu_solutions', 'qpu_drift'], use: 'solutions' },
+  { path: '/models', alias: '/intelligence', kind: 'models', tools: ['qpu_models', 'qpu_intelligence'], use: 'models' },
+  { path: '/codec', alias: '/pack', kind: 'codec', tools: ['qpu_codec', 'qpu_pack'], use: 'codec' },
+  { path: '/intruders', alias: '/guard', kind: 'intruders', tools: ['qpu_intruders', 'qpu_guard'], use: 'intruders' },
 ]
 
 export const qpuOccupancySessionOf = (): readonly OccupancySession[] => LATTICE_SESSION

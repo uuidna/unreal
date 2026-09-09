@@ -4,7 +4,15 @@ import { data } from '../../hologram.data.ts'
 
 type Theorem = { key: string; role: string; claim: string; prior: string }
 type Lead = { file: string; href: string; quantum: boolean; theorems: Theorem[] }
-type Plane = { quantum: { file: string; href: string; amplitudes: number; faces: number; particle: number; stroke: number[]; merge: boolean; interact: boolean }; leads: Lead[]; lines: { face: number; door: number; bend: number; from: string; to: string; key: string; file: string; quantum: boolean; lean: string }[] }
+type Face = { name: string; glue?: string; hex?: string; latex?: string; face: number; opposite: number }
+type Plane = {
+  derived: string
+  traitors: string[]
+  faces: Face[]
+  quantum: { file: string; href: string; amplitudes: number; faces: number; particle: number; stroke: number[]; merge: boolean; interact: boolean }
+  leads: Lead[]
+  lines: { face: number; door: number; bend: number; from: string; to: string; key: string; file: string; quantum: boolean; lean: string }[]
+}
 
 const axioms = data.readings['/axioms'] as Plane
 const theorems = data.readings['/theorems'] as Plane
@@ -21,23 +29,43 @@ const hardware = data.readings['/hardware'] as { runs: { host: string; href: str
     :ve-faces="data.veFaces"
     :hue-step="data.hueStep"
   />
-  <section class="qpu-card qpu-axiom-plane" aria-label="Axioms explained by theorems">
+  <section class="qpu-card qpu-axiom-plane" aria-label="Lean axiom files this occupancy cites">
     <p>
-      Axioms draw attention when theorems explain them in quantum.
-      {{ axioms.quantum.file }} is 2^{{ axioms.quantum.faces }} = {{ axioms.quantum.amplitudes }} amplitudes.
-      {{ axioms.lines.length }} complex lines lead to Lean discoveries.
-      Proof and format stay named HTTPS doors.
+      Occupancy of Lean axioms. Derived {{ axioms.derived }}. Traitors {{ axioms.traitors.length }}.
+      Each wing is a standing .lean file. Axiom empty. The kernel adds none.
     </p>
+    <table>
+      <caption>Fourteen Lean axiom faces</caption>
+      <thead>
+        <tr>
+          <th scope="col">Face</th>
+          <th scope="col">File</th>
+          <th scope="col">Glue</th>
+          <th scope="col">Hex</th>
+          <th scope="col">LaTeX</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="f in axioms.faces" :key="f.name">
+          <td>{{ f.face }}↔{{ f.opposite }}</td>
+          <th scope="row"><code>{{ f.name }}</code></th>
+          <td>{{ f.glue }}</td>
+          <td><code>{{ f.hex }}</code></td>
+          <td><code>{{ f.latex }}</code></td>
+        </tr>
+      </tbody>
+    </table>
     <article v-for="row in axioms.leads" :key="row.file" class="qpu-axiom-wing" :class="{ wants: row.quantum }">
       <h2>
+        <span class="qpu-axiom-glyph" :title="row.file">{{ axioms.faces.find((f) => f.name === row.file)?.glue }}</span>
         <a :href="row.href">{{ row.file }}</a>
       </h2>
       <table>
-        <caption>Clear proof and format that explain {{ row.file }}</caption>
+        <caption>Sealed Lean keys in {{ row.file }}</caption>
         <thead>
           <tr>
-            <th scope="col">Format</th>
-            <th scope="col">Proof</th>
+            <th scope="col">Role</th>
+            <th scope="col">Key</th>
             <th scope="col">Claim</th>
           </tr>
         </thead>
