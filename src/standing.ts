@@ -130,16 +130,16 @@ export const QPU_USES: readonly QpuUse[] = [
 
 export const qpuUsesOf = (): readonly QpuUse[] => QPU_USES
 
-const QUANTUM_FILE = 'Quantum.lean'
-const LEAN_PUB = 'lean.uuidna.com'
-const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const leanHrefOf = (path: string): string => {
+export const QUANTUM_FILE = 'Quantum.lean'
+export const LEAN_PUB = 'lean.uuidna.com'
+export const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
+export const leanHrefOf = (path: string): string => {
   const u = new URL(path, `https://${LEAN_PUB}/`)
   if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
   return u.href
 }
 
-const quantumOf = () => ({
+export const quantumOf = () => ({
   ...occupancyQuantumVisualOf(),
   faces: VE_FACES,
   amplitudes: qpuTwoNOf(VE_FACES),
@@ -149,7 +149,25 @@ const quantumOf = () => ({
   interact: true as const,
 })
 
-const quantumFileFirst = (a: string, b: string): number => {
+/** A discovery line runs from its Lean file on uuidna.com to its theorem there, with its Lean page at leanPath on LEAN_PUB. */
+export const discoveryLineHolds = (l: { from: string; to: string; lean: string; key: string; file: string }, leanPath: string): boolean => {
+  const from = new URL(l.from)
+  const to = new URL(l.to)
+  const lean = new URL(l.lean)
+  return (
+    from.protocol === 'https:' &&
+    to.protocol === 'https:' &&
+    lean.protocol === 'https:' &&
+    from.hostname === 'uuidna.com' &&
+    to.hostname === 'uuidna.com' &&
+    lean.hostname === LEAN_PUB &&
+    to.pathname === `/theorem/${l.key}` &&
+    from.pathname === `/lean/${l.file}` &&
+    lean.pathname === leanPath
+  )
+}
+
+export const quantumFileFirst = (a: string, b: string): number => {
   if (a === QUANTUM_FILE && b !== QUANTUM_FILE) return -1
   if (b === QUANTUM_FILE && a !== QUANTUM_FILE) return 1
   return a < b ? -1 : a > b ? 1 : 0
@@ -296,22 +314,7 @@ export const qpuUnrealStandingOf = () => {
     lines.length === leads.length &&
     lines.length >= VE_FACES &&
     lines.some((l) => l.quantum === true) &&
-    lines.every((l) => {
-      const from = new URL(l.from)
-      const to = new URL(l.to)
-      const lean = new URL(l.lean)
-      return (
-        from.protocol === 'https:' &&
-        to.protocol === 'https:' &&
-        lean.protocol === 'https:' &&
-        from.hostname === 'uuidna.com' &&
-        to.hostname === 'uuidna.com' &&
-        lean.hostname === LEAN_PUB &&
-        to.pathname === `/theorem/${l.key}` &&
-        from.pathname === `/lean/${l.file}` &&
-        lean.pathname === '/theorems'
-      )
-    })
+    lines.every((l) => discoveryLineHolds(l, '/theorems'))
   const leanKeys = new Set(STANDING.map((s) => s.key))
   const leanFiles = new Set(qpuStandingFilesOf())
   const traitors = {

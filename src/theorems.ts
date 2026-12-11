@@ -3,8 +3,9 @@
 import './licence.js'
 import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  CAPTAIN, LEAN_HOST, ORCID, UUIDNA_DOI,
-  occupancyQuantumKeysOf, occupancyQuantumVisualOf, occupancyStandingLeadsOf,
+  CAPTAIN, ORCID, UUIDNA_DOI,
+  occupancyQuantumKeysOf, occupancyStandingLeadsOf,
+  QUANTUM_FILE, axiomHrefOf, discoveryLineHolds, leanHrefOf, quantumOf, quantumFileFirst,
 } from './standing.js'
 export {
   LEAN_THEOREM_FACES as UNREAL_THEOREM_FACES,
@@ -13,24 +14,6 @@ export {
   LEAN_THEOREM_TRACKS as UNREAL_THEOREM_TRACKS,
 } from '@uuidna/lean'
 import { qpuLeanTheoremsHolds, qpuLeanTheoremsOf, theoremHrefOf } from '@uuidna/lean'
-
-const QUANTUM_FILE = 'Quantum.lean'
-const LEAN_PUB = 'lean.uuidna.com'
-const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const leanHrefOf = (path: string): string => {
-  const u = new URL(path, `https://${LEAN_PUB}/`)
-  if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
-  return u.href
-}
-const quantumOf = () => ({
-  ...occupancyQuantumVisualOf(),
-  faces: VE_FACES,
-  amplitudes: qpuTwoNOf(VE_FACES),
-  particle: qpuTwoNOf(0),
-  stroke: qpuStarStrokeOf(),
-  merge: true as const,
-  interact: true as const,
-})
 
 /** Complex occupancy lines. Each stroke leads to a Lean theorem discovery. */
 const discoveryLinesOf = (leads: readonly { key: string; file: string; prior: string; axiom: { href: string }; quantum: boolean }[]) => {
@@ -56,12 +39,6 @@ const discoveryLinesOf = (leads: readonly { key: string; file: string; prior: st
 
 /** Occupancy constructor keys this desk cites. Traitors if missing from the Lean register. */
 export const occupancyTheoremLeadsOf = occupancyStandingLeadsOf
-
-const quantumFileFirst = (a: string, b: string): number => {
-  if (a === QUANTUM_FILE && b !== QUANTUM_FILE) return -1
-  if (b === QUANTUM_FILE && a !== QUANTUM_FILE) return 1
-  return a < b ? -1 : a > b ? 1 : 0
-}
 
 /** Occupancy of Lean theorems. Leads are the Lean register. Mint empty. Traitors are leftovers. */
 export const qpuUnrealTheoremsOf = () => {
@@ -117,23 +94,7 @@ export const qpuUnrealTheoremsOf = () => {
     lines.length === leads.length &&
     lines.length >= VE_FACES &&
     lines.some((l) => l.quantum === true) &&
-    lines.every((l) => {
-      const from = new URL(l.from)
-      const to = new URL(l.to)
-      const lean = new URL(l.lean)
-      return (
-        from.protocol === 'https:' &&
-        to.protocol === 'https:' &&
-        lean.protocol === 'https:' &&
-        from.hostname === 'uuidna.com' &&
-        to.hostname === 'uuidna.com' &&
-        lean.hostname === LEAN_PUB &&
-        !from.hostname.includes('*') &&
-        to.pathname === `/theorem/${l.key}` &&
-        from.pathname === `/lean/${l.file}` &&
-        lean.pathname === '/theorems'
-      )
-    })
+    lines.every((l) => discoveryLineHolds(l, '/theorems'))
   const format = {
     roles: ['is', 'can', 'may'] as const,
     proof: 'https' as const,

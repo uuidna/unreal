@@ -4,7 +4,8 @@
 import './licence.js'
 import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf,
+  LEAN_HOST, occupancyQuantumKeysOf, qpuStandingFilesOf,
+  QUANTUM_FILE, axiomHrefOf, discoveryLineHolds, leanHrefOf, quantumOf,
 } from './standing.js'
 export {
   LEAN_AXIOM_FACES as UNREAL_AXIOM_FACES,
@@ -12,27 +13,7 @@ export {
   LEAN_AXIOM_METHODS as UNREAL_AXIOM_METHODS,
   LEAN_AXIOM_TRACKS as UNREAL_AXIOM_TRACKS,
 } from '@uuidna/lean'
-import { qpuLeanAxiomsHolds, qpuLeanAxiomsOf, theoremHrefOf } from '@uuidna/lean'
-
-const QUANTUM_FILE = 'Quantum.lean'
-const LEAN_PUB = 'lean.uuidna.com'
-
-const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const leanHrefOf = (path: string): string => {
-  const u = new URL(path, `https://${LEAN_PUB}/`)
-  if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
-  return u.href
-}
-
-const quantumOf = () => ({
-  ...occupancyQuantumVisualOf(),
-  faces: VE_FACES,
-  amplitudes: qpuTwoNOf(VE_FACES),
-  particle: qpuTwoNOf(0),
-  stroke: qpuStarStrokeOf(),
-  merge: true as const,
-  interact: true as const,
-})
+import { qpuLeanAxiomsHolds, qpuLeanAxiomsOf } from '@uuidna/lean'
 
 /** Complex occupancy lines. Each axiom fans onto theorem discoveries. */
 const discoveryLinesOf = (leads: readonly {
@@ -122,22 +103,7 @@ export const qpuUnrealAxiomsOf = () => {
     lines.length > leads.length &&
     lines.length >= VE_FACES &&
     lines.some((l) => l.quantum === true) &&
-    lines.every((l) => {
-      const from = new URL(l.from)
-      const to = new URL(l.to)
-      const lean = new URL(l.lean)
-      return (
-        from.protocol === 'https:' &&
-        to.protocol === 'https:' &&
-        lean.protocol === 'https:' &&
-        from.hostname === 'uuidna.com' &&
-        to.hostname === 'uuidna.com' &&
-        lean.hostname === LEAN_PUB &&
-        to.pathname === `/theorem/${l.key}` &&
-        from.pathname === `/lean/${l.file}` &&
-        lean.pathname === '/axioms'
-      )
-    })
+    lines.every((l) => discoveryLineHolds(l, '/axioms'))
   const format = {
     roles: ['is', 'can', 'may'] as const,
     proof: 'https' as const,
