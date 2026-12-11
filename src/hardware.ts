@@ -2,25 +2,18 @@
 // Named uuidna.com HTTPS only. HTML publishes at hardware.uuidna.com. JSON on this host.
 // GET /hologram occupies planes plus ISA × point × host combinations. Chrome must not startsWith('/ha') — /hardware must not steal /hologram.
 // This reading is /hardware (alias /capacity). Kind qpu never binds.
+import { namedHttpsOf } from '@uuidna/lean'
 import { QPU_BOOT_ARCHES } from './boot.js'
 import { HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, HEXBIT_STATES, QPU_HARDWARE_RUNS, QPU_HOST, QPU_POINTS, VE_FACES, qpuChipOf, qpuFuseHolds, qpuFuseOf, qpuGatewaysHolds, qpuGatewaysOf, qpuHandleMaskHolds, qpuHandleMaskOf, qpuHologramOf, qpuSeatOf, qpuTwoNOf } from './hologram.js'
 import { qpuPayloadHolds, qpuPayloadOf, qpuCapacityWavesHolds, qpuCapacityWavesOf } from './firmware.js'
 import { qpuProviderOf } from './bindings/index.js'
-import { qpuOccupancyExportHolds } from '@uuidna/qpu'
+import { qpuOccupancyExportHolds } from './fuse-gate.js'
 
 export const HARDWARE_HOST = 'hardware.uuidna.com'
 export { QPU_HARDWARE_RUNS } from './hologram.js'
 
 const INNER_HOST = QPU_HARDWARE_RUNS[0]!.host
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 const proveOf = (
   row: { lane: 'isa'; name: string; triple: string; kernel: string; bits: number } | { lane: 'point'; name: string; provider: 'hardware' },

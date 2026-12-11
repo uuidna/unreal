@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { DONATE_URL, GLAGOLITIC_BASE, HEXBIT_PAGE, HEXBIT_STATES, QPU_HOST, donateUrl, qpuFastenHolds, qpuFastenOf, qpuGlagoliticLatexOf, qpuGlagoliticOf, qpuHexPageOf, qpuHologramOf, qpuLicenceHostOf, qpuMachineOf, qpuSeatOf } from './hologram.js'
-import { qpuLicenceHolds, qpuLicenceOf } from '@uuidna/qpu'
+import { qpuLicenceHolds, qpuLicenceOf } from '@uuidna/lean'
 import { qpuPeersOf } from './scale.js'
 
 test('occupancy rebinds the inner QPU host', () => {

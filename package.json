@@ -4,7 +4,7 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Unreal QPU Engine at https://unreal.uuidna.com \u2014 occupancy of @uuidna/qpu.",
+  "description": "Unreal QPU Engine at https://unreal.uuidna.com — occupancy of the inner QPU through @uuidna/lean.",
   "type": "module",
   "license": "CC-BY-NC-ND-4.0",
   "funding": {
@@ -73,7 +73,7 @@
   "scripts": {
     "prepare": "tsc -p tsconfig.json",
     "build": "rm -rf dist && tsc -p tsconfig.json",
-    "test": "npm run build && node ./node_modules/@uuidna/qpu/dist/fasten-run.js dist/*.test.js",
+    "test": "npm run build && node --test dist/*.test.js",
     "readme": "npm run build && node dist/gen-readme.js",
     "docs": "vitepress dev docs",
     "docs:build": "vitepress build docs",
@@ -83,13 +83,12 @@
     "ship": "npm run build && npm run docs:build && npx wrangler deploy"
   },
   "devDependencies": {
-    "@types/node": "26.5.0",
+    "@types/node": "26.6.5",
     "typescript": "7.0.2",
-    "vitepress": "2.0.0-alpha.20",
-    "wrangler": "4.130.0"
+    "vitepress": "2.0.0-alpha.21",
+    "wrangler": "4.152.0"
   },
   "dependencies": {
-    "@uuidna/qpu": "file:../qpu",
     "@uuidna/lean": "file:../lean"
   }
 }

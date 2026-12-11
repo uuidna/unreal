@@ -3,7 +3,7 @@
 import './licence.js'
 import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  CAPTAIN, LEAN_HOST, ORCID, THEOREM_HOST, UUIDNA_DOI,
+  CAPTAIN, LEAN_HOST, ORCID, UUIDNA_DOI,
   occupancyQuantumKeysOf, occupancyQuantumVisualOf, occupancyStandingLeadsOf,
 } from './standing.js'
 export {
@@ -12,12 +12,11 @@ export {
   LEAN_THEOREM_METHODS as UNREAL_THEOREM_METHODS,
   LEAN_THEOREM_TRACKS as UNREAL_THEOREM_TRACKS,
 } from '@uuidna/lean'
-import { qpuLeanTheoremsHolds, qpuLeanTheoremsOf } from '@uuidna/lean'
+import { qpuLeanTheoremsHolds, qpuLeanTheoremsOf, theoremHrefOf } from '@uuidna/lean'
 
 const QUANTUM_FILE = 'Quantum.lean'
 const LEAN_PUB = 'lean.uuidna.com'
 const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
 const leanHrefOf = (path: string): string => {
   const u = new URL(path, `https://${LEAN_PUB}/`)
   if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
@@ -73,18 +72,9 @@ export const qpuUnrealTheoremsOf = () => {
   })
   const quantum = quantumOf()
   const leads = posted.map((lead) => ({
-    key: lead.key,
-    role: lead.role,
-    file: lead.file,
-    claim: lead.claim,
+    ...lead,
     axiom: { file: lead.file, href: axiomHrefOf(lead.file) },
     quantum: lead.file === QUANTUM_FILE,
-    prior: lead.prior,
-    doi: lead.doi,
-    captain: lead.captain,
-    orcid: lead.orcid,
-    zenodo: lead.zenodo === true,
-    share: lead.share === 'elsewhere' ? 'elsewhere' as const : false as const,
   }))
   const registered = new Set(inner.publications.leads.map((row) => row.key))
   const traitors = occupancyTheoremLeadsOf().filter((row) => !registered.has(row.key)).map((row) => row.key)

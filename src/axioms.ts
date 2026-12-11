@@ -4,7 +4,7 @@
 import './licence.js'
 import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf, standingByFileOf,
+  LEAN_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf,
 } from './standing.js'
 export {
   LEAN_AXIOM_FACES as UNREAL_AXIOM_FACES,
@@ -12,13 +12,12 @@ export {
   LEAN_AXIOM_METHODS as UNREAL_AXIOM_METHODS,
   LEAN_AXIOM_TRACKS as UNREAL_AXIOM_TRACKS,
 } from '@uuidna/lean'
-import { qpuLeanAxiomsHolds, qpuLeanAxiomsOf } from '@uuidna/lean'
+import { qpuLeanAxiomsHolds, qpuLeanAxiomsOf, theoremHrefOf } from '@uuidna/lean'
 
 const QUANTUM_FILE = 'Quantum.lean'
 const LEAN_PUB = 'lean.uuidna.com'
 
 const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const theoremHrefOf = (key: string): string => new URL(key, `${THEOREM_HOST}/`).href
 const leanHrefOf = (path: string): string => {
   const u = new URL(path, `https://${LEAN_PUB}/`)
   if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
@@ -94,20 +93,8 @@ export const qpuUnrealAxiomsOf = () => {
   const inner = qpuLeanAxiomsOf()
   const quantum = quantumOf()
   const leanFiles = new Set(qpuStandingFilesOf())
-  const leads = occupancyAxiomLeadsOf().map((file) => {
-    const row = standingByFileOf(file)[0]!
-    return {
-      file: row.file,
-      href: row.href,
-      quantum: row.file === QUANTUM_FILE,
-      theorems: row.theorems.map((s) => ({
-        key: s.key,
-        role: s.role,
-        claim: s.claim,
-        prior: theoremHrefOf(s.key),
-      })),
-    }
-  })
+  const innerLeads = new Map(inner.leads.map((row) => [row.file, row]))
+  const leads = occupancyAxiomLeadsOf().map((file) => ({ ...innerLeads.get(file)!, quantum: file === QUANTUM_FILE }))
   const traitors = leads.map((row) => row.file).filter((file) => !leanFiles.has(file))
   const holds =
     inner.holds === true &&

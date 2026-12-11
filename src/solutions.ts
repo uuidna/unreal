@@ -1,5 +1,6 @@
 // solutions — uuidna involutes error correction from the harmonic perspective.
 // Drift is explained by Lean theorem/axiom ratios. Mint empty. Hardware any.
+import { namedHttpsOf } from '@uuidna/lean'
 import './licence.js'
 import {
   HEXBIT_BITS, QPU_HOST, QPU_SHADCN_RAYS, RAYS, TRINITY,
@@ -16,14 +17,6 @@ export const UNREAL_FOLD_HABITS = QPU_SHADCN_RAYS.map((rung, ray) => ({
   heal: 'fold' as const,
 }))
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 /** Uuidna involutes error correction in harmony. Solutions explain drift with Lean theorem/axiom ratios. */
 export const qpuUnrealSolutionsOf = () => {

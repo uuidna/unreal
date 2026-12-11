@@ -6,7 +6,7 @@ import {
   qpuFirmwareOf as qpuInnerFirmwareOf,
   qpuFirmwareHolds as qpuInnerFirmwareHolds,
   qpuHologramCiOf, qpuHologramConsoleOf, qpuHologramPluginHolds, qpuHologramPluginOf, qpuHologramScriptsHolds, qpuHologramScriptsOf,
-} from '@uuidna/qpu'
+} from '@uuidna/lean'
 export {
   qpuConfigOf, qpuConfigHolds, qpuPayloadOf, qpuPayloadHolds,
   QPU_ASSETS, QPU_COMPATIBILITY_DATE, QPU_WORKER_ENTRY, QPU_PAYLOAD_PIN, QPU_PAYLOAD_PACKAGES, QPU_PAYLOAD_PLUGINS,
@@ -17,7 +17,7 @@ export {
   qpuHologramPluginOf, qpuHologramPluginHolds,
   qpuReplicaPluginOf, qpuReplicaPluginsOf, qpuReplicaPluginsHolds,
   qpuCapacityWavesOf, qpuCapacityWavesHolds,
-} from '@uuidna/qpu'
+} from '@uuidna/lean'
 
 /** Occupancy occupies the hologram plugin. Namesake script. Mounted at will. Occupancy 404s /pwa. */
 export const qpuUnrealPluginOf = (mounted = false) => qpuHologramPluginOf(mounted, 'unreal')

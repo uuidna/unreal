@@ -1,6 +1,6 @@
 import './licence.js'
-export * from '@uuidna/qpu/live'
-import { qpuLiveHolds, qpuLiveOf } from '@uuidna/qpu/live'
+export * from '@uuidna/lean'
+import { qpuLiveHolds, qpuLiveOf } from '@uuidna/lean'
 
 /** Occupancy of occupancy now. Capture imprints. Hardware QPU lane stays empty. */
 export const qpuUnrealLiveOf = (at = 0) => ({

@@ -4,20 +4,18 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { QPU_DEV_PACKAGES, QPU_PKG_STAMP, qpuPackagesHolds, qpuPackagesOf } from './packages.js'
-import { QPU_CONFIG_PINS, QPU_NODE } from '@uuidna/qpu'
+import { QPU_CONFIG_PINS, QPU_NODE } from '@uuidna/lean'
 import { QPU_MCP_NAME, QPU_VERSION } from './version.js'
 
-test('inner QPU and Lean keys are the runtime deps; exact allowlisted pins; stamp matches package.json', () => {
+test('Lean is the one runtime dep; exact allowlisted pins; stamp matches package.json', () => {
   const p = qpuPackagesOf()
-  assert.equal(p.runtime, 2)
-  assert.deepEqual(new Set(p.runtimeNames), new Set(['@uuidna/qpu', '@uuidna/lean']))
+  assert.equal(p.runtime, 1)
+  assert.deepEqual(p.runtimeNames, ['@uuidna/lean'])
   assert.deepEqual(p.unknown, [])
   assert.deepEqual(p.missing, [])
   assert.deepEqual(p.floating, [])
   assert.equal(p.exact, true)
   assert.equal(p.dev, QPU_DEV_PACKAGES.length)
-  assert.equal(QPU_CONFIG_PINS.typescript, '7.0.2')
-  assert.equal(QPU_CONFIG_PINS.wrangler, '4.130.0')
   assert.equal(qpuPackagesHolds(), true)
   assert.deepEqual(QPU_PKG_STAMP.devDependencies, { ...QPU_CONFIG_PINS })
   assert.equal(QPU_PKG_STAMP.engines?.node, QPU_NODE)
@@ -30,7 +28,7 @@ test('inner QPU and Lean keys are the runtime deps; exact allowlisted pins; stam
     scripts?: Record<string, string>
     bin?: Record<string, string>
   }
-  assert.deepEqual(file.dependencies ?? {}, { '@uuidna/qpu': 'file:../qpu', '@uuidna/lean': 'file:../lean' })
+  assert.deepEqual(file.dependencies ?? {}, { '@uuidna/lean': 'file:../lean' })
   assert.deepEqual(file.devDependencies, QPU_PKG_STAMP.devDependencies)
   assert.equal(file.engines?.node, QPU_PKG_STAMP.engines?.node)
   assert.equal(QPU_PKG_STAMP.version, file.version)

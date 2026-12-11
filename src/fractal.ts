@@ -1,2 +1,2 @@
 import './licence.js'
-export * from '@uuidna/qpu/fractal'
+export * from '@uuidna/lean/fractal'

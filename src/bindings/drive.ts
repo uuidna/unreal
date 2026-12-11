@@ -1,1 +1,1 @@
-export { qpuKeyOf, providerOf, present } from '@uuidna/qpu'
+export { qpuKeyOf, providerOf, present } from '@uuidna/lean'
