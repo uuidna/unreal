@@ -1,90 +1,28 @@
 // mcp-rpc — JSON-RPC 2.0 MCP. Workers-safe. Stdio and HTTP share this handler.
+// The handler is lean's; this occupancy brings its own catalog, name, and introduction.
+import { qpuMcpRpcOf } from '@uuidna/lean'
 import { QPU_TOOLS, qpuMcpCall, qpuMcpToolNames } from './mcp-catalog.js'
-import type { QpuEnv } from './bindings/env.js'
 import { QPU_HOST } from './hologram.js'
-import { QPU_MCP_NAME, QPU_MCP_PROTOCOL, QPU_VERSION } from './version.js'
-import { qpuMcpCursorCallOf, qpuMcpCursorToolOf } from '@uuidna/qpu'
+import { QPU_MCP_NAME, QPU_VERSION } from './version.js'
 
-export type JsonId = string | number | null
+export type { JsonId, McpRpc } from '@uuidna/lean'
 
-export interface McpRpc {
-  jsonrpc?: string
-  id?: JsonId
-  method?: string
-  params?: { protocolVersion?: string; name?: string; arguments?: Record<string, unknown> }
-}
-
-const INSTRUCTIONS = [
-  'Call occupancy tools for constructors. Inner QPU and this host are one involution.',
-  'Do not read source to learn seat, width, hologram, experience, or SEO. Seat stays empty.',
-  'Live: https://unreal.uuidna.com  Inner: https://qpu.uuidna.com  Stdio: node dist/mcp.js --cursor',
-].join(' ')
-
-const CURSOR_INSTRUCTIONS = [
-  'Call qpu with {name} for constructors. Inner and outer are one involution.',
-  'Names: qpu_seat, qpu_experience, qpu_hologram, qpu_translator, qpu_live, …',
-  'Do not read source. Seat stays empty.',
-].join(' ')
-
-export const qpuMcpDiscoveryOf = (origin: string) => ({
-  server: QPU_MCP_NAME,
+const unreal = qpuMcpRpcOf(() => ({
+  name: QPU_MCP_NAME,
+  version: QPU_VERSION,
+  tools: QPU_TOOLS,
+  toolNames: qpuMcpToolNames,
+  call: qpuMcpCall,
+  instructions: [
+    'Call occupancy tools for constructors. Inner QPU and this host are one involution.',
+    'Do not read source to learn seat, width, hologram, experience, or SEO. Seat stays empty.',
+    'Live: https://unreal.uuidna.com  Inner: https://qpu.uuidna.com  Stdio: node dist/mcp.js --cursor',
+  ].join(' '),
   transport: 'stdio (Content-Length) · POST /mcp JSON-RPC',
-  protocolVersion: QPU_MCP_PROTOCOL,
-  endpoint: `${origin}/mcp`,
-  tools: qpuMcpToolNames(),
   note: 'POST initialize · tools/list · tools/call · ping. Same catalog as npx /unreal. Scale: /ws /sse /scale /fractal.',
-  websocket: `${origin}/ws`,
-  sse: `${origin}/sse`,
-  scale: `${origin}/scale`,
-  fractal: `${origin}/fractal`,
-})
+}))
 
-const listed = () =>
-  QPU_TOOLS.map(({ name, description, inputSchema }) => ({ name, description, inputSchema }))
-
-export async function handleQpuMcpRpc(
-  msg: McpRpc,
-  env?: QpuEnv,
-  opts?: { cursor?: boolean },
-): Promise<object | null> {
-  const id = msg.id
-  const method = msg.method
-  const params = msg.params ?? {}
-  if (!method) {
-    if (id === undefined) return null
-    return { jsonrpc: '2.0', id, error: { code: -32600, message: 'missing method' } }
-  }
-  if (method === 'notifications/initialized' || method === 'initialized' || method === 'notifications/cancelled')
-    return null
-  if (id === undefined && method.startsWith('notifications/')) return null
-
-  const result = async (r: unknown) => ({ jsonrpc: '2.0', id, result: r })
-  const error = (code: number, message: string) => ({ jsonrpc: '2.0', id, error: { code, message } })
-
-  if (method === 'initialize') {
-    return result({
-      protocolVersion: params.protocolVersion || QPU_MCP_PROTOCOL,
-      capabilities: { tools: {}, resources: {}, prompts: {} },
-      serverInfo: { name: QPU_MCP_NAME, version: QPU_VERSION },
-      instructions: opts?.cursor ? CURSOR_INSTRUCTIONS : INSTRUCTIONS,
-    })
-  }
-  if (method === 'ping') return result({})
-  if (method === 'tools/list') return result({ tools: opts?.cursor ? [qpuMcpCursorToolOf()] : listed() })
-  if (method === 'resources/list') return result({ resources: [] })
-  if (method === 'prompts/list') return result({ prompts: [] })
-  if (method === 'resources/templates/list') return result({ resourceTemplates: [] })
-  if (method === 'tools/call') {
-    try {
-      const call = qpuMcpCursorCallOf(params)
-      const out = await qpuMcpCall(call.name, call.arguments, env)
-      const text = typeof out === 'string' ? out : JSON.stringify(out)
-      return result({ content: [{ type: 'text', text }] })
-    } catch (e) {
-      return error(-32602, String((e as Error).message || e))
-    }
-  }
-  return error(-32601, `method not found: ${method}`)
-}
+export const handleQpuMcpRpc = unreal.handle
+export const qpuMcpDiscoveryOf = unreal.discoveryOf
 
 export const qpuMcpHost = QPU_HOST

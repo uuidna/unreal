@@ -1,1 +1,1 @@
-export { CLOUDFLARE_BINDINGS } from '@uuidna/qpu'
+export { CLOUDFLARE_BINDINGS } from '@uuidna/lean'

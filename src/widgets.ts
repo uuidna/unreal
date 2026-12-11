@@ -5,7 +5,7 @@ import {
   qpuUuidStreamHolds,
   qpuUuidStreamOf,
   qpuWidgetsOf as qpuInnerWidgetsOf,
-} from '@uuidna/qpu'
+} from '@uuidna/lean'
 import { qpuSeatOf } from './hologram.js'
 import { qpuSitesOf } from './chrome.js'
 

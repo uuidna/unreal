@@ -1,13 +1,12 @@
-// packages — occupancy stamp. Runtime: inner QPU plus Lean keys. Auditor lives on QPU.
+// packages — occupancy stamp. Runtime: Lean, which reads the inner QPU's door. Nothing in src imports @uuidna/qpu.
 import './licence.js'
-import { qpuPackagesHolds as packagesHolds, qpuPackagesOf as packagesOf, qpuPkgStampOf } from '@uuidna/qpu'
+import { qpuPackagesHolds as packagesHolds, qpuPackagesOf as packagesOf, qpuPkgStampOf } from '@uuidna/lean'
 
-export { QPU_DEV_PACKAGES, qpuPkgOf, type QpuPkg } from '@uuidna/qpu'
+export { QPU_DEV_PACKAGES, qpuPkgOf, type QpuPkg } from '@uuidna/lean'
 
-export const QPU_RUNTIME_PACKAGES = ['@uuidna/qpu', '@uuidna/lean'] as const
+export const QPU_RUNTIME_PACKAGES = ['@uuidna/lean'] as const
 
 export const QPU_PKG_STAMP = qpuPkgStampOf('@uuidna/unreal', '0.3.1', {
-  '@uuidna/qpu': 'file:../qpu',
   '@uuidna/lean': 'file:../lean',
 })
 

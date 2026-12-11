@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { QPU_HOST, VE_FACES, qpuSeatOf } from './hologram.js'
-import { qpuLiveHolds, qpuLiveKOf, qpuLiveMessageOf, qpuLiveOf, qpuUnrealLiveHolds, qpuUnrealLiveOf } from './live.js'
+import { qpuLiveHolds, qpuLiveMessageOf, qpuLiveOf, qpuUnrealLiveHolds, qpuUnrealLiveOf } from './live.js'
 import { handleQpuFetch } from './edge.js'
 import { qpuMcpCall } from './mcp-catalog.js'
 import { qpuSidebarOf } from './chrome.js'
@@ -11,7 +11,6 @@ test('live snapshot recomputes metrics and walks every rung', () => {
   const b = qpuLiveOf(VE_FACES * 1000)
   assert.equal(a.k, 0)
   assert.equal(b.k, 0)
-  assert.equal(qpuLiveKOf(1000), 1)
   assert.equal(a.seat, qpuSeatOf().seat)
   assert.equal(a.holds, true)
   assert.equal(a.walked, true)

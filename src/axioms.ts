@@ -4,7 +4,8 @@
 import './licence.js'
 import { VE_FACES, qpuHexPageOf, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, THEOREM_HOST, occupancyQuantumKeysOf, occupancyQuantumVisualOf, qpuStandingFilesOf, standingByFileOf,
+  LEAN_HOST, occupancyQuantumKeysOf, qpuStandingFilesOf,
+  QUANTUM_FILE, axiomHrefOf, discoveryLineHolds, leanHrefOf, quantumOf,
 } from './standing.js'
 export {
   LEAN_AXIOM_FACES as UNREAL_AXIOM_FACES,
@@ -13,27 +14,6 @@ export {
   LEAN_AXIOM_TRACKS as UNREAL_AXIOM_TRACKS,
 } from '@uuidna/lean'
 import { qpuLeanAxiomsHolds, qpuLeanAxiomsOf } from '@uuidna/lean'
-
-const QUANTUM_FILE = 'Quantum.lean'
-const LEAN_PUB = 'lean.uuidna.com'
-
-const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const theoremHrefOf = (key: string): string => new URL(key, `${THEOREM_HOST}/`).href
-const leanHrefOf = (path: string): string => {
-  const u = new URL(path, `https://${LEAN_PUB}/`)
-  if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
-  return u.href
-}
-
-const quantumOf = () => ({
-  ...occupancyQuantumVisualOf(),
-  faces: VE_FACES,
-  amplitudes: qpuTwoNOf(VE_FACES),
-  particle: qpuTwoNOf(0),
-  stroke: qpuStarStrokeOf(),
-  merge: true as const,
-  interact: true as const,
-})
 
 /** Complex occupancy lines. Each axiom fans onto theorem discoveries. */
 const discoveryLinesOf = (leads: readonly {
@@ -94,20 +74,8 @@ export const qpuUnrealAxiomsOf = () => {
   const inner = qpuLeanAxiomsOf()
   const quantum = quantumOf()
   const leanFiles = new Set(qpuStandingFilesOf())
-  const leads = occupancyAxiomLeadsOf().map((file) => {
-    const row = standingByFileOf(file)[0]!
-    return {
-      file: row.file,
-      href: row.href,
-      quantum: row.file === QUANTUM_FILE,
-      theorems: row.theorems.map((s) => ({
-        key: s.key,
-        role: s.role,
-        claim: s.claim,
-        prior: theoremHrefOf(s.key),
-      })),
-    }
-  })
+  const innerLeads = new Map(inner.leads.map((row) => [row.file, row]))
+  const leads = occupancyAxiomLeadsOf().map((file) => ({ ...innerLeads.get(file)!, quantum: file === QUANTUM_FILE }))
   const traitors = leads.map((row) => row.file).filter((file) => !leanFiles.has(file))
   const holds =
     inner.holds === true &&
@@ -135,22 +103,7 @@ export const qpuUnrealAxiomsOf = () => {
     lines.length > leads.length &&
     lines.length >= VE_FACES &&
     lines.some((l) => l.quantum === true) &&
-    lines.every((l) => {
-      const from = new URL(l.from)
-      const to = new URL(l.to)
-      const lean = new URL(l.lean)
-      return (
-        from.protocol === 'https:' &&
-        to.protocol === 'https:' &&
-        lean.protocol === 'https:' &&
-        from.hostname === 'uuidna.com' &&
-        to.hostname === 'uuidna.com' &&
-        lean.hostname === LEAN_PUB &&
-        to.pathname === `/theorem/${l.key}` &&
-        from.pathname === `/lean/${l.file}` &&
-        lean.pathname === '/axioms'
-      )
-    })
+    lines.every((l) => discoveryLineHolds(l, '/axioms'))
   const format = {
     roles: ['is', 'can', 'may'] as const,
     proof: 'https' as const,

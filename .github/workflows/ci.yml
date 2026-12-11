@@ -2,7 +2,7 @@ name: ci
 
 # THE ONE DOOR. Deploy and release call this. Push to main does not also fire it —
 # that cancelled the gate while deploy reused the same concurrency group.
-# Sibling involution: occupancy file:../qpu and file:../lean occupy the local layout.
+# Sibling: occupancy file:../lean occupies the local layout. Nothing imports @uuidna/qpu.
 
 on:
   pull_request:
@@ -25,10 +25,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: uuidna/qpu
-          path: qpu
-      - uses: actions/checkout@v7
-        with:
           repository: uuidna/lean
           path: lean
       - uses: actions/checkout@v7
@@ -39,12 +35,8 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: |
-            qpu/package-lock.json
             lean/package-lock.json
             unreal/package-lock.json
-      - name: Inner QPU
-        working-directory: qpu
-        run: npm ci
       - name: Lean
         working-directory: lean
         run: npm ci

@@ -2,6 +2,7 @@
 // Desk wiring. Numbers and addresses. String empty. Hardware QPU lane stays empty.
 // GET /locales stays ICU tags if occupied. Chrome must not startsWith('/lo') — /locale must not steal a neighbour.
 // This reading is /translator (alias /locale). Occupancy of the translator, not a live compile or a translated string.
+import { theoremHrefOf } from '@uuidna/lean'
 import {
   HANDLE_HEXBITS, QPU_HOST, QPU_POINTS, TETRA, VE_FACES,
   qpuFacesOf, qpuSeatOf, qpuTetrahedraOf,
@@ -69,8 +70,6 @@ export const UNREAL_TRANSLATOR_METHODS = [
 export const UNREAL_TRANSLATOR_TRACKS = ['Native', 'Target', 'Locale', 'Language'] as const
 
 const ORIGIN = `https://${QPU_HOST}`
-const KERNEL = 'https://uuidna.com/theorem/'
-const theoremHrefOf = (slug: string): string => new URL(slug, KERNEL).href
 
 /** Unreal translator. Locales and programming languages. String empty. */
 export const qpuUnrealTranslatorOf = () => {
