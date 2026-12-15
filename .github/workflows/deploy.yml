@@ -28,10 +28,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          repository: uuidna/qpu
-          path: qpu
-      - uses: actions/checkout@v7
-        with:
           repository: uuidna/lean
           path: lean
       - uses: actions/checkout@v7
@@ -42,12 +38,8 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: |
-            qpu/package-lock.json
             lean/package-lock.json
             unreal/package-lock.json
-      - name: Inner QPU
-        working-directory: qpu
-        run: npm ci
       - name: Lean
         working-directory: lean
         run: npm ci

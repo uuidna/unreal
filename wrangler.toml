@@ -3,6 +3,7 @@
 name = "uuidna-unreal"
 main = "worker.js"
 compatibility_date = "2026-08-01"
+compatibility_flags = ["webcrypto_modern_algorithms"]
 workers_dev = true
 
 [[routes]]

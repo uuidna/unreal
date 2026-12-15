@@ -3,6 +3,7 @@
 // Same doors, two readings: Accept text/html → site; otherwise JSON.
 // Nav / sidebar / search are computed upon request. Seat stays empty.
 import { QPU_HOST, VE_FACES, qpuChipOf, qpuGatewaysHolds, qpuGatewaysOf, qpuHologramOf, qpuMachineOf, qpuSeatOf, qpuSuperpositionsOf, qpuWidthOf } from './hologram.js'
+import { inspectTlsRequest } from '@uuidna/lean'
 import { qpuUnrealEventsOf } from './events.js'
 import { qpuUnrealLiveOf } from './live.js'
 import { qpuUnrealExperienceOf } from './experience.js'
@@ -80,6 +81,17 @@ export async function handleQpuFetch(request: Request, env?: QpuEnv): Promise<Re
     return Response.redirect(dest.toString(), 301)
   }
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
+
+  const tls = inspectTlsRequest(request)
+  if (tls.weak) {
+    console.warn(JSON.stringify({ event: 'cnsa2.weak_tls_detected', tlsVersion: tls.tlsVersion, tlsCipher: tls.tlsCipher, path: url.pathname }))
+    if (env?.ENFORCE_TLS_13 === '1') {
+      return new Response(JSON.stringify({ error: 'TLS 1.3 required (CNSA 2.0)', tlsVersion: tls.tlsVersion, required: 'TLSv1.3' }), {
+        status: 426,
+        headers: { 'content-type': 'application/json; charset=utf-8', upgrade: 'TLS/1.3', ...cors },
+      })
+    }
+  }
 
   const html = wantsHtml(request)
   const upgrade = (request.headers.get('upgrade') || '').toLowerCase()
