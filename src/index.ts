@@ -94,3 +94,10 @@ export {
   qpuOccupancySessionOf, qpuOccupancySessionHolds, qpuDiscoverySessionGapsOf,
   type OccupancySession,
 } from './session.js'
+export {
+  ML_DSA_87_PUBLIC_KEY_BYTES, ASSET_SEAL_DIGESTS, ASSET_SEAL_STANDARD, AssetTamperError,
+  inspectGltf2Asset, assertZeroSecretClientKey, assertTls13AssetUrl,
+  sealAssetManifest, verifyAssetManifest, assertPreLoadAsset,
+  type AssetInput, type Gltf2Inspection, type SealedAssetEntry, type AssetManifestSignature,
+  type SealedAssetManifest, type AssetVerificationResult,
+} from './asset-seal.js'
