@@ -1,1 +1,1 @@
-export { mockCloudflareEnv } from '@uuidna/qpu'
+export { mockCloudflareEnv } from '@uuidna/lean'

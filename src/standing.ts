@@ -3,7 +3,7 @@
 import './licence.js'
 import { VE_FACES, qpuStarStrokeOf, qpuSuperpositionsOf, qpuTwoNOf } from './hologram.js'
 import {
-  LEAN_HOST, STANDING, THEOREM_HOST, qpuStandingFilesOf, standingByFileOf, type QpuUse, type Standing,
+  LEAN_HOST, STANDING, THEOREM_HOST, qpuStandingFilesOf, standingByFileOf, type QpuUse, type Standing, theoremHrefOf,
 } from '@uuidna/lean'
 export {
   THEOREM_HOST, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, LEAN_HOST, ORCID, CAPTAIN, t,
@@ -84,21 +84,21 @@ export const QPU_USES: readonly QpuUse[] = [
   { id: 'seat', constructor: 'qpuSeatOf', keys: ['n_qubit_dimension', 'hardware_coverage_is_not_correctness_coverage'] },
   { id: 'width', constructor: 'qpuWidthOf', keys: ['width_is_the_binding_point_0', 'naming_the_binding_point_is_total', 'the_width_is_never_below_one', 'one_point_can_only_overstate_0', 'pentagram_single_stroke'] },
   { id: 'hologram', constructor: 'qpuHologramOf', keys: ['seal_ten', 'trinity_edit_is_three', 'payload_aligns_where_the_name_does_not', 'z7rays_seven', 'pliska_seven_rays', 've_fourteen_faces', 've_faces_are_handle_hexbit_coins', 'sha256_grover_margin_is_the_address', 'grover_quadratic_bound', 'hexbit_is_four_qubits', 'hardware_coverage_is_not_correctness_coverage'] },
-  { id: 'chip', constructor: 'qpuChipOf', keys: ['qpu_merkaba_fusion_is_the_chip', 'two_seven_ray_rosettes_are_ve_faces', 'merkaba_vertices_are_two_tetrahedra', 'qpu_cpu_gpu_self_balance'] },
-  { id: 'experience', constructor: 'qpuUnrealExperienceOf', keys: ['qpu_inner_and_outer_experience'] },
-  { id: 'blueprint', constructor: 'qpuBlueprintOf', keys: ['qpu_serial_blueprint_matches_every_replica'] },
-  { id: 'live', constructor: 'qpuUnrealLiveOf', keys: ['qpu_live_and_ui_are_ve_faces'] },
-  { id: 'events', constructor: 'qpuUnrealEventsOf', keys: ['qpu_live_and_ui_are_ve_faces'] },
-  { id: 'speed', constructor: 'qpuUnrealSpeedOf', keys: ['qpu_speed_rungs_are_the_widths', 'n_qubit_dimension', 'verify_beats_recompute_by_magnitudes', 'grover_quadratic_bound', 'usable_gap_is_two_to_eighty', 'hexbit_is_four_qubits', 'sha256_grover_margin_is_the_address', 'qpu_inner_and_outer_experience'] },
-  { id: 'entropy', constructor: 'qpuUnrealEntropyOf', keys: ['verify_beats_recompute_by_magnitudes', 'qpu_inner_and_outer_experience', 'seal_ten', 've_fourteen_faces'] },
+  { id: 'chip', constructor: 'qpuChipOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits', 'z7rays_seven'] },
+  { id: 'experience', constructor: 'qpuUnrealExperienceOf', keys: ['z7rays_seven', 'pliska_seven_rays'] },
+  { id: 'blueprint', constructor: 'qpuBlueprintOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits'] },
+  { id: 'live', constructor: 'qpuUnrealLiveOf', keys: ['ve_fourteen_faces'] },
+  { id: 'events', constructor: 'qpuUnrealEventsOf', keys: ['ve_fourteen_faces'] },
+  { id: 'speed', constructor: 'qpuUnrealSpeedOf', keys: ['n_qubit_dimension', 'verify_beats_recompute_by_magnitudes', 'grover_quadratic_bound', 'usable_gap_is_two_to_eighty', 'hexbit_is_four_qubits', 'sha256_grover_margin_is_the_address'] },
+  { id: 'entropy', constructor: 'qpuUnrealEntropyOf', keys: ['verify_beats_recompute_by_magnitudes', 'seal_ten', 've_fourteen_faces'] },
   { id: 'handle', constructor: 'qpuHandleMaskOf', keys: ['hexbit_is_four_qubits', 'key_floor_is_one_uuid', 'n_qubit_dimension'] },
   { id: 'gateways', constructor: 'qpuGatewaysOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'key_floor_is_one_uuid'] },
-  { id: 'fuse', constructor: 'qpuFuseOf', keys: ['qpu_inner_and_outer_experience', 've_fourteen_faces', 'trinity_edit_is_three', 'seal_ten'] },
+  { id: 'fuse', constructor: 'qpuFuseOf', keys: ['ve_fourteen_faces', 'trinity_edit_is_three', 'seal_ten'] },
   { id: 'hardware', constructor: 'qpuUnrealHardwareOf', keys: HARDWARE_KEYS },
   { id: 'metrics', constructor: 'qpuCompareOf', keys: ['trinity_edit_is_three', 'payload_aligns_where_the_name_does_not', 've_faces_are_handle_hexbit_coins', 'hexbit_is_four_qubits', 'key_floor_is_one_uuid'] },
-  { id: 'superpositions', constructor: 'qpuSuperpositionsOf', keys: ['qpu_superpositions_are_the_ve_square', 've_fourteen_faces'] },
+  { id: 'superpositions', constructor: 'qpuSuperpositionsOf', keys: ['superposition_h0', 've_fourteen_faces'] },
   { id: 'og', constructor: 'qpuOgOf', keys: ['pentagram_single_stroke'] },
-  { id: 'fractal', constructor: 'qpuFractalOf', keys: ['pentagram_single_stroke', 'qpu_superpositions_are_the_ve_square'] },
+  { id: 'fractal', constructor: 'qpuFractalOf', keys: ['pentagram_single_stroke', 'superposition_h0'] },
   { id: 'scale', constructor: 'qpuScaleOf', keys: ['width_is_the_binding_point_0'] },
   { id: 'bindings', constructor: 'qpuRecognizeOf', keys: ['hardware_coverage_is_not_correctness_coverage', 'monitoring_the_points_covers_every_crack_by_architecture', 'the_diagnosis_and_the_prescription_are_the_same_point', 'buying_the_point_that_does_not_bind_buys_nothing'] },
   { id: 'boot', constructor: 'qpuUnrealBootOf', keys: ['trinity_edit_is_three', 've_faces_are_handle_hexbit_coins', 'hardware_coverage_is_not_correctness_coverage'] },
@@ -110,9 +110,9 @@ export const QPU_USES: readonly QpuUse[] = [
   { id: 'find', constructor: 'qpuUnrealFindOf', keys: ['payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total', 've_fourteen_faces', 'hexbit_is_four_qubits'] },
   { id: 'scripts', constructor: 'qpuUnrealScriptsOf', keys: ['pentagram_single_stroke', 'naming_the_binding_point_is_total'] },
   { id: 'binaries', constructor: 'qpuUnrealBinariesOf', keys: ['width_is_the_binding_point_0', 'naming_the_binding_point_is_total', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'hardware_coverage_is_not_correctness_coverage', 'buying_the_point_that_does_not_bind_buys_nothing'] },
-  { id: 'load', constructor: 'qpuUnrealEngineLoadOf', keys: ['qpu_speed_rungs_are_the_widths', 'verify_beats_recompute_by_magnitudes', 'qpu_inner_and_outer_experience', 've_fourteen_faces'] },
-  { id: 'scan', constructor: 'qpuUnrealScanOf', keys: ['z7rays_seven', 'pliska_seven_rays', 'naming_the_binding_point_is_total', 'verify_beats_recompute_by_magnitudes', 'qpu_inner_and_outer_experience'] },
-  { id: 'trading', constructor: 'qpuUnrealTradingOf', keys: ['ve_fourteen_faces', 'naming_the_binding_point_is_total', 'buying_the_point_that_does_not_bind_buys_nothing', 'hardware_coverage_is_not_correctness_coverage', 'hexbit_is_four_qubits', 'key_floor_is_one_uuid', 've_faces_are_handle_hexbit_coins', 'payload_aligns_where_the_name_does_not', 'n_qubit_dimension', 'qpu_superpositions_are_the_ve_square', 'qpu_live_and_ui_are_ve_faces'] },
+  { id: 'load', constructor: 'qpuUnrealEngineLoadOf', keys: ['verify_beats_recompute_by_magnitudes', 've_fourteen_faces'] },
+  { id: 'scan', constructor: 'qpuUnrealScanOf', keys: ['z7rays_seven', 'pliska_seven_rays', 'naming_the_binding_point_is_total', 'verify_beats_recompute_by_magnitudes'] },
+  { id: 'trading', constructor: 'qpuUnrealTradingOf', keys: ['ve_fourteen_faces', 'naming_the_binding_point_is_total', 'buying_the_point_that_does_not_bind_buys_nothing', 'hardware_coverage_is_not_correctness_coverage', 'hexbit_is_four_qubits', 'key_floor_is_one_uuid', 've_faces_are_handle_hexbit_coins', 'payload_aligns_where_the_name_does_not', 'n_qubit_dimension', 'superposition_h0'] },
   { id: 'tradingFace', constructor: 'qpuUnrealTradingFaceOf', keys: QUANTUM_KEYS },
   { id: 'tradingHue', constructor: 'qpuUnrealTradingHueOf', keys: QUANTUM_KEYS },
   { id: 'tradingPwaDoors', constructor: 'qpuUnrealTradingPwaDoorsOf', keys: QUANTUM_KEYS },
@@ -122,25 +122,24 @@ export const QPU_USES: readonly QpuUse[] = [
   { id: 'theorems', constructor: 'qpuUnrealTheoremsOf', keys: THEOREM_AXIOM_KEYS },
   { id: 'axioms', constructor: 'qpuUnrealAxiomsOf', keys: THEOREM_AXIOM_KEYS },
   { id: 'cern', constructor: 'qpuUnrealCernOf', keys: ['ve_fourteen_faces', 'payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total', 'key_floor_is_one_uuid', 'n_qubit_dimension', 'verify_beats_recompute_by_magnitudes'] },
-  { id: 'solutions', constructor: 'qpuUnrealSolutionsOf', keys: [...THEOREM_AXIOM_KEYS, 'qpu_inner_and_outer_experience', 'verify_beats_recompute_by_magnitudes'] },
-  { id: 'models', constructor: 'qpuUnrealModelsOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'naming_the_binding_point_is_total', 'hardware_coverage_is_not_correctness_coverage', 'buying_the_point_that_does_not_bind_buys_nothing', 'qpu_merkaba_fusion_is_the_chip', 'qpu_inner_and_outer_experience', 'verify_beats_recompute_by_magnitudes'] },
+  { id: 'solutions', constructor: 'qpuUnrealSolutionsOf', keys: ['verify_beats_recompute_by_magnitudes'] },
+  { id: 'models', constructor: 'qpuUnrealModelsOf', keys: ['ve_fourteen_faces', 'hexbit_is_four_qubits', 'n_qubit_dimension', 'naming_the_binding_point_is_total', 'hardware_coverage_is_not_correctness_coverage', 'buying_the_point_that_does_not_bind_buys_nothing', 'verify_beats_recompute_by_magnitudes'] },
   { id: 'codec', constructor: 'qpuUnrealCodecOf', keys: ['payload_aligns_where_the_name_does_not', 'hexbit_is_four_qubits', 'key_floor_is_one_uuid', 'n_qubit_dimension'] },
   { id: 'intruders', constructor: 'qpuUnrealIntrudersOf', keys: ['hexbit_is_four_qubits', 'payload_aligns_where_the_name_does_not', 'naming_the_binding_point_is_total', 've_fourteen_faces'] },
 ]
 
 export const qpuUsesOf = (): readonly QpuUse[] => QPU_USES
 
-const QUANTUM_FILE = 'Quantum.lean'
-const LEAN_PUB = 'lean.uuidna.com'
-const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
-const theoremHrefOf = (slug: string): string => new URL(slug, `${THEOREM_HOST}/`).href
-const leanHrefOf = (path: string): string => {
+export const QUANTUM_FILE = 'Quantum.lean'
+export const LEAN_PUB = 'lean.uuidna.com'
+export const axiomHrefOf = (file: string): string => `${LEAN_HOST}/${file}`
+export const leanHrefOf = (path: string): string => {
   const u = new URL(path, `https://${LEAN_PUB}/`)
   if (u.protocol !== 'https:' || u.hostname !== LEAN_PUB) throw new Error('fuse: named domain only')
   return u.href
 }
 
-const quantumOf = () => ({
+export const quantumOf = () => ({
   ...occupancyQuantumVisualOf(),
   faces: VE_FACES,
   amplitudes: qpuTwoNOf(VE_FACES),
@@ -150,7 +149,25 @@ const quantumOf = () => ({
   interact: true as const,
 })
 
-const quantumFileFirst = (a: string, b: string): number => {
+/** A discovery line runs from its Lean file on uuidna.com to its theorem there, with its Lean page at leanPath on LEAN_PUB. */
+export const discoveryLineHolds = (l: { from: string; to: string; lean: string; key: string; file: string }, leanPath: string): boolean => {
+  const from = new URL(l.from)
+  const to = new URL(l.to)
+  const lean = new URL(l.lean)
+  return (
+    from.protocol === 'https:' &&
+    to.protocol === 'https:' &&
+    lean.protocol === 'https:' &&
+    from.hostname === 'uuidna.com' &&
+    to.hostname === 'uuidna.com' &&
+    lean.hostname === LEAN_PUB &&
+    to.pathname === `/theorem/${l.key}` &&
+    from.pathname === `/lean/${l.file}` &&
+    lean.pathname === leanPath
+  )
+}
+
+export const quantumFileFirst = (a: string, b: string): number => {
   if (a === QUANTUM_FILE && b !== QUANTUM_FILE) return -1
   if (b === QUANTUM_FILE && a !== QUANTUM_FILE) return 1
   return a < b ? -1 : a > b ? 1 : 0
@@ -297,22 +314,7 @@ export const qpuUnrealStandingOf = () => {
     lines.length === leads.length &&
     lines.length >= VE_FACES &&
     lines.some((l) => l.quantum === true) &&
-    lines.every((l) => {
-      const from = new URL(l.from)
-      const to = new URL(l.to)
-      const lean = new URL(l.lean)
-      return (
-        from.protocol === 'https:' &&
-        to.protocol === 'https:' &&
-        lean.protocol === 'https:' &&
-        from.hostname === 'uuidna.com' &&
-        to.hostname === 'uuidna.com' &&
-        lean.hostname === LEAN_PUB &&
-        to.pathname === `/theorem/${l.key}` &&
-        from.pathname === `/lean/${l.file}` &&
-        lean.pathname === '/theorems'
-      )
-    })
+    lines.every((l) => discoveryLineHolds(l, '/theorems'))
   const leanKeys = new Set(STANDING.map((s) => s.key))
   const leanFiles = new Set(qpuStandingFilesOf())
   const traitors = {

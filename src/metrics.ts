@@ -1,6 +1,6 @@
 import './licence.js'
-export * from '@uuidna/qpu/metrics'
-import { qpuSpeedOf } from '@uuidna/qpu/metrics'
+export * from '@uuidna/lean/metrics'
+import { qpuSpeedOf } from '@uuidna/lean/metrics'
 import {
   HANDLE_BITS, VE_FACES, qpuDirectionOf, qpuEntropyHolds, qpuEntropyOf, qpuExperienceHolds, qpuFastenOf, qpuGatewaysOf, qpuSeatOf, qpuTwoNOf,
 } from './hologram.js'

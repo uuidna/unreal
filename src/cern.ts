@@ -9,19 +9,11 @@ import { occupancyStandingLeadsOf } from './standing.js'
 export {
   CERN_INSPIRE_COLLECTIONS, CERN_OPEN_APIS, CERN_CENSUS, CERN_EXPERIMENTS, CERN_METHODS,
 } from '@uuidna/lean'
-import { qpuLeanCernOf } from '@uuidna/lean'
+import { qpuLeanCernOf, namedHttpsOf } from '@uuidna/lean'
 
 export const CERN_HOST = 'cern.uuidna.com'
 const LEAN_PUB = 'lean.uuidna.com'
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 /** Occupancy of Lean CERN. Leads are the Lean register. Traitors are leftovers. */
 export const qpuUnrealCernOf = (face?: number) => {

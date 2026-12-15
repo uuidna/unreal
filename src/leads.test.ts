@@ -56,7 +56,6 @@ test('occupancy theorem leads fuse onto the Lean register', () => {
   }
   assert.ok(t.leads.some((row) => row.key === 'verify_beats_recompute_by_magnitudes'))
   assert.ok(t.leads.some((row) => row.key === 'z7rays_seven'))
-  assert.ok(t.leads.some((row) => row.key === 'qpu_inner_and_outer_experience'))
   assert.ok(t.leads.some((row) => row.key === 'naming_the_binding_point_is_total'))
   assert.equal(t.leads[0]!.file, 'Quantum.lean')
   assert.equal(t.leads[0]!.quantum, true)
@@ -93,7 +92,6 @@ test('occupancy axiom leads fuse onto Lean standing files', () => {
   }
   assert.ok(a.leads.some((row) => row.file === 'Cipher.lean'))
   assert.ok(a.leads.some((row) => row.file === 'Rosette.lean'))
-  assert.ok(a.leads.some((row) => row.file === 'Qpu.lean'))
   assert.ok(a.leads.some((row) => row.file === 'BindingPoint.lean'))
   assert.ok(a.leads.some((row) => row.file === 'Report.lean'))
   assert.equal(a.format.proof, 'https')

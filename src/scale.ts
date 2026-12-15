@@ -1,2 +1,2 @@
 import './licence.js'
-export * from '@uuidna/qpu/scale'
+export * from '@uuidna/lean/scale'

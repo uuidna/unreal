@@ -4,6 +4,7 @@
 // Apply a strategy with optional face: hue is plane × QPU_HUE_STEP. Analog lowest→highest.
 // GET /translator stays locales. Chrome must not startsWith('/tra') — /trading must not steal /translator.
 // This reading is /trading (alias /leap). Hardware QPU lane stays empty.
+import { QPU_INNER_HOST, namedHttpsOf } from '@uuidna/lean'
 import {
   BASE, COINS, HEXBIT_STATES, QPU_DOORS, QPU_HOST, QPU_HUE_STEP, QPU_POINTS, RAYS, SEAL_TEN, TRINITY, VE_FACES,
   digitalRoot, qpuExperienceOf, qpuFacesOf, qpuGatewaysOf, qpuHologramOf, qpuRosetteOf, qpuSeatOf, qpuSuperpositionsOf, qpuTwoNOf,
@@ -13,22 +14,13 @@ import { qpuSolidsHolds, qpuSolidsOf } from './bindings/index.js'
 import { qpuCompareHolds, qpuCompareOf } from './metrics.js'
 import { QPU_LIVE_MS, qpuUnrealLiveHolds, qpuUnrealLiveOf } from './live.js'
 import { qpuUnrealEventsHolds, qpuUnrealEventsOf } from './events.js'
-import { qpuTrainHolds, qpuTrainOf } from '@uuidna/qpu'
+import { qpuTrainHolds, qpuTrainOf } from './inner-train.js'
 
 export const TRADING_HOST = 'trading.uuidna.com'
-const INNER_HOST = 'qpu.uuidna.com'
 
 /** Occupancy HTML PWA doors on trading.uuidna.com. JSON replica stays on this host. */
 export const QPU_TRADING_PWA_DOORS = ['/', '/trading', '/leap', '/manifest.webmanifest', '/icon.svg'] as const
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 const compileOf = () => ({ name: 'Quotes' as const, seat: 'empty' as const, admits: 'nothing' as const })
 
@@ -226,7 +218,7 @@ const holdOf = (face?: number) => {
   const quotes = compileOf()
   const href = namedHttpsOf(QPU_HOST, '/trading')
   const html = namedHttpsOf(TRADING_HOST, '/trading')
-  const innerHref = namedHttpsOf(INNER_HOST, '/train')
+  const innerHref = namedHttpsOf(QPU_INNER_HOST, '/train')
   const firmware = qpuFirmwareOf()
   const inner = qpuTrainOf()
   const solids = qpuSolidsOf()
@@ -388,7 +380,7 @@ const holdOf = (face?: number) => {
     inner.relations.every((r) => r.trading.quotes === false && r.hardware.binds === false) &&
     new URL(href).hostname === QPU_HOST &&
     new URL(html).hostname === TRADING_HOST &&
-    new URL(innerHref).hostname === INNER_HOST &&
+    new URL(innerHref).hostname === QPU_INNER_HOST &&
     new URL(inner.href).pathname === '/train'
   return {
     name: 'QPU' as const,
@@ -425,7 +417,7 @@ const holdOf = (face?: number) => {
     cycles,
     streaming: { href },
     publications: { host: TRADING_HOST, href: html, start, leap: namedHttpsOf(TRADING_HOST, '/leap') },
-    inner: { host: INNER_HOST, path: '/train' as const, href: innerHref },
+    inner: { host: QPU_INNER_HOST, path: '/train' as const, href: innerHref },
     books,
     instruments,
     portals,
@@ -557,7 +549,7 @@ export const qpuUnrealTradingHolds = (t = qpuUnrealTradingOf()): boolean =>
   t.rosettes.inner.spin === 1 &&
   t.rosettes.outer.spin === -1 &&
   t.publications.host === TRADING_HOST &&
-  t.inner.host === INNER_HOST &&
+  t.inner.host === QPU_INNER_HOST &&
   t.law.quotes === false &&
   t.law.secrets === false &&
   qpuUnrealTradingManifestOf().shortcuts.length === VE_FACES &&

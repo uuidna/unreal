@@ -1,5 +1,6 @@
 // models — uuidna intelligence, reasoning, and autonomy at scale versus live AI, quantum, and hardware APIs.
 // Comparisons use only live API data. Occupancy does not invent peer scores and does not crawl. When never.
+import { namedHttpsOf } from '@uuidna/lean'
 import './licence.js'
 import {
   ADDRESS_BITS, COINS, HANDLE_BITS, HEXBIT_BITS, HEXBIT_STATES, QPU_HOST, TRINITY, VE_FACES,
@@ -11,14 +12,6 @@ import { qpuCompareHolds, qpuCompareOf } from './metrics.js'
 import { qpuUnrealHardwareHolds, qpuUnrealHardwareOf } from './hardware.js'
 import { qpuUnrealSolutionsHolds, qpuUnrealSolutionsOf } from './solutions.js'
 
-const namedHttpsOf = (host: string, path: string): string => {
-  if (!host.includes('.') || host.includes('*') || path.includes('*') || !path.startsWith('/')) {
-    throw new Error('fuse: named door only')
-  }
-  const u = new URL(path, `https://${host}/`)
-  if (u.protocol !== 'https:' || u.hostname !== host) throw new Error('fuse: named domain only')
-  return u.href
-}
 
 const namedLiveHrefOf = (href: string): boolean => {
   try {

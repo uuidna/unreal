@@ -1,2 +1,2 @@
 import './licence.js'
-export * from '@uuidna/qpu/og'
+export * from '@uuidna/lean/og'

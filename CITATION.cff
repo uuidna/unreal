@@ -17,7 +17,7 @@ repository-artifact: "https://www.npmjs.com/package/@uuidna/unreal"
 abstract: >-
   Cloudflare Worker occupying Unreal Engine faces on inner QPU constructors:
   empty seat, BindingPoint width (CPU, GPU, RAM, CACHE, STORAGE), and hologram
-  planes. Runtime @uuidna/qpu. Not a hardware quantum processing unit. Proofs
+  planes. Runtime @uuidna/lean. Not a hardware quantum processing unit. Proofs
   live on uuidna (DOI 10.5281/zenodo.22256708).
 keywords:
   - qpu

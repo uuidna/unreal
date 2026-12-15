@@ -1,6 +1,6 @@
 import './licence.js'
-export * from '@uuidna/qpu/events'
-import { QPU_EVENT_LISTEN, qpuEventsHolds, qpuEventsOf } from '@uuidna/qpu/events'
+export * from '@uuidna/lean/events'
+import { QPU_EVENT_LISTEN, qpuEventsHolds, qpuEventsOf } from '@uuidna/lean/events'
 import { qpuSeatOf } from './hologram.js'
 
 /** Occupancy of the listen table. Capture imprints. Hardware QPU lane stays empty. */

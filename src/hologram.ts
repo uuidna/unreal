@@ -1,9 +1,10 @@
 import './licence.js'
 import {
-  ADDRESS_BITS, HANDLE_BITS, HANDLE_HEXBITS, QPU_BOOT_ARCHES, QPU_PQC_CENSUS, QPU_POINTS,
+  ADDRESS_BITS, HANDLE_BITS, HANDLE_HEXBITS, QPU_BOOT_ARCHES, QPU_POINTS,
   qpuCombinationsOf, qpuFuseHolds, qpuFuseOf, qpuHologramOf as qpuInnerHologramOf,
-  qpuMachineOf as qpuInnerMachineOf, qpuPqcHolds, qpuPqcOf, qpuProviderOf, qpuTwoNOf,
-} from '@uuidna/qpu'
+  qpuMachineOf as qpuInnerMachineOf, qpuProviderOf, qpuTwoNOf,
+} from '@uuidna/lean'
+import { QPU_PQC_CENSUS, qpuPqcHolds, qpuPqcOf } from './pqc.js'
 export {
   TRINITY, COINS, HEXBIT_BITS, BASE, HEXBIT_STATES, UUID_HEXBITS, HANDLE_HEXBITS, HANDLE_BITS, VE_FACES, ADDRESS_BITS,
   RAYS, TETRA, MERKABA_VERTICES, SEAL_TEN, digitalRoot, throughVoid, QPU_LICENCE,
@@ -18,7 +19,7 @@ export {
   QPU_BOOT_ARCHES,
   GLAGOLITIC_BASE, HEXBIT_PAGE, qpuHexOf, qpuGlagoliticOf, qpuGlagoliticLatexOf, qpuHexPageOf, qpuHexAdmitOf, qpuPageFoldOf, qpuPageScanOf, qpuDirectionOf, qpuDirectionHolds,
   type QpuSpin, type QpuAngles, type QpuSuperposition, type QpuVersionInteger, type QpuCombo, type QpuMorphCell,
-} from '@uuidna/qpu'
+} from '@uuidna/lean'
 export const QPU_HOST = 'unreal.uuidna.com'
 export const qpuLicenceHostOf = (): string => QPU_HOST
 export const qpuMachineOf = () => ({ ...qpuInnerMachineOf(), host: QPU_HOST })

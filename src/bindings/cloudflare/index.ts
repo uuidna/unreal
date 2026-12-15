@@ -1,1 +1,1 @@
-export { CLOUDFLARE_BINDINGS, cloudflare, mockCloudflareEnv } from '@uuidna/qpu'
+export { CLOUDFLARE_BINDINGS, cloudflare, mockCloudflareEnv } from '@uuidna/lean'
