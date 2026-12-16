@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { QPU_HOST } from './hologram.js'
-import { qpuFirmwareOf, qpuUnrealPluginHolds, qpuUnrealPluginOf, QPU_ASSETS, QPU_COMPATIBILITY_DATE, QPU_PAYLOAD_API, QPU_WORKER_ENTRY } from './firmware.js'
+import { qpuFirmwareOf, qpuUnrealPluginHolds, qpuUnrealPluginOf, QPU_ASSETS, QPU_COMPATIBILITY_DATE, QPU_COMPATIBILITY_FLAGS, QPU_PAYLOAD_API, QPU_WORKER_ENTRY } from './firmware.js'
 import { QPU_WORKER } from './blueprint.js'
 import { handleQpuFetch } from './edge.js'
 import { qpuRoutesOf, qpuSeoAuditOf } from './seo.js'
@@ -47,6 +47,9 @@ test('wrangler ASSETS bind the same VitePress dist the firmware names', () => {
   assert.match(wrangler, /^name = "uuidna-unreal"/m)
   assert.match(wrangler, new RegExp(`^main = "${QPU_WORKER_ENTRY}"`, 'm'))
   assert.match(wrangler, new RegExp(`compatibility_date = "${QPU_COMPATIBILITY_DATE}"`))
+  assert.equal(QPU_COMPATIBILITY_DATE, '2026-12-01')
+  assert.deepEqual([...QPU_COMPATIBILITY_FLAGS], ['webcrypto_modern_algorithms'])
+  assert.match(wrangler, /^compatibility_flags = \["webcrypto_modern_algorithms"\]$/m)
   assert.match(wrangler, /run_worker_first = \[/)
   assert.match(wrangler, /"!\/assets\/\*"/)
   assert.match(wrangler, /binding = "ASSETS"/)
