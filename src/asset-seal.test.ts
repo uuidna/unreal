@@ -15,6 +15,7 @@ import {
   verifyAssetManifest,
 } from './asset-seal.js'
 import { handleQpuFetch } from './edge.js'
+import { QPU_COMPATIBILITY_DATE, QPU_COMPATIBILITY_FLAGS } from './firmware.js'
 import { QPU_HOST } from './hologram.js'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -29,9 +30,11 @@ const sampleGltf = JSON.stringify({
 
 const sampleBinary = new Uint8Array([0x01, 0x02, 0x04, 0x08, 0x07, 0x05])
 
-test('wrangler.toml keeps compatibility_date 2026-08-01 and enables webcrypto_modern_algorithms', () => {
+test('wrangler.toml aligns compatibility_date with @uuidna/lean and enables webcrypto_modern_algorithms', () => {
   const wrangler = readFileSync(join(ROOT, 'wrangler.toml'), 'utf8')
-  assert.match(wrangler, /^compatibility_date = "2026-08-01"$/m)
+  assert.equal(QPU_COMPATIBILITY_DATE, '2026-12-01')
+  assert.deepEqual([...QPU_COMPATIBILITY_FLAGS], ['webcrypto_modern_algorithms'])
+  assert.match(wrangler, new RegExp(`^compatibility_date = "${QPU_COMPATIBILITY_DATE}"$`, 'm'))
   assert.match(wrangler, /^compatibility_flags = \["webcrypto_modern_algorithms"\]$/m)
 })
 
