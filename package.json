@@ -80,7 +80,7 @@
     "docs:preview": "vitepress preview docs",
     "unreal": "node dist/mcp.js",
     "ci": "npm run docs:build && npm test",
-    "ship": "npm run build && npm run docs:build && npx wrangler deploy"
+    "ship": "node .github/main-ci-only.mjs ship"
   },
   "devDependencies": {
     "@types/node": "26.6.5",
