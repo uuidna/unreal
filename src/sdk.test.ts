@@ -59,11 +59,11 @@ const HOLDS = [
   'qpuUuidStreamHolds',
 ] as const
 
-test('Unreal package names the worker, empty seat, and VitePress firmware', () => {
+test('Unreal package names the worker, empty seat, and Payload UI firmware', () => {
   assert.equal(lib.QPU_VERSION, lib.QPU_PKG_STAMP.version)
   assert.equal(lib.VE_FACES, 14)
   assert.equal(lib.qpuSeatOf().seat, 'empty')
-  assert.equal(lib.qpuFirmwareOf().name, 'vitepress')
+  assert.equal(lib.qpuFirmwareOf().name, 'payload-ui')
   assert.equal(lib.qpuFirmwareOf().visible, false)
   assert.equal(lib.HEXBIT_BITS, 4)
   const pkg = lib.qpuPackagesOf()

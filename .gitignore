@@ -4,5 +4,4 @@ dist/
 .DS_Store
 .wrangler/
 test-results.json
-docs/.vitepress/dist
-docs/.vitepress/cache
+docs/dist

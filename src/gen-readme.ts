@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 // gen-readme — README, MANUAL, and CITATION.cff. Never hand-edit those files.
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
   ADDRESS_BITS, HANDLE_BITS, HANDLE_HEXBITS, HEXBIT_BITS, QPU_HOST, QPU_POINTS, SEAL_TEN, VE_FACES,
-  qpuGatewaysOf, qpuHandleMaskOf, qpuHologramOf, qpuSeatOf, qpuTwoNOf, qpuWidthOf,
+  qpuFacesOf, qpuGatewaysOf, qpuHandleMaskOf, qpuHologramOf, qpuSeatOf, qpuTwoNOf, qpuWidthOf,
 } from './hologram.js'
 import { type CompareRow, qpuCompareOf, qpuEdgeBenchOf, qpuSpeedOf } from './metrics.js'
 import { qpuViteDoorsOf } from './chrome.js'
 import { qpuProofsOf } from './proofs.js'
 import { qpuOgSvgOf } from './og.js'
+import { qpuRobotsTxtOf, qpuRoutesOf, qpuSitemapXmlOf } from './seo.js'
+import { payloadUiCssOf, payloadUiHtmlOf, qpuUnrealFindOf } from './seed.js'
 import { ORCID, UUIDNA_DOI, UUIDNA_DOI_URL, UUIDNA_TITLE, CAPTAIN, DATE_RELEASED, yearReleasedOf } from './standing.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -327,7 +329,7 @@ npm install ${pkg.name}
 
 ## Use
 
-Base URL \`${live}\`. GET returns JSON. Site doors are VitePress \`themeConfig.nav\` from \`qpuViteDoorsOf()\`.
+Base URL \`${live}\`. GET returns JSON. Site doors are Payload UI nav from \`qpuViteDoorsOf()\`.
 
 ${doorsTable(kind)}
 
@@ -502,7 +504,7 @@ const gateways = qpuGatewaysOf()
 | \`qpuCompareHolds()\` | \`true\` when every row matches |
 | \`qpuHandleMaskOf(bits)\` | prefix mask; every bit \`0..${HANDLE_BITS}\` |
 | \`qpuGatewaysOf()\` | ${VE_FACES} neighbour capacity gateways |
-| \`qpuViteDoorsOf()\` | VitePress \`themeConfig.nav\` site-root paths |
+| \`qpuViteDoorsOf()\` | Payload UI nav site-root paths |
 
 Workers entry: \`worker.js\` exports \`fetch: handleQpuFetch\`. Config: \`wrangler.toml\` \`name = "${wranglerNameOf()}"\`.
 
@@ -512,7 +514,7 @@ Workers entry: \`worker.js\` exports \`fetch: handleQpuFetch\`. Config: \`wrangl
 npm run ship
 \`\`\`
 
-That is \`tsc\`, \`vitepress build docs\`, then \`npx wrangler deploy\`. Do not fill the QPU seat from the deploy script.
+That is \`tsc\`, \`npm run docs:build\` (Payload UI static site), then \`npx wrangler deploy\`. Do not fill the QPU seat from the deploy script.
 
 ## Errors
 
@@ -541,7 +543,38 @@ Licence ${licenseLabel}. Full text [${kind === 'site' ? licenseLabel : 'LICENSE'
 `
 }
 
+/** Emit static Payload UI site directly into docs/dist with zero VitePress build step. */
+export function buildPayloadUiSite(outDir = join(ROOT, 'docs/dist')): { pages: number; outDir: string } {
+  mkdirSync(join(outDir, 'assets'), { recursive: true })
+  const pack = qpuUnrealFindOf()
+  writeFileSync(join(outDir, 'assets/payload-ui.css'), payloadUiCssOf())
+  writeFileSync(join(outDir, 'sitemap.xml'), qpuSitemapXmlOf())
+  writeFileSync(join(outDir, 'robots.txt'), qpuRobotsTxtOf())
+  writeFileSync(join(outDir, 'og.svg'), qpuOgSvgOf())
+  const iconSrc = join(ROOT, 'docs/public/icon.svg')
+  if (existsSync(iconSrc)) copyFileSync(iconSrc, join(outDir, 'icon.svg'))
+
+  const routes = new Set<string>([
+    ...qpuRoutesOf().map((r) => r.path),
+    '/404',
+    ...qpuFacesOf().map((f) => `/face/${f.face}`),
+  ])
+
+  for (const route of routes) {
+    const clean = route === '/' ? 'index' : route.replace(/^\/+/, '').replace(/\/+$/, '')
+    const target = join(outDir, `${clean}.html`)
+    mkdirSync(dirname(target), { recursive: true })
+    writeFileSync(target, payloadUiHtmlOf(route, { pack }))
+  }
+  return { pages: routes.size, outDir }
+}
+
 async function main(): Promise<void> {
+  if (process.argv.includes('--site')) {
+    const built = buildPayloadUiSite()
+    console.log(`✓ payload-ui site · ${built.pages} pages -> ${built.outDir}`)
+    return
+  }
   const { receipt, ok, out } = runTests()
   if (receipt.tests === 0) {
     console.error('gen-readme — test receipt is empty')

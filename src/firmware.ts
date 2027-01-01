@@ -1,4 +1,4 @@
-// firmware — VitePress hologram from the QPU config stamp. Payload CMS is the other editor on that stamp. Host is this occupancy.
+// firmware — Payload UI hologram from the QPU config stamp. Payload CMS is the other editor on that stamp. Host is this occupancy.
 import './licence.js'
 import { QPU_HOST } from './hologram.js'
 import {
