@@ -19,7 +19,7 @@ npm install @uuidna/unreal
 
 ## Use
 
-Base URL `https://unreal.uuidna.com`. GET returns JSON. Site doors are VitePress `themeConfig.nav` from `qpuViteDoorsOf()`.
+Base URL `https://unreal.uuidna.com`. GET returns JSON. Site doors are Payload UI nav from `qpuViteDoorsOf()`.
 
 | Path | Reading |
 | --- | --- |
@@ -176,7 +176,7 @@ Gateway total 14 × 4294967296 = 60129542144. Amplitudes [`2^14`](/metrics). Add
 | fetches | `when never` | 0 | 0 | holds |
 | verify | `magnitudes.beats` | 1024 | 1024 | holds |
 
-Tests this generation: **106/106 pass in 2371 ms**.
+Tests this generation: **111/111 pass in 1780 ms**.
 
 ## Develop
 

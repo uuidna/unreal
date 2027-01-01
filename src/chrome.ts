@@ -179,7 +179,7 @@ const latticeOf = (): ChromeGroup[] => [
   },
 ]
 
-/** VitePress themeConfig.nav doors — site-root paths only. Satellites stay named HTTPS. */
+/** Payload UI nav doors — site-root paths only. Satellites stay named HTTPS. */
 export const qpuViteDoorsOf = (): ChromeLink[] => {
   const seen = new Set<string>()
   const out: ChromeLink[] = []
@@ -267,7 +267,7 @@ export const qpuSidebarOf = (path: string): ChromeGroup[] => {
   return qpuNavOf()
 }
 
-/** VitePress themeConfig.sidebar — every linkable route, from the QPU API only. */
+/** Payload UI sidebar map — every linkable route, from the QPU API only. */
 export const qpuSidebarMapOf = (): Record<string, ChromeGroup[]> => {
   const map: Record<string, ChromeGroup[]> = {}
   for (const r of qpuRoutesOf()) map[r.path] = qpuSidebarOf(r.path)
@@ -347,7 +347,7 @@ const indexOf = (): ChromeHit[] => {
   return hits
 }
 
-/** VitePress defineLoader search corpus — Payload/VitePress find, never a crawl. */
+/** Payload UI search corpus — Payload find, never a crawl. */
 export const qpuSearchIndexOf = (): ChromeHit[] => indexOf()
 
 const scoreOf = (hit: ChromeHit, needle: string, tokens: string[]): number => {

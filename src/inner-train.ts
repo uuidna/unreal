@@ -57,7 +57,7 @@ export const QPU_TRAIN_RELATION_LEADS = [
   'hardware_coverage_is_not_correctness_coverage',
 ] as const
 
-/** Hashed VitePress assets skip the Worker. Paid bindings stay unbound. Constructors, never a scrape. */
+/** Hashed Payload UI assets skip the Worker. Paid bindings stay unbound. Constructors, never a scrape. */
 export const QPU_TRAIN_WORKER_FIRST = ['/*', '!/assets/*'] as const
 
 const censusHold = (census: readonly { slug: string; href: string }[]): boolean => {

@@ -33,7 +33,7 @@ features:
     linkText: GET /translator
   - icon: ◆
     title: Hologram
-    details: Fourteen VE faces and one empty center. VitePress is invisible firmware of the QPU.
+    details: Fourteen VE faces and one empty center. Payload UI is invisible firmware of the QPU.
     link: /hologram
     linkText: GET /hologram
   - icon: ▣
@@ -48,12 +48,8 @@ features:
     linkText: hardware.uuidna.com
 ---
 
-<script setup>
-import { data } from './.vitepress/hologram.data.ts'
-</script>
-
 ::: tip Unreal QPU Engine
-VitePress is invisible firmware (`data-firmware=vitepress`). The viewport is the occupancy movie. {{ data.cells }} lattice cells. Seat `{{ data.seat.seat }}`.
+Payload UI is invisible firmware (`data-firmware=payload-ui`). The viewport is the occupancy movie. Seat `empty`.
 :::
 
 Same host, two readings. A browser (`Accept: text/html`) gets this site. A machine gets JSON.

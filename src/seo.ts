@@ -256,7 +256,7 @@ export const qpuRoutesOf = (): SeoRoute[] => {
       kind: 'manual',
       jsonAlternate: false,
       title: 'Unreal QPU user manual',
-      description: 'Operate the Unreal QPU worker: JSON doors, VitePress hologram, install, deploy, errors, citation, licence.',
+      description: 'Operate the Unreal QPU worker: JSON doors, Payload UI hologram, install, deploy, errors, citation, licence.',
     },
     {
       path: '/author',

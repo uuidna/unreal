@@ -82,7 +82,7 @@ test('README is a standard software page with APA references', () => {
   assert.match(site, /\/manual/)
 })
 
-test('README links VitePress nav doors and those JSON doors hold', async () => {
+test('README links Payload UI nav doors and those JSON doors hold', async () => {
   const md = readmeOf({ tests: 10, pass: 10, fail: 0, skipped: 0, durationMs: 12 })
   const site = readmeOf({ tests: 10, pass: 10, fail: 0, skipped: 0, durationMs: 12 }, qpuCompareOf(), [], 'site')
   assert.match(md, /## Unlock capacity/)
